@@ -86,6 +86,8 @@ export function DashboardShell({ initialData }: DashboardShellProps) {
       {/* 1. Header with Cart Summary & Navigation */}
       <Header
         cartSummary={initialData.cart_summary}
+        weekStart={initialData.week_start}
+        weekEnd={initialData.week_end}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenDietInfo={() => setIsDietInfoOpen(true)}
       />
@@ -122,6 +124,8 @@ export function DashboardShell({ initialData }: DashboardShellProps) {
       {/* 6. Esselunga Weekly Cart Review Modal */}
       <CartModal
         cartSummary={initialData.cart_summary}
+        weekStart={initialData.week_start}
+        weekEnd={initialData.week_end}
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
       />

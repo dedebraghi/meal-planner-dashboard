@@ -6,11 +6,53 @@ import { CartSummary } from "@/types/meal-plan";
 
 interface HeaderProps {
   cartSummary: CartSummary;
+  weekStart?: string;
+  weekEnd?: string;
   onOpenCart: () => void;
   onOpenDietInfo: () => void;
 }
 
-export function Header({ cartSummary, onOpenCart, onOpenDietInfo }: HeaderProps) {
+const ITALIAN_MONTHS = [
+  "Gennaio",
+  "Febbraio",
+  "Marzo",
+  "Aprile",
+  "Maggio",
+  "Giugno",
+  "Luglio",
+  "Agosto",
+  "Settembre",
+  "Ottobre",
+  "Novembre",
+  "Dicembre",
+];
+
+function formatWeekRangeLabel(weekStart?: string, weekEnd?: string): string {
+  if (!weekStart || !weekEnd) return "31 Ottobre – 06 Novembre 2026";
+  const startParts = weekStart.split("-");
+  const endParts = weekEnd.split("-");
+  if (startParts.length !== 3 || endParts.length !== 3) {
+    return `${weekStart} – ${weekEnd}`;
+  }
+  const [sy, sm, sd] = startParts;
+  const [ey, em, ed] = endParts;
+  const startMonth = ITALIAN_MONTHS[Number(sm) - 1] || sm;
+  const endMonth = ITALIAN_MONTHS[Number(em) - 1] || em;
+  if (sy === ey) {
+    return `${sd} ${startMonth} – ${ed} ${endMonth} ${ey}`;
+  }
+  return `${sd} ${startMonth} ${sy} – ${ed} ${endMonth} ${ey}`;
+}
+
+export function Header({
+  cartSummary,
+  weekStart,
+  weekEnd,
+  onOpenCart,
+  onOpenDietInfo,
+}: HeaderProps) {
+  const weekRangeLabel = formatWeekRangeLabel(weekStart, weekEnd);
+
   return (
     <header className="sticky top-0 z-30 border-b border-[#E7E5E4] bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
@@ -28,7 +70,7 @@ export function Header({ cartSummary, onOpenCart, onOpenDietInfo }: HeaderProps)
           </h1>
           <div className="mt-1 flex items-center gap-2 text-xs text-stone-500">
             <Calendar className="h-3.5 w-3.5 text-stone-400" />
-            <span>31 Ottobre – 06 Novembre 2026</span>
+            <span>{weekRangeLabel}</span>
             <span>•</span>
             <span className="font-medium text-stone-700">Target 2.063 kcal / 112g Proteine</span>
           </div>
@@ -46,14 +88,14 @@ export function Header({ cartSummary, onOpenCart, onOpenDietInfo }: HeaderProps)
             <span>Linee Guida</span>
           </button>
 
-          {/* Esselunga Cart Button */}
+          {/* Shopping List Button */}
           <button
             onClick={onOpenCart}
             className="flex items-center gap-2.5 rounded-md border border-[#C25E3F]/40 bg-[#FAF9F6] px-3.5 py-2 text-xs font-semibold text-[#1A1A1A] transition-colors hover:border-[#C25E3F] hover:bg-white"
           >
             <ShoppingCart className="h-4 w-4 text-[#C25E3F]" />
             <div className="flex flex-col text-left">
-              <span className="leading-tight">Carrello Esselunga</span>
+              <span className="leading-tight">Lista della Spesa</span>
               <span className="text-[11px] font-normal text-stone-500">
                 {cartSummary.items_count} art. • {cartSummary.total_estimated_eur.toFixed(2)} €
               </span>

@@ -34,7 +34,7 @@ if exist "%PYTHON_EXE%" (
     set "PY_CMD=python"
 )
 
-"%PY_CMD%" scripts\weekly_orchestrator.py >> "%LOG_FILE%" 2>&1
+"%PY_CMD%" scripts\weekly_orchestrator.py --skip-cart >> "%LOG_FILE%" 2>&1
 set EXIT_CODE=%ERRORLEVEL%
 
 echo [%DATE% %TIME%] Orchestrator finished with exit code: %EXIT_CODE% >> "%LOG_FILE%"

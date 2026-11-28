@@ -384,8 +384,8 @@ def format_telegram_alert(
     total_meals = sum(len(d.get("meals", {})) for d in plan.get("days", [])) or 35
 
     lines = [
-        f"🛒 <b>Riepilogo Spesa Esselunga — Settimana {week_start} al {week_end}</b>\n",
-        f"📦 Articoli aggiunti: <b>{items_count}</b>",
+        f"📋 <b>Lista della Spesa &amp; Menù — Settimana {week_start} al {week_end}</b>\n",
+        f"📦 Articoli in lista: <b>{items_count}</b>",
         f"💰 Spesa stimata: <b>{estimated_eur:.2f} €</b>",
         f"🥗 Menù nutrizionale: <b>{kcal} kcal/die</b> ({proteins}g proteine — Dr. Caglioni)",
         f"🍽️ Totale pasti settimanali: <b>{total_meals} pasti bilanciati</b>\n"
@@ -397,8 +397,8 @@ def format_telegram_alert(
     if custom_notes:
         lines.append(f"ℹ️ <i>{custom_notes}</i>\n")
 
-    lines.append(f"🌐 Dashboard: <a href=\"{vercel_url}\">Visualizza Menù e Ricette</a>")
-    lines.append(f"🛒 Carrello: <a href=\"{DEFAULT_ESSELUNGA_CART_URL}\">Controlla carrello Esselunga</a>")
+    lines.append(f"🌐 Dashboard &amp; Lista Spesa: <a href=\"{vercel_url}\">Apri Menù, Ricette e Lista</a>")
+    lines.append(f"🛒 Esselunga: <a href=\"{DEFAULT_ESSELUNGA_CART_URL}\">Apri spesaonline.esselunga.it</a>")
 
     return "\n".join(lines)
 
@@ -507,7 +507,7 @@ def git_commit_and_push(
 
 def run_orchestration_cycle(
     dry_run: bool = False,
-    skip_cart: bool = False,
+    skip_cart: bool = True,
     test_alert: bool = False,
     force_send_alert: bool = False,
     reference_date: Optional[datetime] = None,
@@ -604,7 +604,8 @@ def main():
     parser.add_argument(
         "--skip-cart",
         action="store_true",
-        help="Generates recipes and sends alert without running Playwright cart automation"
+        default=True,
+        help="Generates recipes and sends alert without running Playwright cart automation (default: True)"
     )
     parser.add_argument(
         "--test-alert",

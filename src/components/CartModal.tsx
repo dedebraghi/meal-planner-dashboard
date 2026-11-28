@@ -1,17 +1,61 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { X, ExternalLink, Check, ShoppingCart, ShieldCheck } from "lucide-react";
+import React, { useState, useEffect, useMemo } from "react";
+import {
+  X,
+  ExternalLink,
+  Check,
+  ShoppingCart,
+  ShieldCheck,
+  Copy,
+  RotateCcw,
+} from "lucide-react";
 import { CartSummary } from "@/types/meal-plan";
 
 interface CartModalProps {
   cartSummary: CartSummary;
+  weekStart?: string;
+  weekEnd?: string;
   isOpen: boolean;
   onClose: () => void;
 }
 
-export function CartModal({ cartSummary, isOpen, onClose }: CartModalProps) {
+function formatShortDateRange(weekStart?: string, weekEnd?: string): string {
+  if (!weekStart || !weekEnd) return "31/10 – 06/11/2026";
+  const sp = weekStart.split("-");
+  const ep = weekEnd.split("-");
+  if (sp.length !== 3 || ep.length !== 3) {
+    return `${weekStart} – ${weekEnd}`;
+  }
+  return `${sp[2]}/${sp[1]} – ${ep[2]}/${ep[1]}/${ep[0]}`;
+}
+
+export function CartModal({
+  cartSummary,
+  weekStart,
+  weekEnd,
+  isOpen,
+  onClose,
+}: CartModalProps) {
+  const storageKey = `meal-planner-checked-${weekStart || "current"}`;
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
+  const [copied, setCopied] = useState<boolean>(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(storageKey);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          setCheckedItems(parsed);
+          return;
+        }
+      }
+      setCheckedItems({});
+    } catch {
+      setCheckedItems({});
+    }
+  }, [storageKey]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -25,13 +69,69 @@ export function CartModal({ cartSummary, isOpen, onClose }: CartModalProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
+  const { totalItems, checkedCount } = useMemo(() => {
+    let total = 0;
+    let checked = 0;
+    cartSummary.grouped_items?.forEach((group, groupIdx) => {
+      group.items.forEach((_, itemIdx) => {
+        total += 1;
+        if (checkedItems[`${groupIdx}-${itemIdx}`]) {
+          checked += 1;
+        }
+      });
+    });
+    return { totalItems: total, checkedCount: checked };
+  }, [cartSummary.grouped_items, checkedItems]);
+
   if (!isOpen) return null;
 
+  const persistChecked = (next: Record<string, boolean>) => {
+    setCheckedItems(next);
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota or private mode failures
+    }
+  };
+
   const toggleItem = (key: string) => {
-    setCheckedItems((prev) => ({
-      ...prev,
-      [key]: !prev[key],
-    }));
+    persistChecked({
+      ...checkedItems,
+      [key]: !checkedItems[key],
+    });
+  };
+
+  const handleReset = () => {
+    setCheckedItems({});
+    try {
+      window.localStorage.removeItem(storageKey);
+    } catch {
+      // Ignore storage failures
+    }
+  };
+
+  const handleCopyList = async () => {
+    const lines: string[] = [
+      `Lista della Spesa (${formatShortDateRange(weekStart, weekEnd)})`,
+      "",
+    ];
+    cartSummary.grouped_items?.forEach((group, groupIdx) => {
+      lines.push(`${group.category}`);
+      group.items.forEach((item, itemIdx) => {
+        const mark = checkedItems[`${groupIdx}-${itemIdx}`] ? "[x]" : "[ ]";
+        const qtyPart = item.qty ? ` (${item.qty})` : "";
+        lines.push(`${mark} ${item.name}${qtyPart}`);
+      });
+      lines.push("");
+    });
+
+    try {
+      await navigator.clipboard.writeText(lines.join("\n").trim());
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   return (
@@ -54,13 +154,16 @@ export function CartModal({ cartSummary, isOpen, onClose }: CartModalProps) {
                       Spesa Settimanale
                     </span>
                     <span className="text-xs text-stone-300">•</span>
-                    <span className="text-xs text-stone-500">{cartSummary.store} a Casa</span>
+                    <span className="text-xs text-stone-500">
+                      {cartSummary.store}
+                    </span>
                   </div>
                   <h2 className="mt-1 font-serif text-2xl font-semibold text-[#1A1A1A]">
-                    Riepilogo Carrello
+                    Lista della Spesa
                   </h2>
                   <p className="mt-1 text-xs text-stone-500">
-                    Ingredienti aggregati per il fabbisogno settimanale (31/10 – 06/11/2026)
+                    Ingredienti aggregati per il fabbisogno settimanale (
+                    {formatShortDateRange(weekStart, weekEnd)})
                   </p>
                 </div>
                 <button
@@ -74,36 +177,71 @@ export function CartModal({ cartSummary, isOpen, onClose }: CartModalProps) {
               {/* Spend & Count Badge */}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] p-4">
                 <div>
-                  <span className="text-xs text-stone-500">Totale stimato carrello</span>
+                  <span className="text-xs text-stone-500">
+                    Totale stimato lista
+                  </span>
                   <div className="flex items-baseline gap-2">
                     <span className="font-serif text-2xl font-semibold text-[#1A1A1A]">
                       {cartSummary.total_estimated_eur.toFixed(2)} €
                     </span>
                     <span className="text-xs text-stone-500">
-                      ({cartSummary.items_count} prodotti inclusi)
+                      ({cartSummary.items_count} prodotti • {checkedCount}/
+                      {totalItems} spuntati)
                     </span>
                   </div>
                 </div>
 
-                <a
-                  href={cartSummary.cart_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-md bg-[#1A1A1A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-stone-800"
-                >
-                  <ShoppingCart className="h-4 w-4 text-[#C25E3F]" />
-                  <span>Apri su Esselunga</span>
-                  <ExternalLink className="h-3.5 w-3.5 opacity-70" />
-                </a>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyList}
+                    className="flex items-center gap-1.5 rounded-md border border-[#E7E5E4] bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition-colors hover:bg-stone-50"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#4A6B53]" />
+                        <span className="text-[#4A6B53]">Copiata!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5 text-stone-500" />
+                        <span>Copia Lista</span>
+                      </>
+                    )}
+                  </button>
+
+                  {checkedCount > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="flex items-center gap-1 rounded-md border border-[#E7E5E4] bg-white px-2.5 py-2 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-50"
+                      title="Azzera tutte le spunte"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      <span>Reset spunte</span>
+                    </button>
+                  )}
+
+                  <a
+                    href={cartSummary.cart_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 rounded-md bg-[#1A1A1A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-stone-800"
+                  >
+                    <ShoppingCart className="h-4 w-4 text-[#C25E3F]" />
+                    <span>Apri su Esselunga</span>
+                    <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+                  </a>
+                </div>
               </div>
             </div>
 
-            {/* Safety Invariant Notice */}
+            {/* Checklist Persistence Notice */}
             <div className="border-b border-[#E7E5E4] bg-stone-50 px-6 py-3">
               <div className="flex items-center gap-2 text-stone-700">
                 <ShieldCheck className="h-4 w-4 text-[#4A6B53] shrink-0" />
                 <span className="text-[11px] leading-relaxed text-stone-600">
-                  <strong>Guardrail di sicurezza</strong>: Lo script automatizzato aggiunge esclusivamente i prodotti al carrello sul tuo browser. Nessun ordine o pagamento viene mai confermato senza la tua approvazione manuale.
+                  <strong>Checklist locale interattiva</strong>: le spunte restano salvate su questo dispositivo mentre trasferisci manualmente i prodotti nell&apos;app o sul sito Esselunga (nessuna automazione Playwright attiva verso Esselunga).
                 </span>
               </div>
             </div>
@@ -118,7 +256,7 @@ export function CartModal({ cartSummary, isOpen, onClose }: CartModalProps) {
                   <ul className="mt-2 divide-y divide-stone-100 rounded-lg border border-[#E7E5E4] bg-[#FAF9F6]">
                     {group.items.map((item, itemIdx) => {
                       const itemKey = `${groupIdx}-${itemIdx}`;
-                      const isChecked = checkedItems[itemKey];
+                      const isChecked = !!checkedItems[itemKey];
 
                       return (
                         <li
@@ -134,7 +272,9 @@ export function CartModal({ cartSummary, isOpen, onClose }: CartModalProps) {
                                   : "border-stone-300 bg-white"
                               }`}
                             >
-                              {isChecked && <Check className="h-3 w-3 stroke-[2.5]" />}
+                              {isChecked && (
+                                <Check className="h-3 w-3 stroke-[2.5]" />
+                              )}
                             </div>
                             <span
                               className={`text-xs ${
@@ -180,7 +320,7 @@ export function CartModal({ cartSummary, isOpen, onClose }: CartModalProps) {
                   rel="noopener noreferrer"
                   className="flex flex-1 items-center justify-center gap-2 rounded-md bg-[#1A1A1A] py-2 text-xs font-semibold text-white transition-colors hover:bg-stone-800"
                 >
-                  <span>Vai al Carrello</span>
+                  <span>Vai a Esselunga</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
