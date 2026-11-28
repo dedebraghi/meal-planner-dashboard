@@ -1,50 +1,458 @@
 {
-  "last_updated": "2026-11-28T12:48:00Z",
+  "last_updated": "2026-11-28T13:12:00Z",
   "sources": [
-    { "order_number": "156725191", "date": "2026-10-16", "recipient": "Cecilia Laker Pizzi", "total_paid_eur": 127.70 },
-    { "order_number": "157049848", "date": "2026-10-31", "recipient": "Davide Braghiroli", "total_paid_eur": 105.10 }
+    {
+      "order_number": "156725191",
+      "date": "2026-10-16",
+      "recipient": "Cecilia Laker Pizzi",
+      "total_paid_eur": 127.7
+    },
+    {
+      "order_number": "157049848",
+      "date": "2026-10-31",
+      "recipient": "Davide Braghiroli",
+      "total_paid_eur": 105.1
+    },
+    {
+      "order_number": "157749525",
+      "date": "2026-11-28",
+      "pickup_date": "2026-11-29 12:30-16:00",
+      "recipient": "Cecilia Laker Pizzi",
+      "total_paid_eur": 111.38
+    }
   ],
   "products": {
-    "Esselunga Naturama filetto di pollo a fette senza antibiotici 500g": { "last_price_eur": 6.79, "list_price_eur": 6.79, "unit_size": "500g", "last_seen_date": "2026-10-31" },
-    "Pollo a fette convenienza Esselunga (al kg)": { "code": "708021", "last_price_eur": 9.89, "list_price_eur": 9.89, "unit_size": "1 kg (656g = 6.49 €)", "last_seen_date": "2026-10-16" },
-    "Esselunga Naturama trita scelta bovino adulto": { "code": "707400", "last_price_eur": 5.29, "list_price_eur": 5.29, "unit_size": "1 conf", "last_seen_date": "2026-10-16" },
-    "Esselunga suino nodini (bistecche nel filetto) 2 pz 550g": { "last_price_eur": 4.12, "list_price_eur": 4.12, "unit_size": "550g", "last_seen_date": "2026-10-31" },
-    "Esselunga filetto di salmone fresco 390g": { "last_price_eur": 8.15, "list_price_eur": 8.15, "unit_size": "390g", "last_seen_date": "2026-10-31" },
-    "Esselunga filetto di orata 200g": { "last_price_eur": 5.42, "list_price_eur": 5.42, "unit_size": "200g", "last_seen_date": "2026-10-31" },
-    "Esselunga Tonno al naturale / olio 4x140g": { "code": "431240", "last_price_eur": 7.19, "list_price_eur": 7.19, "unit_size": "4x140g", "last_seen_date": "2026-10-16" },
-    "Oggi Pesce Vongole del Pacifico cotte surgelate 1000g": { "last_price_eur": 3.99, "list_price_eur": 3.99, "unit_size": "1 kg", "last_seen_date": "2026-10-31" },
-    "Esselunga Speck Alto Adige IGP 100g": { "last_price_eur": 2.89, "list_price_eur": 2.89, "unit_size": "100g", "last_seen_date": "2026-10-31" },
-    "Ferrarini Prosciutto Cotto 100g x2": { "code": "770620", "last_price_eur": 3.99, "list_price_eur": 7.98, "unit_size": "2x100g", "last_seen_date": "2026-10-16" },
-    "Santa Lucia Mozzarella 125g": { "code": "721408", "last_price_eur": 1.49, "list_price_eur": 1.49, "unit_size": "125g", "last_seen_date": "2026-10-16" },
-    "Grana Padano DOP Riserva 20M (al kg)": { "code": "721165", "last_price_eur": 12.98, "list_price_eur": 12.98, "unit_size": "1 kg", "last_seen_date": "2026-10-16" },
-    "Esselunga Tofu al naturale": { "code": "720084", "last_price_eur": 2.89, "list_price_eur": 2.89, "unit_size": "1 conf", "last_seen_date": "2026-10-16" },
-    "Esselunga Yogurt greco 0% grassi bianco 500 g": { "last_price_eur": 2.65, "list_price_eur": 2.65, "unit_size": "500g", "last_seen_date": "2026-10-31" },
-    "Sterzing Vipiteno Yogurt intero Bianco 500 g": { "last_price_eur": 1.49, "list_price_eur": 1.49, "unit_size": "500g", "last_seen_date": "2026-10-31" },
-    "Esselunga latte fresco pastorizzato parz. scremato 1 l": { "last_price_eur": 1.19, "list_price_eur": 1.19, "unit_size": "1 L", "last_seen_date": "2026-10-31" },
-    "Esselunga Latte parz. scremato UHT lunga conservazione 1000 ml": { "code": "302053", "last_price_eur": 1.09, "list_price_eur": 1.09, "unit_size": "1 L", "last_seen_date": "2026-10-31" },
-    "Parmareggio Burro 400 g": { "last_price_eur": 3.79, "list_price_eur": 3.79, "unit_size": "400g", "last_seen_date": "2026-10-31" },
-    "Esselunga Ceci 3 x 380 g": { "last_price_eur": 1.85, "list_price_eur": 1.85, "unit_size": "3x380g", "last_seen_date": "2026-10-31" },
-    "Esselunga Lenticchie 400 g": { "last_price_eur": 0.73, "list_price_eur": 0.73, "unit_size": "400g", "last_seen_date": "2026-10-31" },
-    "Barilla Pasta Spaghetti n.5 1Kg": { "last_price_eur": 1.85, "list_price_eur": 1.85, "unit_size": "1 kg", "last_seen_date": "2026-10-31" },
-    "Esselunga Penne rigate pasta di semola grano duro 500 g": { "last_price_eur": 0.65, "list_price_eur": 0.65, "unit_size": "500g", "last_seen_date": "2026-10-31" },
-    "Esselunga Pane morbido integrale 400 g": { "last_price_eur": 0.99, "list_price_eur": 0.99, "unit_size": "400g", "last_seen_date": "2026-10-31" },
-    "Esselunga Margherite ripieno ai carciofi 250 g": { "code": "113704", "last_price_eur": 1.88, "list_price_eur": 2.69, "unit_size": "250g", "last_seen_date": "2026-10-31" },
-    "Siam Spring Roll Wrappers Thai Rice Paper 100 g": { "last_price_eur": 3.59, "list_price_eur": 3.59, "unit_size": "100g", "last_seen_date": "2026-10-31" },
-    "Verza Tagliata 400 g": { "last_price_eur": 1.98, "list_price_eur": 1.98, "unit_size": "400g", "last_seen_date": "2026-10-31" },
-    "Spinaci Naturama 500 g": { "code": "755802", "last_price_eur": 1.98, "list_price_eur": 1.98, "unit_size": "500g", "last_seen_date": "2026-10-16" },
-    "Cavolfiore Naturama (al kg)": { "code": "763184", "last_price_eur": 2.48, "list_price_eur": 2.48, "unit_size": "1 kg (624g = 1.55 €)", "last_seen_date": "2026-10-16" },
-    "Broccoletti (al kg)": { "code": "763117", "last_price_eur": 2.58, "list_price_eur": 2.58, "unit_size": "1 kg (584g = 1.51 €)", "last_seen_date": "2026-10-16" },
-    "Finocchi (al kg)": { "code": "763345", "last_price_eur": 1.38, "list_price_eur": 1.38, "unit_size": "1 kg (934g = 1.29 €)", "last_seen_date": "2026-10-16" },
-    "Cuori di Iceberg 200 g": { "code": "755292", "last_price_eur": 0.98, "list_price_eur": 0.98, "unit_size": "200g", "last_seen_date": "2026-10-16" },
-    "Esselunga Naturama Mele Fuji confezionate 1200g": { "last_price_eur": 2.98, "list_price_eur": 2.98, "unit_size": "1.2 kg", "last_seen_date": "2026-10-31" },
-    "Esselunga Naturama carotine confezionate 450 g": { "last_price_eur": 0.98, "list_price_eur": 0.98, "unit_size": "450g", "last_seen_date": "2026-10-31" },
-    "Pomodorini grappolo confezionati 500 g": { "code": "763720", "last_price_eur": 3.28, "list_price_eur": 3.28, "unit_size": "500g", "last_seen_date": "2026-10-31" },
-    "Esselunga Cipolle dorate 1 kg": { "last_price_eur": 1.48, "list_price_eur": 1.48, "unit_size": "1 kg", "last_seen_date": "2026-10-31" },
-    "Esselunga Bio limoni biologici 500 g": { "last_price_eur": 2.38, "list_price_eur": 2.38, "unit_size": "500g", "last_seen_date": "2026-10-31" },
-    "Garofalo Potere al Pomodoro Passata 700 g": { "last_price_eur": 1.49, "list_price_eur": 1.49, "unit_size": "700g", "last_seen_date": "2026-10-31" },
-    "Le Conserve della Nonna Pomodoro Dolce 700 g": { "last_price_eur": 0.99, "list_price_eur": 0.99, "unit_size": "700g", "last_seen_date": "2026-10-31" },
-    "Olio EVO Italiano Oro Verde Carapelli 1 L": { "code": "351194", "last_price_eur": 8.99, "list_price_eur": 11.40, "unit_size": "1 L", "last_seen_date": "2026-10-16" },
-    "Omino Bianco Smacchiafacile pretrattante": { "code": "672110", "last_price_eur": 3.98, "list_price_eur": 3.98, "unit_size": "1 flacone", "last_seen_date": "2026-10-16" },
-    "Ace Trigger Sgrassatore Limone": { "code": "681115", "last_price_eur": 2.20, "list_price_eur": 2.20, "unit_size": "1 spray", "last_seen_date": "2026-10-16" }
+    "Esselunga Naturama filetto di pollo a fette senza antibiotici 500g": {
+      "last_price_eur": 6.79,
+      "list_price_eur": 6.79,
+      "unit_size": "500g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Pollo a fette convenienza Esselunga (al kg)": {
+      "code": "708021",
+      "last_price_eur": 9.89,
+      "list_price_eur": 9.89,
+      "unit_size": "1 kg (656g = 6.49 €)",
+      "last_seen_date": "2026-10-16"
+    },
+    "Esselunga Naturama trita scelta bovino adulto": {
+      "code": "707400",
+      "last_price_eur": 5.29,
+      "list_price_eur": 5.29,
+      "unit_size": "1 conf",
+      "last_seen_date": "2026-10-16"
+    },
+    "Esselunga suino nodini (bistecche nel filetto) 2 pz 550g": {
+      "last_price_eur": 4.12,
+      "list_price_eur": 4.12,
+      "unit_size": "550g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga filetto di salmone fresco 390g": {
+      "last_price_eur": 8.15,
+      "list_price_eur": 8.15,
+      "unit_size": "390g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga filetto di orata 200g": {
+      "last_price_eur": 5.42,
+      "list_price_eur": 5.42,
+      "unit_size": "200g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Tonno al naturale / olio 4x140g": {
+      "code": "431240",
+      "last_price_eur": 7.19,
+      "list_price_eur": 7.19,
+      "unit_size": "4x140g",
+      "last_seen_date": "2026-10-16"
+    },
+    "Oggi Pesce Vongole del Pacifico cotte surgelate 1000g": {
+      "last_price_eur": 3.99,
+      "list_price_eur": 3.99,
+      "unit_size": "1 kg",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Speck Alto Adige IGP 100g": {
+      "last_price_eur": 2.89,
+      "list_price_eur": 2.89,
+      "unit_size": "100g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Ferrarini Prosciutto Cotto 100g x2": {
+      "code": "770620",
+      "last_price_eur": 3.99,
+      "list_price_eur": 7.98,
+      "unit_size": "2x100g",
+      "last_seen_date": "2026-10-16"
+    },
+    "Santa Lucia Mozzarella 125g": {
+      "code": "721408",
+      "last_price_eur": 1.49,
+      "list_price_eur": 1.49,
+      "unit_size": "125g",
+      "last_seen_date": "2026-10-16"
+    },
+    "Grana Padano DOP Riserva 20M (al kg)": {
+      "code": "721165",
+      "last_price_eur": 12.98,
+      "list_price_eur": 12.98,
+      "unit_size": "1 kg",
+      "last_seen_date": "2026-10-16"
+    },
+    "Esselunga Tofu al naturale": {
+      "code": "720084",
+      "last_price_eur": 2.89,
+      "list_price_eur": 2.89,
+      "unit_size": "1 conf",
+      "last_seen_date": "2026-10-16"
+    },
+    "Esselunga Yogurt greco 0% grassi bianco 500 g": {
+      "last_price_eur": 2.65,
+      "list_price_eur": 2.65,
+      "unit_size": "500g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Sterzing Vipiteno Yogurt intero Bianco 500 g": {
+      "last_price_eur": 1.49,
+      "list_price_eur": 1.49,
+      "unit_size": "500g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga latte fresco pastorizzato parz. scremato 1 l": {
+      "last_price_eur": 1.19,
+      "list_price_eur": 1.19,
+      "unit_size": "1 L",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Latte parz. scremato UHT lunga conservazione 1000 ml": {
+      "code": "302053",
+      "last_price_eur": 1.09,
+      "list_price_eur": 1.09,
+      "unit_size": "1 L",
+      "last_seen_date": "2026-10-31"
+    },
+    "Parmareggio Burro 400 g": {
+      "last_price_eur": 3.79,
+      "list_price_eur": 3.79,
+      "unit_size": "400g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Ceci 3 x 380 g": {
+      "last_price_eur": 1.85,
+      "list_price_eur": 1.85,
+      "unit_size": "3x380g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Lenticchie 400 g": {
+      "last_price_eur": 0.73,
+      "list_price_eur": 0.73,
+      "unit_size": "400g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Barilla Pasta Spaghetti n.5 1Kg": {
+      "last_price_eur": 1.85,
+      "list_price_eur": 1.85,
+      "unit_size": "1 kg",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Penne rigate pasta di semola grano duro 500 g": {
+      "last_price_eur": 0.65,
+      "list_price_eur": 0.65,
+      "unit_size": "500g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Pane morbido integrale 400 g": {
+      "last_price_eur": 0.99,
+      "list_price_eur": 0.99,
+      "unit_size": "400g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Margherite ripieno ai carciofi 250 g": {
+      "code": "113704",
+      "last_price_eur": 1.88,
+      "list_price_eur": 2.69,
+      "unit_size": "250g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Siam Spring Roll Wrappers Thai Rice Paper 100 g": {
+      "last_price_eur": 3.59,
+      "list_price_eur": 3.59,
+      "unit_size": "100g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Verza Tagliata 400 g": {
+      "last_price_eur": 1.98,
+      "list_price_eur": 1.98,
+      "unit_size": "400g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Spinaci Naturama 500 g": {
+      "code": "755802",
+      "last_price_eur": 1.98,
+      "list_price_eur": 1.98,
+      "unit_size": "500g",
+      "last_seen_date": "2026-10-16"
+    },
+    "Cavolfiore Naturama (al kg)": {
+      "code": "763184",
+      "last_price_eur": 2.48,
+      "list_price_eur": 2.48,
+      "unit_size": "1 kg (624g = 1.55 €)",
+      "last_seen_date": "2026-10-16"
+    },
+    "Broccoletti (al kg)": {
+      "code": "763117",
+      "last_price_eur": 2.58,
+      "list_price_eur": 2.58,
+      "unit_size": "1 kg (584g = 1.51 €)",
+      "last_seen_date": "2026-10-16"
+    },
+    "Finocchi (al kg)": {
+      "code": "763345",
+      "last_price_eur": 1.38,
+      "list_price_eur": 1.38,
+      "unit_size": "1 kg (934g = 1.29 €)",
+      "last_seen_date": "2026-10-16"
+    },
+    "Cuori di Iceberg 200 g": {
+      "code": "755292",
+      "last_price_eur": 0.98,
+      "list_price_eur": 0.98,
+      "unit_size": "200g",
+      "last_seen_date": "2026-10-16"
+    },
+    "Esselunga Naturama Mele Fuji confezionate 1200g": {
+      "last_price_eur": 2.98,
+      "list_price_eur": 2.98,
+      "unit_size": "1.2 kg",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Naturama carotine confezionate 450 g": {
+      "last_price_eur": 0.98,
+      "list_price_eur": 0.98,
+      "unit_size": "450g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Pomodorini grappolo confezionati 500 g": {
+      "code": "763720",
+      "last_price_eur": 3.28,
+      "list_price_eur": 3.28,
+      "unit_size": "500g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Cipolle dorate 1 kg": {
+      "last_price_eur": 1.48,
+      "list_price_eur": 1.48,
+      "unit_size": "1 kg",
+      "last_seen_date": "2026-10-31"
+    },
+    "Esselunga Bio limoni biologici 500 g": {
+      "last_price_eur": 2.38,
+      "list_price_eur": 2.38,
+      "unit_size": "500g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Garofalo Potere al Pomodoro Passata 700 g": {
+      "last_price_eur": 1.49,
+      "list_price_eur": 1.49,
+      "unit_size": "700g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Le Conserve della Nonna Pomodoro Dolce 700 g": {
+      "last_price_eur": 0.99,
+      "list_price_eur": 0.99,
+      "unit_size": "700g",
+      "last_seen_date": "2026-10-31"
+    },
+    "Olio EVO Italiano Oro Verde Carapelli 1 L": {
+      "code": "351194",
+      "last_price_eur": 8.99,
+      "list_price_eur": 11.4,
+      "unit_size": "1 L",
+      "last_seen_date": "2026-10-16"
+    },
+    "Omino Bianco Smacchiafacile pretrattante": {
+      "code": "672110",
+      "last_price_eur": 3.98,
+      "list_price_eur": 3.98,
+      "unit_size": "1 flacone",
+      "last_seen_date": "2026-10-16"
+    },
+    "Ace Trigger Sgrassatore Limone": {
+      "code": "681115",
+      "last_price_eur": 2.2,
+      "list_price_eur": 2.2,
+      "unit_size": "1 spray",
+      "last_seen_date": "2026-10-16"
+    },
+    "Esselunga Bio patate gialle biologiche 1 kg": {
+      "last_price_eur": 2.98,
+      "list_price_eur": 2.98,
+      "unit_size": "1 kg",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Bio broccoletti biologici 500 g": {
+      "last_price_eur": 3.98,
+      "list_price_eur": 3.98,
+      "unit_size": "500g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Naturama Insalatina 100 g": {
+      "last_price_eur": 0.98,
+      "list_price_eur": 0.98,
+      "unit_size": "100g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Insalata aromatica 150 g": {
+      "last_price_eur": 1.18,
+      "list_price_eur": 1.18,
+      "unit_size": "150g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Insalatina di verze 200 g": {
+      "last_price_eur": 0.98,
+      "list_price_eur": 0.98,
+      "unit_size": "200g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga clementine confezionate 1 kg": {
+      "last_price_eur": 1.98,
+      "list_price_eur": 1.98,
+      "unit_size": "1 kg",
+      "last_seen_date": "2026-11-28"
+    },
+    "Kiwi Sungold confezionati 500 g": {
+      "last_price_eur": 4.78,
+      "list_price_eur": 4.78,
+      "unit_size": "500g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Naturama Pomodoro datterino giallo 250 g": {
+      "last_price_eur": 2.38,
+      "list_price_eur": 2.38,
+      "unit_size": "250g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga filetto di branzino 200g": {
+      "last_price_eur": 4.18,
+      "list_price_eur": 4.18,
+      "unit_size": "200g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga filetto di salmone 390g": {
+      "last_price_eur": 8.15,
+      "list_price_eur": 8.15,
+      "unit_size": "390g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Naturama scottona fettine 300g": {
+      "last_price_eur": 8.07,
+      "list_price_eur": 8.07,
+      "unit_size": "300g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Naturama mini filetti di pollo allevato senza uso di antibiotici 350g": {
+      "last_price_eur": 4.64,
+      "list_price_eur": 4.64,
+      "unit_size": "350g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga 6 Uova fresche medie da allevamento all'aperto": {
+      "last_price_eur": 1.99,
+      "list_price_eur": 1.99,
+      "unit_size": "6 uova",
+      "last_seen_date": "2026-11-28"
+    },
+    "Caseificio Pugliese Ricotta Fresca 220 g": {
+      "last_price_eur": 1.53,
+      "list_price_eur": 1.53,
+      "unit_size": "220g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Mozzarella di bufala campana DOP 250 g": {
+      "last_price_eur": 2.99,
+      "list_price_eur": 2.99,
+      "unit_size": "250g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Ferrarini il Ferrarini Prosciutto Cotto Alta Qualità 100 g": {
+      "last_price_eur": 3.49,
+      "list_price_eur": 3.49,
+      "unit_size": "100g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Pane morbido ai 6 cereali 400 g": {
+      "last_price_eur": 1.29,
+      "list_price_eur": 1.29,
+      "unit_size": "400g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Equilibrio Fiocchi di avena 300 g": {
+      "last_price_eur": 1.59,
+      "list_price_eur": 1.59,
+      "unit_size": "300g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga 100% Arachidi crema di arachidi tostate 180 g": {
+      "last_price_eur": 2.79,
+      "list_price_eur": 2.79,
+      "unit_size": "180g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Cioccolato fondente extra 100 g": {
+      "last_price_eur": 1.49,
+      "list_price_eur": 1.49,
+      "unit_size": "100g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Smart Aceto di vino bianco 1 L": {
+      "last_price_eur": 0.75,
+      "list_price_eur": 0.75,
+      "unit_size": "1 L",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Tonno all'olio di oliva 4 x 140 g": {
+      "last_price_eur": 7.19,
+      "list_price_eur": 7.19,
+      "unit_size": "4x140g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Tonno al naturale 3 x 80 g": {
+      "last_price_eur": 2.59,
+      "list_price_eur": 2.59,
+      "unit_size": "3x80g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Smart Bicarbonato di sodio purissimo 500 g": {
+      "last_price_eur": 0.79,
+      "list_price_eur": 0.79,
+      "unit_size": "500g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Esselunga Cola zero 1 L": {
+      "last_price_eur": 0.64,
+      "list_price_eur": 0.64,
+      "unit_size": "1 L",
+      "last_seen_date": "2026-11-28"
+    },
+    "FUZE TEA, Tè Nero Pesca e Rosa Zero Zuccheri PET 400 ml": {
+      "last_price_eur": 0.69,
+      "list_price_eur": 0.69,
+      "unit_size": "400 ml",
+      "last_seen_date": "2026-11-28"
+    },
+    "Orogel Il Benessere Virtù di Zuppa Leggerezza Verdure con Cereali Integrali Surgelati 500 g": {
+      "last_price_eur": 1.49,
+      "list_price_eur": 1.49,
+      "unit_size": "500g",
+      "last_seen_date": "2026-11-28"
+    },
+    "Smart Gamberi indopacifici sgusciati, scottati e surgelati 400 g": {
+      "last_price_eur": 3.99,
+      "list_price_eur": 3.99,
+      "unit_size": "400g",
+      "last_seen_date": "2026-11-28"
+    }
   }
 }

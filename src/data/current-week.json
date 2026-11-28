@@ -10,181 +10,184 @@
     "fiber_g": 42
   },
   "cart_summary": {
-    "total_estimated_eur": 95.77,
-    "gross_total_eur": 95.77,
+    "total_estimated_eur": 111.38,
+    "gross_total_eur": 111.38,
     "discount_eur": 0.0,
-    "items_count": 30,
+    "items_count": 29,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-    "last_updated": "2026-11-28T13:02:00Z",
-    "store": "Esselunga (Spesa per 2 — Davide & Cecilia)",
+    "last_updated": "2026-11-28T13:12:00Z",
+    "store": "LOCKER Esselunga Via Adriano Milano — Ordine #157749525",
+    "order_number": "157749525",
+    "pickup_slot": "Domenica 29/11/2026, ore 12:30 - 16:00",
+    "payment_method": "Pagamento Online",
     "grouped_items": [
       {
-        "category": "Proteine (Carne, Pesce, Uova, Legumi, Latticini)",
+        "category": "Carne, Pesce e Uova",
         "items": [
           {
-            "name": "Esselunga Naturama filetto di pollo a fette senza antibiotici 500g",
-            "qty": "1 conf (500g)",
-            "estimated_eur": 6.79
+            "name": "Esselunga filetto di branzino 200g",
+            "qty": "2 × 200g",
+            "estimated_eur": 8.36
           },
           {
-            "name": "Esselunga Naturama fettine scelte di bovino adulto (~280g)",
-            "qty": "1 conf (~280g)",
-            "estimated_eur": 5.9
-          },
-          {
-            "name": "Esselunga filetto di orata 200g",
-            "qty": "2 conf (400g)",
-            "estimated_eur": 10.84
-          },
-          {
-            "name": "Esselunga filetto di salmone fresco 390g",
-            "qty": "1 conf (390g)",
+            "name": "Esselunga filetto di salmone 390g",
+            "qty": "1 pz (390g)",
             "estimated_eur": 8.15
           },
           {
-            "name": "Esselunga Tonno al naturale 3 x 80g",
-            "qty": "1 pack (240g)",
-            "estimated_eur": 3.2
+            "name": "Esselunga Naturama scottona fettine 300g",
+            "qty": "1 pz (300g)",
+            "estimated_eur": 8.07
           },
           {
-            "name": "Esselunga Naturama uova allevate all'aperto (6 pz)",
-            "qty": "2 conf (12 uova)",
-            "estimated_eur": 4.5
+            "name": "Esselunga Naturama mini filetti di pollo allevato senza uso di antibiotici 350g",
+            "qty": "2 × 350g",
+            "estimated_eur": 9.28
           },
           {
-            "name": "Esselunga Ceci lessati 3 x 380g",
-            "qty": "1 tris (1140g)",
-            "estimated_eur": 1.85
-          },
-          {
-            "name": "Esselunga Lenticchie lessate 400g",
-            "qty": "1 barattolo (400g)",
-            "estimated_eur": 0.73
-          },
-          {
-            "name": "Esselunga Fagioli cannellini lessati 400g",
-            "qty": "1 barattolo (400g)",
-            "estimated_eur": 0.75
-          },
-          {
-            "name": "Esselunga Ricotta fresca vaccina pastorizzata 250g",
-            "qty": "1 conf (250g)",
-            "estimated_eur": 1.45
-          },
-          {
-            "name": "Santa Lucia Mozzarella 125g",
-            "qty": "2 conf (250g)",
-            "estimated_eur": 2.98
-          },
-          {
-            "name": "Esselunga Naturama fesa di tacchino arrosto senza nitriti 100g",
-            "qty": "2 vaschette (200g)",
-            "estimated_eur": 4.9
-          }
-        ]
-      },
-      {
-        "category": "Dispensa e Forno",
-        "items": [
-          {
-            "name": "Esselunga Pane ai 4 cereali del forno (~450g)",
-            "qty": "1 pagnotta (~450g)",
-            "estimated_eur": 2.6
-          },
-          {
-            "name": "Esselunga Equilibrio Crema 100% arachidi 350g",
-            "qty": "1 vasetto (350g)",
-            "estimated_eur": 3.49
-          },
-          {
-            "name": "Esselunga Fiocchi d'avena integrali 500g",
-            "qty": "1 pacco (500g)",
-            "estimated_eur": 1.19
-          },
-          {
-            "name": "Esselunga Riso Basmati integrale 500g",
-            "qty": "1 pacco (500g)",
-            "estimated_eur": 2.15
-          },
-          {
-            "name": "Esselunga Naturama Patate confezionate 1,5 kg",
-            "qty": "1 rete (1.5 kg)",
-            "estimated_eur": 2.48
-          },
-          {
-            "name": "Solvay Bicarbonato di sodio puro 500g",
-            "qty": "1 conf (500g)",
-            "estimated_eur": 1.29
-          },
-          {
-            "name": "Esselunga Aceto di vino bianco 1 L",
-            "qty": "1 bottiglia (1 L)",
-            "estimated_eur": 1.15
-          }
-        ]
-      },
-      {
-        "category": "Frutta e Verdura Fresca",
-        "items": [
-          {
-            "name": "Esselunga Naturama Pomodorini datterini gialli 350g",
-            "qty": "1 vaschetta (350g)",
-            "estimated_eur": 2.48
-          },
-          {
-            "name": "Esselunga Naturama Mele Fuji confezionate 1200g",
-            "qty": "1 cestino (1.2 kg)",
-            "estimated_eur": 2.98
-          },
-          {
-            "name": "Esselunga Naturama Kiwi verdi 1 kg",
-            "qty": "1 conf (1 kg)",
-            "estimated_eur": 3.29
-          },
-          {
-            "name": "Esselunga Naturama Clementine confezionate 1,5 kg",
-            "qty": "1 rete (1.5 kg)",
-            "estimated_eur": 2.98
-          },
-          {
-            "name": "Esselunga Naturama Broccoletti (~600g)",
-            "qty": "1 conf (~600g)",
-            "estimated_eur": 1.55
-          },
-          {
-            "name": "Verza tagliata Esselunga 400g",
-            "qty": "1 busta (400g)",
-            "estimated_eur": 1.98
-          },
-          {
-            "name": "Esselunga Cuori di Iceberg 200g",
-            "qty": "2 buste (400g)",
-            "estimated_eur": 1.96
-          },
-          {
-            "name": "Esselunga Minestrone surgelato al naturale senza patate 750g",
-            "qty": "1 busta (750g)",
-            "estimated_eur": 1.99
-          }
-        ]
-      },
-      {
-        "category": "Casa (da Alexa)",
-        "items": [
-          {
-            "name": "Omino Bianco Smacchiafacile pretrattante",
-            "qty": "1 flacone",
+            "name": "Esselunga 6 Uova fresche medie da allevamento all'aperto",
+            "qty": "2 × 6 uova",
             "estimated_eur": 3.98
           },
           {
-            "name": "Ace Trigger Sgrassatore spray al limone",
-            "qty": "1 spray",
-            "estimated_eur": 2.2
+            "name": "Esselunga Tonno all'olio di oliva 4 x 140 g",
+            "qty": "1 pz (4x140g)",
+            "estimated_eur": 7.19
           },
           {
-            "name": "Vileda Manico universale per mocio",
-            "qty": "1 pz",
+            "name": "Esselunga Tonno al naturale 3 x 80 g",
+            "qty": "1 pz (3x80g)",
+            "estimated_eur": 2.59
+          },
+          {
+            "name": "Smart Gamberi indopacifici sgusciati, scottati e surgelati 400 g",
+            "qty": "1 pz (400g)",
             "estimated_eur": 3.99
+          }
+        ]
+      },
+      {
+        "category": "Latticini e Affettati",
+        "items": [
+          {
+            "name": "Caseificio Pugliese Ricotta Fresca 220 g",
+            "qty": "1 pz (220g)",
+            "estimated_eur": 1.53
+          },
+          {
+            "name": "Esselunga Mozzarella di bufala campana DOP 250 g",
+            "qty": "2 × 250g",
+            "estimated_eur": 5.98
+          },
+          {
+            "name": "Ferrarini il Ferrarini Prosciutto Cotto Alta Qualità 100 g",
+            "qty": "2 × 100g",
+            "estimated_eur": 6.98
+          }
+        ]
+      },
+      {
+        "category": "Frutta e Verdura",
+        "items": [
+          {
+            "name": "Esselunga Bio patate gialle biologiche 1 kg",
+            "qty": "1 pz (1 kg)",
+            "estimated_eur": 2.98
+          },
+          {
+            "name": "Esselunga Bio broccoletti biologici 500 g",
+            "qty": "1 pz (500g)",
+            "estimated_eur": 3.98
+          },
+          {
+            "name": "Esselunga Naturama Insalatina 100 g",
+            "qty": "1 pz (100g)",
+            "estimated_eur": 0.98
+          },
+          {
+            "name": "Esselunga Insalata aromatica 150 g",
+            "qty": "1 pz (150g)",
+            "estimated_eur": 1.18
+          },
+          {
+            "name": "Esselunga Insalatina di verze 200 g",
+            "qty": "1 pz (200g)",
+            "estimated_eur": 0.98
+          },
+          {
+            "name": "Esselunga clementine confezionate 1 kg",
+            "qty": "1 pz (1 kg)",
+            "estimated_eur": 1.98
+          },
+          {
+            "name": "Esselunga Naturama Mele Fuji confezionate 1200g",
+            "qty": "1 pz (1.2 kg)",
+            "estimated_eur": 2.98
+          },
+          {
+            "name": "Kiwi Sungold confezionati 500 g",
+            "qty": "2 × 500g",
+            "estimated_eur": 9.56
+          },
+          {
+            "name": "Esselunga Naturama Pomodoro datterino giallo 250 g",
+            "qty": "1 pz (250g)",
+            "estimated_eur": 2.38
+          }
+        ]
+      },
+      {
+        "category": "Dispensa, Forno e Surgelati",
+        "items": [
+          {
+            "name": "Esselunga Pane morbido ai 6 cereali 400 g",
+            "qty": "1 pz (400g)",
+            "estimated_eur": 1.29
+          },
+          {
+            "name": "Esselunga Equilibrio Fiocchi di avena 300 g",
+            "qty": "1 pz (300g)",
+            "estimated_eur": 1.59
+          },
+          {
+            "name": "Esselunga 100% Arachidi crema di arachidi tostate 180 g",
+            "qty": "1 pz (180g)",
+            "estimated_eur": 2.79
+          },
+          {
+            "name": "Esselunga Cioccolato fondente extra 100 g",
+            "qty": "1 pz (100g)",
+            "estimated_eur": 1.49
+          },
+          {
+            "name": "Orogel Il Benessere Virtù di Zuppa Leggerezza Verdure con Cereali Integrali Surgelati 500 g",
+            "qty": "2 × 500g",
+            "estimated_eur": 2.98
+          }
+        ]
+      },
+      {
+        "category": "Bevande e Casa",
+        "items": [
+          {
+            "name": "Smart Aceto di vino bianco 1 L",
+            "qty": "1 pz (1 L)",
+            "estimated_eur": 0.75
+          },
+          {
+            "name": "Smart Bicarbonato di sodio purissimo 500 g",
+            "qty": "1 pz (500g)",
+            "estimated_eur": 0.79
+          },
+          {
+            "name": "Esselunga Cola zero 1 L",
+            "qty": "6 × 1 L",
+            "estimated_eur": 3.84
+          },
+          {
+            "name": "FUZE TEA, Tè Nero Pesca e Rosa Zero Zuccheri PET 400 ml",
+            "qty": "4 × 400 ml",
+            "estimated_eur": 2.76
           }
         ]
       }
@@ -379,9 +382,9 @@
       "date": "2026-11-29",
       "daily_macros": {
         "kcal": 2060,
-        "proteins_g": 88,
+        "proteins_g": 87,
         "carbs_g": 266,
-        "fats_g": 66
+        "fats_g": 67
       },
       "meals": {
         "colazione": {
@@ -503,14 +506,14 @@
         "cena": {
           "id": "domenica-cena",
           "meal_type": "cena",
-          "title": "Piadine con Grana Padano, finocchio fresco e carote",
-          "subtitle": "Alternativa da piano alla Cena di Compleanno di Ceci con Saro — tutto già in casa",
+          "title": "Piadine con Esselunga Mozzarella di bufala campana DOP, finocchio e carote",
+          "subtitle": "Alternativa da piano alla Cena di Compleanno di Ceci — bufala ritirata dal Locker (12:30-16:00)",
           "category": "Formaggi",
           "kcal": 735,
           "macros": {
             "carbs_g": 76,
-            "proteins_g": 32,
-            "fats_g": 32
+            "proteins_g": 31,
+            "fats_g": 33
           },
           "ingredients": [
             {
@@ -519,8 +522,8 @@
               "category": "dispensa"
             },
             {
-              "name": "Grana Padano",
-              "qty": "65g",
+              "name": "Esselunga Mozzarella di bufala campana DOP 250 g",
+              "qty": "100g",
               "category": "latticini"
             },
             {
@@ -540,8 +543,8 @@
             }
           ],
           "recipe_steps": [
-            "Scaldare le piadine in padella e farcire con scaglie di Grana Padano.",
-            "Servire con finocchio e carote lavate a julienne condite con olio EVO e succo di limone."
+            "Scaldare le piadine in padella e farcire con Esselunga Mozzarella di bufala DOP ben sgocciolata.",
+            "Servire con finocchio e carote lavate con bicarbonato, condite con olio EVO e succo di limone."
           ],
           "prep_time_min": 6,
           "cook_time_min": 4,
@@ -586,16 +589,16 @@
       "date": "2026-11-30",
       "daily_macros": {
         "kcal": 2060,
-        "proteins_g": 110,
-        "carbs_g": 258,
-        "fats_g": 60
+        "proteins_g": 107,
+        "carbs_g": 260,
+        "fats_g": 61
       },
       "meals": {
         "colazione": {
           "id": "lunedi-colazione",
           "meal_type": "colazione",
           "title": "Muesli croccante al cioccolato con latte parzialmente scremato",
-          "subtitle": "Colazione per finire i cereali già aperti in dispensa",
+          "subtitle": "Colazione con cereali già aperti in dispensa",
           "category": "Colazione",
           "kcal": 350,
           "macros": {
@@ -610,7 +613,7 @@
               "category": "dispensa"
             },
             {
-              "name": "Latte parzialmente scremato",
+              "name": "Latte parzialmente scremato UHT Esselunga",
               "qty": "200ml",
               "category": "latticini"
             }
@@ -625,35 +628,25 @@
         "pranzo": {
           "id": "lunedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Penne rigate Esselunga con lenticchie in umido, carote e pomodorini gialli",
-          "subtitle": "Piatto unico ad alta fibra con limone finale per assorbimento ferro",
+          "title": "Zuppa Orogel Virtù di Leggerezza con penne rigate Esselunga",
+          "subtitle": "Verdure e cereali integrali surgelati con pasta al dente e olio EVO",
           "category": "Legumi",
           "kcal": 620,
           "macros": {
-            "carbs_g": 92,
-            "proteins_g": 27,
-            "fats_g": 14
+            "carbs_g": 94,
+            "proteins_g": 24,
+            "fats_g": 15
           },
           "ingredients": [
             {
+              "name": "Orogel Virtù di Zuppa Leggerezza",
+              "qty": "250g",
+              "category": "frutta_verdura"
+            },
+            {
               "name": "Penne rigate Esselunga",
-              "qty": "90g",
+              "qty": "80g",
               "category": "dispensa"
-            },
-            {
-              "name": "Esselunga Lenticchie lessate 400g",
-              "qty": "150g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Carote fresche",
-              "qty": "150g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Esselunga Naturama Pomodorini datterini gialli",
-              "qty": "100g",
-              "category": "frutta_verdura"
             },
             {
               "name": "Olio EVO Carapelli",
@@ -662,19 +655,18 @@
             }
           ],
           "recipe_steps": [
-            "Cuocere le penne rigate Esselunga al dente in acqua leggermente salata.",
-            "Stufare carote a rondelle e pomodorini gialli in padella con lenticchie sciacquate e un filo d'acqua.",
-            "Mantecare la pasta e condire con 10g di olio EVO a crudo e succo di limone."
+            "Cuocere la zuppa Orogel Virtù di Leggerezza secondo istruzioni e unire le penne rigate al dente negli ultimi minuti.",
+            "Completare con 10g di olio EVO a crudo e succo di limone."
           ],
-          "prep_time_min": 8,
-          "cook_time_min": 15,
+          "prep_time_min": 4,
+          "cook_time_min": 14,
           "image_url": "/recipes/lunedi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "lunedi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Torta cremosa allo yogurt al forno e mela",
-          "subtitle": "Merenda dolce senza zuccheri aggiunti in eccesso",
+          "title": "Torta cremosa allo yogurt al forno e mela Fuji Naturama",
+          "subtitle": "Torta fatta in casa con yogurt da smaltire, uova e amido Amizea",
           "category": "Spuntino",
           "kcal": 215,
           "macros": {
@@ -684,28 +676,28 @@
           },
           "ingredients": [
             {
-              "name": "Torta cremosa allo yogurt",
+              "name": "Torta cremosa allo yogurt (yogurt intero, uova, Amizea, limone)",
               "qty": "1 fetta (~140g)",
               "category": "latticini"
             },
             {
-              "name": "Mela Fuji",
+              "name": "Esselunga Naturama Mele Fuji",
               "qty": "150g",
               "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Servire una fetta di torta allo yogurt con una mela Fuji fresca lavata."
+            "Cuocere la torta allo yogurt (750-800g yogurt intero, 3 uova, 65g Amizea, scorza di limone) a 170°C per 50-55 min e gustare una fetta con mela Fuji lavata."
           ],
-          "prep_time_min": 2,
-          "cook_time_min": 0,
+          "prep_time_min": 10,
+          "cook_time_min": 55,
           "image_url": "/recipes/placeholder-dish.svg"
         },
         "cena": {
           "id": "lunedi-cena",
           "meal_type": "cena",
-          "title": "Petto di pollo Naturama alla piastra con zucchine, carote e pane 4 cereali",
-          "subtitle": "Seconda cena proteica magra usando zucchine e carote di casa",
+          "title": "Mini filetti di pollo Naturama alla piastra con zucchine, carote e pane ai 6 cereali",
+          "subtitle": "Carne bianca senza antibiotici cotta al cuore",
           "category": "Carne Bianca",
           "kcal": 680,
           "macros": {
@@ -715,7 +707,7 @@
           },
           "ingredients": [
             {
-              "name": "Petto di pollo Naturama senza antibiotici",
+              "name": "Esselunga Naturama mini filetti di pollo 350g",
               "qty": "150g",
               "category": "carne_pesce"
             },
@@ -730,19 +722,19 @@
               "category": "frutta_verdura"
             },
             {
-              "name": "Pane 4 cereali",
+              "name": "Esselunga Pane morbido ai 6 cereali",
               "qty": "100g",
               "category": "dispensa"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Grigliare le fette di petto di pollo su piastra ben calda assicurando cottura completa al cuore.",
-            "Saltare zucchine e carote a bastoncini in padella, condire con olio EVO e limone e accompagnare con pane 4 cereali tostato."
+            "Grigliare i mini filetti di pollo Naturama fino a cottura completa al cuore.",
+            "Saltare zucchine e carote a bastoncini e accompagnare con pane morbido ai 6 cereali tostato e olio EVO a crudo."
           ],
           "prep_time_min": 8,
           "cook_time_min": 12,
@@ -751,8 +743,8 @@
         "dopocena": {
           "id": "lunedi-dopocena",
           "meal_type": "dopocena",
-          "title": "Clementine fresche e Grana Padano",
-          "subtitle": "Spuntino serale bilanciato con calcio e vitamina C",
+          "title": "Clementine Esselunga e Grana Padano",
+          "subtitle": "Spuntino serale con agrumi di stagione e calcio",
           "category": "Dopocena",
           "kcal": 195,
           "macros": {
@@ -762,7 +754,7 @@
           },
           "ingredients": [
             {
-              "name": "Clementine fresche",
+              "name": "Esselunga clementine confezionate",
               "qty": "150g",
               "category": "frutta_verdura"
             },
@@ -773,7 +765,7 @@
             }
           ],
           "recipe_steps": [
-            "Accompagnare 150g di clementine fresche con 30g di Grana Padano della scorta in frigo."
+            "Abbinare 150g di clementine con 30g di Grana Padano della scorta in frigo."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -795,8 +787,8 @@
         "colazione": {
           "id": "martedi-colazione",
           "meal_type": "colazione",
-          "title": "Porridge caldo di fiocchi d'avena con latte e kiwi",
-          "subtitle": "Colazione ad alta sazietà e fibra per entrambi",
+          "title": "Porridge di fiocchi d'avena Esselunga Equilibrio con latte e Kiwi Sungold",
+          "subtitle": "Colazione calda ad alta fibra",
           "category": "Colazione",
           "kcal": 360,
           "macros": {
@@ -806,24 +798,24 @@
           },
           "ingredients": [
             {
-              "name": "Fiocchi d'avena integrali",
+              "name": "Esselunga Equilibrio Fiocchi di avena 300 g",
               "qty": "50g",
               "category": "dispensa"
             },
             {
-              "name": "Latte parzialmente scremato",
+              "name": "Latte parzialmente scremato UHT Esselunga",
               "qty": "200ml",
               "category": "latticini"
             },
             {
-              "name": "Kiwi verdi",
+              "name": "Kiwi Sungold",
               "qty": "120g",
               "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Cuocere 50g di fiocchi d'avena in 200ml di latte per 4-5 minuti mescolando.",
-            "Completare con kiwi verde fresco a fettine."
+            "Cuocere 50g di fiocchi d'avena Esselunga Equilibrio in 200ml di latte per 4-5 minuti.",
+            "Completare con Kiwi Sungold a fettine."
           ],
           "prep_time_min": 2,
           "cook_time_min": 5,
@@ -832,8 +824,8 @@
         "pranzo": {
           "id": "martedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Uova strapazzate ben cotte con zucchine, pomodorini gialli e pane ai 4 cereali",
-          "subtitle": "Piatto proteico con uova fresche arrivate con la spesa",
+          "title": "Uova strapazzate ben cotte con zucchine, pomodoro datterino giallo e pane ai 6 cereali",
+          "subtitle": "Pasto proteico rapido con uova Esselunga allevate all'aperto",
           "category": "Uova",
           "kcal": 615,
           "macros": {
@@ -843,7 +835,7 @@
           },
           "ingredients": [
             {
-              "name": "Esselunga Naturama uova allevate all'aperto",
+              "name": "Esselunga Uova fresche da allevamento all'aperto",
               "qty": "2 uova",
               "category": "latticini"
             },
@@ -853,12 +845,12 @@
               "category": "frutta_verdura"
             },
             {
-              "name": "Esselunga Naturama Pomodorini datterini gialli",
-              "qty": "150g",
+              "name": "Esselunga Naturama Pomodoro datterino giallo",
+              "qty": "125g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Esselunga Pane ai 4 cereali del forno",
+              "name": "Esselunga Pane morbido ai 6 cereali",
               "qty": "100g",
               "category": "dispensa"
             },
@@ -869,9 +861,8 @@
             }
           ],
           "recipe_steps": [
-            "Spadellare le zucchine a rondelle e i pomodorini gialli tagliati a metà con mezzo olio EVO.",
-            "Aggiungere 2 uova sbattute e cuocere fino a completa rappresa.",
-            "Servire con pane ai 4 cereali tostato e olio EVO restante a crudo."
+            "Spadellare zucchine e datterini gialli con mezzo olio EVO.",
+            "Unire 2 uova sbattute cuocendo fino a completa rappresa e servire con pane ai 6 cereali tostato."
           ],
           "prep_time_min": 6,
           "cook_time_min": 10,
@@ -880,8 +871,8 @@
         "spuntino_pomeriggio": {
           "id": "martedi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt bianco intero con mela Fuji e mandorle",
-          "subtitle": "Smaltimento yogurt intero di casa con frutta croccante",
+          "title": "Yogurt bianco intero con mela Fuji Naturama e mandorle",
+          "subtitle": "Smaltimento yogurt intero di casa con mela e frutta secca",
           "category": "Spuntino",
           "kcal": 230,
           "macros": {
@@ -891,23 +882,23 @@
           },
           "ingredients": [
             {
-              "name": "Yogurt bianco intero",
+              "name": "Yogurt intero bianco",
               "qty": "150g",
               "category": "latticini"
             },
             {
-              "name": "Mela Fuji",
+              "name": "Esselunga Naturama Mele Fuji",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Mandorle",
+              "name": "Mandorle al naturale",
               "qty": "15g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Mescolare 150g di yogurt intero con mela a cubetti e mandorle tritate grossolanamente."
+            "Unire 150g di yogurt intero a mela Fuji lavata a dadini e 15g di mandorle."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -916,8 +907,8 @@
         "cena": {
           "id": "martedi-cena",
           "meal_type": "cena",
-          "title": "Trancio di salmone fresco al forno al limone con broccoli e patate",
-          "subtitle": "Fonte naturale di Omega-3 cotta al forno a cuore completo",
+          "title": "Esselunga filetto di salmone al forno al limone con broccoletti bio e patate gialle bio",
+          "subtitle": "Salmone fresco ricco di Omega-3 cotto al cuore",
           "category": "Pesce",
           "kcal": 685,
           "macros": {
@@ -927,17 +918,17 @@
           },
           "ingredients": [
             {
-              "name": "Trancio di salmone fresco",
+              "name": "Esselunga filetto di salmone 390g",
               "qty": "140g",
               "category": "carne_pesce"
             },
             {
-              "name": "Broccoli",
-              "qty": "200g",
+              "name": "Esselunga Bio broccoletti biologici 500 g",
+              "qty": "250g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Patate Naturama",
+              "name": "Esselunga Bio patate gialle biologiche 1 kg",
               "qty": "250g",
               "category": "frutta_verdura"
             },
@@ -947,14 +938,14 @@
               "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Disporre il trancio di salmone in teglia con patate a spicchi sottili e cime di broccoli.",
-            "Condire con succo di limone, erbe aromatiche e olio EVO; cuocere in forno a 190°C per 22-25 minuti."
+            "Infornare il filetto di salmone con patate a spicchi e broccoletti biologici a 190°C per 22-25 minuti.",
+            "Condire con succo di limone e olio EVO a crudo."
           ],
           "prep_time_min": 10,
           "cook_time_min": 25,
@@ -963,8 +954,8 @@
         "dopocena": {
           "id": "martedi-dopocena",
           "meal_type": "dopocena",
-          "title": "Clementine e cioccolato fondente extra",
-          "subtitle": "Chiusura leggera post-cena",
+          "title": "Clementine Esselunga e cioccolato fondente extra",
+          "subtitle": "Chiusura serale leggera",
           "category": "Dopocena",
           "kcal": 175,
           "macros": {
@@ -974,18 +965,18 @@
           },
           "ingredients": [
             {
-              "name": "Clementine",
+              "name": "Esselunga clementine confezionate",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Cioccolato fondente extra",
+              "name": "Esselunga Cioccolato fondente extra 100 g",
               "qty": "15g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Consumare 150g di clementine fresche con 15g di cioccolato fondente extra."
+            "Consumare 150g di clementine con 15g di cioccolato fondente extra Esselunga."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -1007,8 +998,8 @@
         "colazione": {
           "id": "mercoledi-colazione",
           "meal_type": "colazione",
-          "title": "Pane 4 cereali tostato con crema di arachidi 100% e latte",
-          "subtitle": "Colazione con grassi sani e zero zuccheri aggiunti",
+          "title": "Pane morbido ai 6 cereali tostato con crema di arachidi 100% Esselunga e latte",
+          "subtitle": "Colazione proteica con crema 100% arachidi tostate",
           "category": "Colazione",
           "kcal": 365,
           "macros": {
@@ -1018,24 +1009,23 @@
           },
           "ingredients": [
             {
-              "name": "Pane 4 cereali",
+              "name": "Esselunga Pane morbido ai 6 cereali",
               "qty": "75g",
               "category": "dispensa"
             },
             {
-              "name": "Crema di arachidi 100%",
+              "name": "Esselunga 100% Arachidi crema 180 g",
               "qty": "15g",
               "category": "dispensa"
             },
             {
-              "name": "Latte parzialmente scremato",
+              "name": "Latte parzialmente scremato UHT Esselunga",
               "qty": "200ml",
               "category": "latticini"
             }
           ],
           "recipe_steps": [
-            "Tostare il pane 4 cereali e spalmare 15g di crema di arachidi 100%.",
-            "Accompagnare con 200ml di latte caldo."
+            "Tostare il pane ai 6 cereali, spalmare 15g di crema di arachidi 100% Esselunga e accompagnare con 200ml di latte."
           ],
           "prep_time_min": 3,
           "cook_time_min": 2,
@@ -1044,8 +1034,8 @@
         "pranzo": {
           "id": "mercoledi-pranzo",
           "meal_type": "pranzo",
-          "title": "Pane 4 cereali con fesa di tacchino arrosto senza nitriti e finocchio",
-          "subtitle": "Slot affettato magro sicuro anche in gravidanza grazie alla cottura arrosto senza nitriti",
+          "title": "Pane morbido ai 6 cereali con Prosciutto Cotto Ferrarini e Insalata aromatica",
+          "subtitle": "Affettato cotto alta qualità sicuro in gravidanza con insalata lavata al bicarbonato",
           "category": "Affettati Magri",
           "kcal": 560,
           "macros": {
@@ -1055,29 +1045,29 @@
           },
           "ingredients": [
             {
-              "name": "Fesa di tacchino arrosto senza nitriti",
+              "name": "Ferrarini Prosciutto Cotto Alta Qualità 100 g",
               "qty": "100g",
               "category": "carne_pesce"
             },
             {
-              "name": "Pane 4 cereali",
+              "name": "Esselunga Pane morbido ai 6 cereali",
               "qty": "110g",
               "category": "dispensa"
             },
             {
-              "name": "Finocchio fresco",
-              "qty": "200g",
+              "name": "Esselunga Insalata aromatica 150 g",
+              "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Comporre un panino o piatto freddo con fesa di tacchino arrosto e finocchio lavato con bicarbonato e acqua corrente.",
-            "Condire la verdura con olio EVO e limone."
+            "Lavare accuratamente l'insalata aromatica con bicarbonato Smart e acqua corrente.",
+            "Servire con 100g di prosciutto cotto alta qualità Ferrarini, pane ai 6 cereali tostato e olio EVO."
           ],
           "prep_time_min": 5,
           "cook_time_min": 0,
@@ -1086,8 +1076,8 @@
         "spuntino_pomeriggio": {
           "id": "mercoledi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Torta cremosa allo yogurt al forno con confettura ai frutti di bosco",
-          "subtitle": "Merenda golosa e bilanciata",
+          "title": "Torta cremosa allo yogurt al forno con confettura frutti di bosco",
+          "subtitle": "Merenda bilanciata fatta in casa",
           "category": "Spuntino",
           "kcal": 225,
           "macros": {
@@ -1108,7 +1098,7 @@
             }
           ],
           "recipe_steps": [
-            "Completare la fetta di torta allo yogurt con un cucchiaino di confettura ai frutti di bosco."
+            "Servire una fetta di torta allo yogurt con un cucchiaino di confettura ai frutti di bosco."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -1117,8 +1107,8 @@
         "cena": {
           "id": "mercoledi-cena",
           "meal_type": "cena",
-          "title": "Uova al tegamino con pomodorini gialli, capperi e pane 4 cereali",
-          "subtitle": "Cena veloce con uova ben cotte e passata o pomodorini",
+          "title": "Uova al tegamino ben cotte con datterini gialli, capperi e pane ai 6 cereali",
+          "subtitle": "Cena rapida con cottura completa del tuorlo",
           "category": "Uova",
           "kcal": 690,
           "macros": {
@@ -1128,35 +1118,34 @@
           },
           "ingredients": [
             {
-              "name": "Uova allevate all'aperto",
+              "name": "Esselunga Uova fresche da allevamento all'aperto",
               "qty": "2 uova",
               "category": "latticini"
             },
             {
-              "name": "Pomodorini gialli",
-              "qty": "200g",
+              "name": "Esselunga Naturama Pomodoro datterino giallo",
+              "qty": "125g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Capperi dissalati",
+              "name": "Capperi Coop",
               "qty": "10g",
               "category": "condimenti"
             },
             {
-              "name": "Pane 4 cereali",
+              "name": "Esselunga Pane morbido ai 6 cereali",
               "qty": "110g",
               "category": "dispensa"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Cuocere i pomodorini gialli in padella con mezzo olio EVO e capperi sciacquati per 8 minuti.",
-            "Rompere 2 uova nel sughetto e coprire con coperchio finché il tuorlo è completamente sodo.",
-            "Servire con pane 4 cereali tostato."
+            "Cuocere i datterini gialli in padella con mezzo olio EVO e capperi dissalati.",
+            "Rompere 2 uova e cuocere con coperchio finché albume e tuorlo sono completamente sodi; servire con pane ai 6 cereali."
           ],
           "prep_time_min": 5,
           "cook_time_min": 12,
@@ -1165,8 +1154,8 @@
         "dopocena": {
           "id": "mercoledi-dopocena",
           "meal_type": "dopocena",
-          "title": "Kiwi verdi e Grana Padano",
-          "subtitle": "Spuntino serale semplice e pratico",
+          "title": "Kiwi Sungold e Grana Padano",
+          "subtitle": "Spuntino serale semplice",
           "category": "Dopocena",
           "kcal": 220,
           "macros": {
@@ -1176,7 +1165,7 @@
           },
           "ingredients": [
             {
-              "name": "Kiwi verdi",
+              "name": "Kiwi Sungold",
               "qty": "150g",
               "category": "frutta_verdura"
             },
@@ -1187,7 +1176,7 @@
             }
           ],
           "recipe_steps": [
-            "Sbucciare i kiwi e gustare con 30g di Grana Padano."
+            "Sbucciare i Kiwi Sungold e gustare con 30g di Grana Padano."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -1201,9 +1190,9 @@
       "date": "2026-12-03",
       "daily_macros": {
         "kcal": 2060,
-        "proteins_g": 105,
-        "carbs_g": 256,
-        "fats_g": 64
+        "proteins_g": 99,
+        "carbs_g": 258,
+        "fats_g": 66
       },
       "meals": {
         "colazione": {
@@ -1225,13 +1214,13 @@
               "category": "dispensa"
             },
             {
-              "name": "Latte parzialmente scremato",
+              "name": "Latte parzialmente scremato UHT Esselunga",
               "qty": "200ml",
               "category": "latticini"
             }
           ],
           "recipe_steps": [
-            "Unire 50g di Cheerios integrali in una tazza di latte parzialmente scremato."
+            "Versare 50g di Cheerios in una tazza con 200ml di latte parzialmente scremato."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -1240,81 +1229,76 @@
         "pranzo": {
           "id": "giovedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Penne rigate con fagioli cannellini, pomodorini gialli e spinaci",
-          "subtitle": "Piatto unico con la pasta di dispensa e legumi al naturale",
+          "title": "Zuppa Orogel Virtù di Leggerezza con riso Carnaroli e insalatina di verze",
+          "subtitle": "Piatto unico con il secondo pacco Orogel e il riso Carnaroli già in dispensa",
           "category": "Legumi",
           "kcal": 625,
           "macros": {
-            "carbs_g": 90,
-            "proteins_g": 28,
-            "fats_g": 15
+            "carbs_g": 92,
+            "proteins_g": 24,
+            "fats_g": 16
           },
           "ingredients": [
             {
-              "name": "Penne rigate di semola",
-              "qty": "95g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Fagioli cannellini cotti al naturale",
-              "qty": "150g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Pomodorini gialli",
-              "qty": "120g",
+              "name": "Orogel Virtù di Zuppa Leggerezza",
+              "qty": "250g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Spinaci freschi",
-              "qty": "120g",
+              "name": "Riso Carnaroli Conad",
+              "qty": "75g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Esselunga Insalatina di verze 200 g",
+              "qty": "100g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Cuocere le penne rigate al dente.",
-            "Saltare pomodorini gialli e spinaci con cannellini scolati, quindi mantecare con olio EVO a crudo."
+            "Cuocere il riso Carnaroli insieme alla zuppa Orogel Virtù di Leggerezza con brodo vegetale leggero.",
+            "Accompagnare con insalatina di verze ben lavata e condita con olio EVO e succo di limone."
           ],
           "prep_time_min": 6,
-          "cook_time_min": 14,
+          "cook_time_min": 18,
           "image_url": "/recipes/giovedi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "giovedi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt greco 0% con clementine e mandorle",
-          "subtitle": "Spuntino proteico pomeridiano",
+          "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold e mandorle",
+          "subtitle": "Merenda proteica usando la ricotta fresca pastorizzata dello scontrino",
           "category": "Spuntino",
           "kcal": 230,
           "macros": {
             "carbs_g": 20,
-            "proteins_g": 18,
-            "fats_g": 9
+            "proteins_g": 16,
+            "fats_g": 10
           },
           "ingredients": [
             {
-              "name": "Yogurt greco bianco 0%",
-              "qty": "150g",
+              "name": "Caseificio Pugliese Ricotta Fresca 220 g",
+              "qty": "110g",
               "category": "latticini"
             },
             {
-              "name": "Clementine",
+              "name": "Kiwi Sungold",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Mandorle",
-              "qty": "15g",
+              "name": "Mandorle al naturale",
+              "qty": "12g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Servire lo yogurt greco con spicchi di clementine e mandorle."
+            "Lavorare la ricotta fresca con cucchiaio e completare con Kiwi Sungold a dadini e mandorle."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -1323,8 +1307,8 @@
         "cena": {
           "id": "giovedi-cena",
           "meal_type": "cena",
-          "title": "Filetti di orata al forno con patate, capperi e insalata mista",
-          "subtitle": "Pesce magro al naturale senza panature né additivi",
+          "title": "Esselunga filetto di branzino al forno con patate gialle bio, capperi e Insalatina Naturama",
+          "subtitle": "Pesce bianco leggero dello scontrino (senza merluzzo)",
           "category": "Pesce",
           "kcal": 675,
           "macros": {
@@ -1334,34 +1318,34 @@
           },
           "ingredients": [
             {
-              "name": "Esselunga filetto di orata 200g",
+              "name": "Esselunga filetto di branzino 200g",
               "qty": "200g",
               "category": "carne_pesce"
             },
             {
-              "name": "Patate Naturama",
+              "name": "Esselunga Bio patate gialle biologiche 1 kg",
               "qty": "300g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Esselunga Cuori di Iceberg lavati",
+              "name": "Esselunga Naturama Insalatina 100 g",
               "qty": "100g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Capperi",
+              "name": "Capperi Coop",
               "qty": "10g",
               "category": "condimenti"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Cuocere i filetti di orata con patate a fette sottili e capperi in forno a 190°C per 25 minuti.",
-            "Servire con insalata ben lavata e olio EVO a crudo."
+            "Cuocere i filetti di branzino in forno a 190°C per 22-25 minuti con patate a fette sottili e capperi.",
+            "Servire con Insalatina Naturama lavata al bicarbonato e olio EVO a crudo."
           ],
           "prep_time_min": 8,
           "cook_time_min": 25,
@@ -1370,8 +1354,8 @@
         "dopocena": {
           "id": "giovedi-dopocena",
           "meal_type": "dopocena",
-          "title": "Mela Fuji e cioccolato fondente extra",
-          "subtitle": "Chiusura dolce leggera",
+          "title": "Mela Fuji Naturama e cioccolato fondente extra Esselunga",
+          "subtitle": "Chiusura serale leggera",
           "category": "Dopocena",
           "kcal": 180,
           "macros": {
@@ -1381,18 +1365,18 @@
           },
           "ingredients": [
             {
-              "name": "Mela Fuji",
+              "name": "Esselunga Naturama Mele Fuji",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Cioccolato fondente extra",
+              "name": "Esselunga Cioccolato fondente extra 100 g",
               "qty": "15g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Tagliare la mela a spicchi e accompagnare con 15g di cioccolato fondente."
+            "Tagliare la mela Fuji lavata a spicchi e gustare con 15g di cioccolato fondente."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -1406,9 +1390,9 @@
       "date": "2026-12-04",
       "daily_macros": {
         "kcal": 2065,
-        "proteins_g": 128,
+        "proteins_g": 126,
         "carbs_g": 222,
-        "fats_g": 67
+        "fats_g": 69
       },
       "meals": {
         "colazione": {
@@ -1430,13 +1414,13 @@
               "category": "latticini"
             },
             {
-              "name": "Latte parzialmente scremato",
+              "name": "Latte parzialmente scremato UHT Esselunga",
               "qty": "200ml",
               "category": "latticini"
             }
           ],
           "recipe_steps": [
-            "Servire una fetta abbondante di torta allo yogurt con una tazza di latte caldo o caffè macchiato."
+            "Servire una fetta abbondante di torta allo yogurt con 200ml di latte caldo."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -1445,8 +1429,8 @@
         "pranzo": {
           "id": "venerdi-pranzo",
           "meal_type": "pranzo",
-          "title": "Filetto di pollo Naturama al limone con riso basmati integrale e finocchio",
-          "subtitle": "Pranzo proteico leggero con contorno di stagione",
+          "title": "Mini filetti di pollo Naturama al limone con riso Carnaroli e insalatina di verze",
+          "subtitle": "Seconda porzione settimanale di carne bianca con riso della dispensa",
           "category": "Carne Bianca",
           "kcal": 675,
           "macros": {
@@ -1456,18 +1440,18 @@
           },
           "ingredients": [
             {
-              "name": "Petto di pollo Naturama",
+              "name": "Esselunga Naturama mini filetti di pollo 350g",
               "qty": "150g",
               "category": "carne_pesce"
             },
             {
-              "name": "Riso basmati integrale",
+              "name": "Riso Carnaroli Conad",
               "qty": "90g",
               "category": "dispensa"
             },
             {
-              "name": "Finocchio fresco",
-              "qty": "200g",
+              "name": "Esselunga Insalatina di verze 200 g",
+              "qty": "100g",
               "category": "frutta_verdura"
             },
             {
@@ -1476,14 +1460,14 @@
               "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Cuocere il pollo a straccetti in padella con limone ed erbe aromatiche fino a cottura completa.",
-            "Servire con riso basmati integrale lessato e finocchio croccante condito con olio EVO."
+            "Cuocere i mini filetti di pollo in padella con limone fino a completa cottura al cuore.",
+            "Servire con riso Carnaroli lessato e insalatina di verze lavata e condita con olio EVO."
           ],
           "prep_time_min": 8,
           "cook_time_min": 15,
@@ -1492,29 +1476,29 @@
         "spuntino_pomeriggio": {
           "id": "venerdi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt greco 0% con kiwi verde",
-          "subtitle": "Merenda veloce prima della cena proteica",
+          "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold",
+          "subtitle": "Merenda leggera per finire la ricotta fresca",
           "category": "Spuntino",
           "kcal": 170,
           "macros": {
             "carbs_g": 22,
-            "proteins_g": 16,
-            "fats_g": 1
+            "proteins_g": 14,
+            "fats_g": 3
           },
           "ingredients": [
             {
-              "name": "Yogurt greco bianco 0%",
-              "qty": "150g",
+              "name": "Caseificio Pugliese Ricotta Fresca 220 g",
+              "qty": "110g",
               "category": "latticini"
             },
             {
-              "name": "Kiwi verdi",
+              "name": "Kiwi Sungold",
               "qty": "150g",
               "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Unire kiwi tagliato a pezzetti allo yogurt greco 0%."
+            "Servire 110g di ricotta fresca con Kiwi Sungold a fettine."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -1523,7 +1507,7 @@
         "cena": {
           "id": "venerdi-cena",
           "meal_type": "cena",
-          "title": "Fettine magre di bovino adulto Naturama con verza stufata e patate al forno",
+          "title": "Fettine di scottona Naturama alla piastra con broccoletti bio e patate gialle bio",
           "subtitle": "Unico pasto settimanale di carne rossa ben cotta",
           "category": "Carne Rossa",
           "kcal": 675,
@@ -1534,29 +1518,29 @@
           },
           "ingredients": [
             {
-              "name": "Fettine magre bovino adulto Naturama",
+              "name": "Esselunga Naturama scottona fettine 300g",
               "qty": "120g",
               "category": "carne_pesce"
             },
             {
-              "name": "Verza tagliata Esselunga",
-              "qty": "200g",
+              "name": "Esselunga Bio broccoletti biologici 500 g",
+              "qty": "250g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Patate Naturama",
+              "name": "Esselunga Bio patate gialle biologiche 1 kg",
               "qty": "280g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
             "Arrostire le patate a cubetti in forno con rosmarino e metà olio EVO.",
-            "Stufare la verza tagliata e cuocere le fettine di manzo ben cotte in padella calda."
+            "Cuocere a vapore o in padella i broccoletti e grigliare ben cotte le fettine di scottona Naturama."
           ],
           "prep_time_min": 8,
           "cook_time_min": 22,
@@ -1566,7 +1550,7 @@
           "id": "venerdi-dopocena",
           "meal_type": "dopocena",
           "title": "Albicocche secche bio e Grana Padano",
-          "subtitle": "Spuntino serale con albicocche della dispensa",
+          "subtitle": "Chiusura settimanale con scorte della dispensa",
           "category": "Dopocena",
           "kcal": 190,
           "macros": {
@@ -1576,7 +1560,7 @@
           },
           "ingredients": [
             {
-              "name": "Albicocche secche bio",
+              "name": "Albicocche secche bio Verso Natura",
               "qty": "30g",
               "category": "dispensa"
             },
@@ -1587,7 +1571,7 @@
             }
           ],
           "recipe_steps": [
-            "Abbinare 30g di albicocche secche biologiche con 30g di Grana Padano."
+            "Abbinare 30g di albicocche secche bio con 30g di Grana Padano."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
