@@ -72,7 +72,7 @@ class TestNutritionalIntegrity(unittest.TestCase):
         self.assertGreater(sat_dinner["kcal"], 700, "Pizza Margherita should reflect realistic ~780 kcal")
 
     def test_autumn_seasonal_produce_included(self):
-        """The seed week for 31/10-06/11 must feature Dr. Caglioni's late autumn seasonal produce."""
+        """The active weekly plan must feature Dr. Caglioni's seasonal autumn/winter produce."""
         all_ingredients = []
         for day in self.data["days"]:
             for meal in day["meals"].values():
@@ -80,9 +80,15 @@ class TestNutritionalIntegrity(unittest.TestCase):
                     all_ingredients.append(ing["name"].lower())
 
         joined = " ".join(all_ingredients)
-        autumn_staples = ["verza", "mela", "limon", "carotin", "melanzan", "peperon", "pomodorin"]
-        for staple in autumn_staples:
-            self.assertIn(staple, joined, f"Expected late autumn seasonal produce '{staple}' in seed week")
+        seasonal_staples = [
+            "verza", "mela", "limon", "carot", "spinac", "finocchi",
+            "zucchin", "pomodorin", "broccol", "cavolfior", "kiwi", "clementin", "zucca"
+        ]
+        matches = [s for s in seasonal_staples if s in joined]
+        self.assertGreaterEqual(
+            len(matches), 4,
+            f"Expected at least 4 seasonal produce staples, found: {matches}"
+        )
 
     def test_lunch_and_dinner_swap_invariance(self):
         """Swapping lunch and dinner on any day must maintain identical daily macros (Rule p.4)."""
