@@ -10,12 +10,12 @@
     "fiber_g": 42
   },
   "cart_summary": {
-    "total_estimated_eur": 97.66,
-    "gross_total_eur": 97.66,
+    "total_estimated_eur": 95.77,
+    "gross_total_eur": 95.77,
     "discount_eur": 0.0,
-    "items_count": 31,
+    "items_count": 30,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-    "last_updated": "2026-11-28T12:48:00Z",
+    "last_updated": "2026-11-28T13:02:00Z",
     "store": "Esselunga (Spesa per 2 — Davide & Cecilia)",
     "grouped_items": [
       {
@@ -72,8 +72,8 @@
             "estimated_eur": 1.45
           },
           {
-            "name": "Esselunga Fiocchi di latte 200g",
-            "qty": "2 conf (400g)",
+            "name": "Santa Lucia Mozzarella 125g",
+            "qty": "2 conf (250g)",
             "estimated_eur": 2.98
           },
           {
@@ -100,11 +100,6 @@
             "name": "Esselunga Fiocchi d'avena integrali 500g",
             "qty": "1 pacco (500g)",
             "estimated_eur": 1.19
-          },
-          {
-            "name": "Esselunga Farro perlato 500g",
-            "qty": "1 pacco (500g)",
-            "estimated_eur": 1.89
           },
           {
             "name": "Esselunga Riso Basmati integrale 500g",
@@ -202,9 +197,9 @@
       "date": "2026-11-28",
       "daily_macros": {
         "kcal": 2065,
-        "proteins_g": 87,
-        "carbs_g": 255,
-        "fats_g": 74
+        "proteins_g": 84,
+        "carbs_g": 265,
+        "fats_g": 73
       },
       "meals": {
         "colazione": {
@@ -242,76 +237,80 @@
         "pranzo": {
           "id": "sabato-pranzo",
           "meal_type": "pranzo",
-          "title": "Uova strapazzate con spinaci freschi e pane 4 cereali tostato",
-          "subtitle": "Piatto unico rapido con gli spinaci freschi già in frigorifero",
-          "category": "Uova",
-          "kcal": 565,
+          "title": "Penne rigate Esselunga con spinaci freschi, pomodorini e Grana Padano",
+          "subtitle": "Tutto già presente in casa da inventario (zero ingredienti da acquistare)",
+          "category": "Formaggi",
+          "kcal": 585,
           "macros": {
-            "carbs_g": 60,
-            "proteins_g": 26,
-            "fats_g": 23
+            "carbs_g": 72,
+            "proteins_g": 27,
+            "fats_g": 21
           },
           "ingredients": [
             {
-              "name": "Uova allevate all'aperto",
-              "qty": "2 uova",
-              "category": "latticini"
-            },
-            {
-              "name": "Spinaci freschi",
-              "qty": "200g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Pane 4 cereali tostato",
-              "qty": "100g",
+              "name": "Penne rigate Esselunga",
+              "qty": "90g",
               "category": "dispensa"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Spinaci freschi",
+              "qty": "150g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Pomodorini a grappolo",
+              "qty": "150g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Grana Padano",
+              "qty": "35g",
+              "category": "latticini"
+            },
+            {
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Lavare gli spinaci e appassirli in padella con mezzo cucchiaio di olio EVO.",
-            "Unire 2 uova sbattute e cuocere bene fino a completa rappresa.",
-            "Servire con pane 4 cereali tostato e un filo di succo di limone."
+            "Cuocere le penne rigate Esselunga al dente in acqua salata.",
+            "Saltare in padella gli spinaci freschi e i pomodorini a metà con metà olio EVO.",
+            "Scolare la pasta, mantecare fuori dal fuoco con Grana Padano grattugiato e il restante olio a crudo."
           ],
-          "prep_time_min": 5,
-          "cook_time_min": 8,
+          "prep_time_min": 6,
+          "cook_time_min": 12,
           "image_url": "/recipes/sabato_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "sabato-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Torta cremosa allo yogurt al forno e mela Fuji",
-          "subtitle": "Porzione di torta fatta in casa per smaltire lo yogurt intero",
+          "title": "Yogurt bianco intero Sterzing con albicocche secche bio",
+          "subtitle": "Spuntino rapido con yogurt e albicocche già in casa",
           "category": "Spuntino",
-          "kcal": 215,
+          "kcal": 195,
           "macros": {
-            "carbs_g": 28,
-            "proteins_g": 11,
-            "fats_g": 6
+            "carbs_g": 26,
+            "proteins_g": 7,
+            "fats_g": 7
           },
           "ingredients": [
             {
-              "name": "Torta cremosa allo yogurt (yogurt intero, uova, amido Amizea, limone)",
-              "qty": "1 fetta (~140g)",
+              "name": "Yogurt intero bianco Sterzing Vipiteno",
+              "qty": "150g",
               "category": "latticini"
             },
             {
-              "name": "Mela Fuji",
-              "qty": "150g",
-              "category": "frutta_verdura"
+              "name": "Albicocche secche bio Verso Natura",
+              "qty": "30g",
+              "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Preparare la torta mescolando 750-800g yogurt intero, 3 uova, 65g amido di mais Amizea, 45g zucchero/miele e scorza di limone; cuocere a 170°C per 50-55 minuti.",
-            "Consumare una fetta fredda di frigo con una mela Fuji lavata."
+            "Tagliare a pezzetti 30g di albicocche secche bio e unirle a 150g di yogurt intero Sterzing."
           ],
-          "prep_time_min": 10,
-          "cook_time_min": 55,
+          "prep_time_min": 2,
+          "cook_time_min": 0,
           "image_url": "/recipes/placeholder-dish.svg"
         },
         "cena": {
@@ -380,9 +379,9 @@
       "date": "2026-11-29",
       "daily_macros": {
         "kcal": 2060,
-        "proteins_g": 96,
-        "carbs_g": 268,
-        "fats_g": 60
+        "proteins_g": 88,
+        "carbs_g": 266,
+        "fats_g": 66
       },
       "meals": {
         "colazione": {
@@ -425,145 +424,155 @@
         "pranzo": {
           "id": "domenica-pranzo",
           "meal_type": "pranzo",
-          "title": "Pasta e ceci con pomodorini e rosmarino",
-          "subtitle": "Alternativa da piano al Pranzo Parrocchiale di oggi",
+          "title": "Penne rigate Esselunga con avanzo cereali e legumi, broccoli cotti e pomodorini",
+          "subtitle": "Alternativa da piano al Pranzo Parrocchiale — tutto già presente in casa",
           "category": "Legumi",
-          "kcal": 585,
+          "kcal": 595,
           "macros": {
             "carbs_g": 84,
-            "proteins_g": 25,
-            "fats_g": 14
+            "proteins_g": 24,
+            "fats_g": 16
           },
           "ingredients": [
             {
-              "name": "Pasta di semola",
-              "qty": "90g",
+              "name": "Penne rigate Esselunga",
+              "qty": "80g",
               "category": "dispensa"
             },
             {
-              "name": "Ceci cotti al naturale",
+              "name": "Avanzo cereali e legumi del frigo",
               "qty": "150g",
               "category": "dispensa"
             },
             {
-              "name": "Pomodorini freschi",
-              "qty": "200g",
+              "name": "Broccoli cotti",
+              "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Pomodorini a grappolo",
+              "qty": "100g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Rosolare i pomodorini tagliati a metà in padella con un cucchiaio di olio EVO e rosmarino.",
-            "Unire i ceci scolati e sciacquati e lasciar insaporire 5 minuti.",
-            "Cuocere la pasta al dente, mantecare nel tegame e completare a crudo con il restante olio."
+            "Cuocere le penne rigate Esselunga al dente.",
+            "Scaldare in padella i broccoli cotti, i pomodorini e l'avanzo di legumi del frigo con un goccio d'acqua di cottura.",
+            "Unire la pasta e condire con olio EVO a crudo."
           ],
           "prep_time_min": 5,
-          "cook_time_min": 15,
+          "cook_time_min": 12,
           "image_url": "/recipes/domenica_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "domenica-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt greco 0% con kiwi verde",
-          "subtitle": "Spuntino leggero ricco di proteine e vitamina C",
+          "title": "Yogurt greco 0% Esselunga con albicocche secche bio",
+          "subtitle": "Spuntino proteico usando il vasetto già in frigorifero",
           "category": "Spuntino",
-          "kcal": 170,
+          "kcal": 185,
           "macros": {
-            "carbs_g": 22,
+            "carbs_g": 26,
             "proteins_g": 16,
             "fats_g": 1
           },
           "ingredients": [
             {
-              "name": "Yogurt greco bianco 0%",
+              "name": "Yogurt greco bianco 0% Esselunga",
               "qty": "150g",
               "category": "latticini"
             },
             {
-              "name": "Kiwi verdi",
-              "qty": "150g",
-              "category": "frutta_verdura"
+              "name": "Albicocche secche bio Verso Natura",
+              "qty": "30g",
+              "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Sbucciare e tagliare a fettine i kiwi verdi e unirli a 150g di yogurt greco 0%."
+            "Mescolare 150g di yogurt greco Esselunga con 30g di albicocche secche bio a dadini."
           ],
-          "prep_time_min": 3,
+          "prep_time_min": 2,
           "cook_time_min": 0,
           "image_url": "/recipes/placeholder-dish.svg"
         },
         "cena": {
           "id": "domenica-cena",
           "meal_type": "cena",
-          "title": "Ricotta fresca pastorizzata con finocchio e pane 4 cereali",
-          "subtitle": "Alternativa da piano alla Cena di Compleanno di Ceci con Saro",
+          "title": "Piadine con Grana Padano, finocchio fresco e carote",
+          "subtitle": "Alternativa da piano alla Cena di Compleanno di Ceci con Saro — tutto già in casa",
           "category": "Formaggi",
           "kcal": 735,
           "macros": {
-            "carbs_g": 82,
+            "carbs_g": 76,
             "proteins_g": 32,
-            "fats_g": 29
+            "fats_g": 32
           },
           "ingredients": [
             {
-              "name": "Ricotta fresca vaccina pastorizzata",
-              "qty": "150g",
+              "name": "Piadine della dispensa",
+              "qty": "2 pz (~120g)",
+              "category": "dispensa"
+            },
+            {
+              "name": "Grana Padano",
+              "qty": "65g",
               "category": "latticini"
             },
             {
               "name": "Finocchio fresco",
-              "qty": "250g",
+              "qty": "180g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Pane 4 cereali",
-              "qty": "110g",
-              "category": "dispensa"
+              "name": "Carote fresche",
+              "qty": "120g",
+              "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
-              "qty": "15g",
+              "name": "Olio EVO Carapelli",
+              "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Affettare finemente il finocchio lavato e condirlo con olio EVO e succo di limone.",
-            "Servire con ricotta fresca pastorizzata spolverata di pepe e pane 4 cereali tostato."
+            "Scaldare le piadine in padella e farcire con scaglie di Grana Padano.",
+            "Servire con finocchio e carote lavate a julienne condite con olio EVO e succo di limone."
           ],
-          "prep_time_min": 5,
-          "cook_time_min": 0,
+          "prep_time_min": 6,
+          "cook_time_min": 4,
           "image_url": "/recipes/domenica_cena.webp"
         },
         "dopocena": {
           "id": "domenica-dopocena",
           "meal_type": "dopocena",
-          "title": "Torta cremosa allo yogurt al forno con scorza di limone",
-          "subtitle": "Porzione serale per smaltire lo yogurt in frigo",
+          "title": "Mandarini freschi e cioccolato fondente Esselunga",
+          "subtitle": "Frutta già presente in frigo e cioccolato fondente della dispensa",
           "category": "Dopocena",
-          "kcal": 215,
+          "kcal": 190,
           "macros": {
             "carbs_g": 24,
-            "proteins_g": 10,
-            "fats_g": 8
+            "proteins_g": 3,
+            "fats_g": 9
           },
           "ingredients": [
             {
-              "name": "Torta cremosa allo yogurt",
-              "qty": "1 fetta (~150g)",
-              "category": "latticini"
+              "name": "Mandarini freschi",
+              "qty": "150g",
+              "category": "frutta_verdura"
             },
             {
-              "name": "Limone non trattato",
-              "qty": "scorza q.b.",
-              "category": "frutta_verdura"
+              "name": "Cioccolato fondente extra Esselunga",
+              "qty": "15g",
+              "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Tagliare una fetta di torta cremosa allo yogurt fredda e completare con scorza grattugiata di limone."
+            "Sbucciare i mandarini e gustare con 15g di cioccolato fondente."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -616,8 +625,8 @@
         "pranzo": {
           "id": "lunedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Farro e lenticchie in umido con carote e pomodorini gialli",
-          "subtitle": "Piatto unico ad alta fibra e ferro vegetale con limone finale",
+          "title": "Penne rigate Esselunga con lenticchie in umido, carote e pomodorini gialli",
+          "subtitle": "Piatto unico ad alta fibra con limone finale per assorbimento ferro",
           "category": "Legumi",
           "kcal": 620,
           "macros": {
@@ -627,12 +636,12 @@
           },
           "ingredients": [
             {
-              "name": "Farro perlato",
+              "name": "Penne rigate Esselunga",
               "qty": "90g",
               "category": "dispensa"
             },
             {
-              "name": "Lenticchie cotte al naturale",
+              "name": "Esselunga Lenticchie lessate 400g",
               "qty": "150g",
               "category": "dispensa"
             },
@@ -642,23 +651,23 @@
               "category": "frutta_verdura"
             },
             {
-              "name": "Pomodorini gialli",
+              "name": "Esselunga Naturama Pomodorini datterini gialli",
               "qty": "100g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Lessare il farro perlato in acqua leggermente salata.",
+            "Cuocere le penne rigate Esselunga al dente in acqua leggermente salata.",
             "Stufare carote a rondelle e pomodorini gialli in padella con lenticchie sciacquate e un filo d'acqua.",
-            "Unire il farro, condire con 10g di olio EVO a crudo e succo di limone."
+            "Mantecare la pasta e condire con 10g di olio EVO a crudo e succo di limone."
           ],
           "prep_time_min": 8,
-          "cook_time_min": 20,
+          "cook_time_min": 15,
           "image_url": "/recipes/lunedi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
@@ -778,9 +787,9 @@
       "date": "2026-12-01",
       "daily_macros": {
         "kcal": 2065,
-        "proteins_g": 96,
-        "carbs_g": 244,
-        "fats_g": 74
+        "proteins_g": 93,
+        "carbs_g": 230,
+        "fats_g": 82
       },
       "meals": {
         "colazione": {
@@ -823,48 +832,49 @@
         "pranzo": {
           "id": "martedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Riso basmati integrale con fiocchi di latte, pomodorini gialli e zucchine",
-          "subtitle": "Piatto unico leggero e completo senza conservanti",
-          "category": "Formaggi",
+          "title": "Uova strapazzate ben cotte con zucchine, pomodorini gialli e pane ai 4 cereali",
+          "subtitle": "Piatto proteico con uova fresche arrivate con la spesa",
+          "category": "Uova",
           "kcal": 615,
           "macros": {
-            "carbs_g": 78,
-            "proteins_g": 31,
-            "fats_g": 18
+            "carbs_g": 64,
+            "proteins_g": 28,
+            "fats_g": 26
           },
           "ingredients": [
             {
-              "name": "Riso basmati integrale",
-              "qty": "90g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Fiocchi di latte pastorizzati",
-              "qty": "150g",
+              "name": "Esselunga Naturama uova allevate all'aperto",
+              "qty": "2 uova",
               "category": "latticini"
             },
             {
-              "name": "Pomodorini gialli",
+              "name": "Zucchine fresche",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Zucchine",
+              "name": "Esselunga Naturama Pomodorini datterini gialli",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Olio extravergine d'oliva",
+              "name": "Esselunga Pane ai 4 cereali del forno",
+              "qty": "100g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Olio EVO Carapelli",
               "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Lessare il riso basmati integrale e lasciarlo intiepidire.",
-            "Grigliare le zucchine a rondelle, aggiungere i pomodorini gialli lavati e i fiocchi di latte, poi condire con olio EVO a crudo."
+            "Spadellare le zucchine a rondelle e i pomodorini gialli tagliati a metà con mezzo olio EVO.",
+            "Aggiungere 2 uova sbattute e cuocere fino a completa rappresa.",
+            "Servire con pane ai 4 cereali tostato e olio EVO restante a crudo."
           ],
-          "prep_time_min": 8,
-          "cook_time_min": 15,
+          "prep_time_min": 6,
+          "cook_time_min": 10,
           "image_url": "/recipes/martedi_pranzo.webp"
         },
         "spuntino_pomeriggio": {

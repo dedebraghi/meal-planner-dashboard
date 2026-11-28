@@ -1,17 +1,21 @@
 {
-  "last_updated": "2026-11-28T12:48:00Z",
+  "last_updated": "2026-11-28T13:02:00Z",
+  "produce_sourcing_rule": {
+    "description": "Frutta e verdura rigorosamente di stagione in Italia e più locali/km0 possibili.",
+    "priority": "Filiera italiana e stagionale (es. mele del Trentino, kiwi e agrumi italiani, finocchi, spinaci, verza e broccoletti invernali) ha priorità assoluta rispetto a frutta importata/tropicale o ortaggi fuori stagione."
+  },
   "profiles": {
     "davide": {
       "name": "Davide Braghiroli",
       "diet_protocol": "Dott.ssa Elena Caglioni (05/11/2025) — 2063 kcal, 112g P, 251g C, 68g F, 42g fibra",
-      "dislikes": ["merluzzo", "nasello"],
+      "dislikes": ["merluzzo", "nasello", "fiocchi di latte", "farro"],
       "preferred_fish": ["orata", "branzino", "salmone fresco", "trota salmonata", "tonno"],
-      "notes": "Escludere sempre merluzzo e nasello da ricette e lista spesa."
+      "notes": "Escludere sempre merluzzo, nasello, fiocchi di latte e farro da ricette e lista spesa."
     },
     "cecilia": {
       "name": "Cecilia Laker Pizzi",
       "diet_protocol": "Dott.ssa Elena Caglioni (05/08/2025 reintroduzione + 04/03/2025 bilanciato) adattato a gravidanza",
-      "dislikes": [],
+      "dislikes": ["fiocchi di latte"],
       "pregnancy_safety_rules": {
         "toxo_negative": true,
         "forbidden": [
