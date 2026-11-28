@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-11-28T13:12:00Z",
-  "last_source": "Foto dispensa 28/11/2026 + Ordine Esselunga #157749525 in arrivo 29/11 (12:30–16:00)",
+  "last_updated": "2026-11-28T13:16:00Z",
+  "last_source": "Foto dispensa/frigo/freezer 28/11/2026 (28 foto totali) + Ordine #157749525 in arrivo 29/11",
   "pending_deliveries": [
     {
       "order_number": "157749525",
@@ -249,13 +249,44 @@
           "status": "disponibile"
         },
         {
-          "name": "Noodles / spaghetti di riso orientali",
-          "qty": "2 pacchi",
+          "name": "Noodles Suzi Wan",
+          "qty": "1 pacco aperto",
           "status": "disponibile"
         },
         {
-          "name": "Riso Arborio aperto + Riso Carnaroli Conad",
-          "qty": "2 pacchi",
+          "name": "Vermicelli Fen-Si (fagioli mung)",
+          "qty": "1 pacco aperto",
+          "status": "disponibile",
+          "notes": "Ottimi con i gamberi Smart surgelati e salsa di soia"
+        },
+        {
+          "name": "Riso Basmati Conad",
+          "qty": "1 scatola",
+          "status": "disponibile"
+        },
+        {
+          "name": "Riso Arborio Esselunga sottovuoto",
+          "qty": "1 kg + 1 pacco",
+          "status": "disponibile"
+        },
+        {
+          "name": "Riso per Risotti Gourmet",
+          "qty": "1 pacco",
+          "status": "disponibile"
+        },
+        {
+          "name": "Riso Carnaroli Conad",
+          "qty": "1 scatola",
+          "status": "disponibile"
+        },
+        {
+          "name": "Riso Parboiled Carosio",
+          "qty": "1 scatola",
+          "status": "disponibile"
+        },
+        {
+          "name": "Bulgur",
+          "qty": "1 scatola",
           "status": "disponibile"
         },
         {
@@ -323,6 +354,78 @@
         {
           "name": "Carta forno / alluminio / pellicola",
           "qty": "scorta rotoli",
+          "status": "disponibile"
+        },
+        {
+          "name": "Esselunga Ceci lessati",
+          "qty": "3 × 380 g",
+          "status": "disponibile",
+          "notes": "Scad. 07/2028"
+        },
+        {
+          "name": "Esselunga Lenticchie lessate",
+          "qty": "2 × 400 g",
+          "status": "disponibile"
+        },
+        {
+          "name": "Legumi secchi misti (ceci, fagioli, lenticchie)",
+          "qty": "3 sacchetti",
+          "status": "disponibile"
+        },
+        {
+          "name": "Olio EVO Casa Coricelli 100% Italiano",
+          "qty": "1 L aperto",
+          "status": "disponibile"
+        },
+        {
+          "name": "Olio di semi di girasole Vita D'or",
+          "qty": "~0,5 L",
+          "status": "disponibile"
+        },
+        {
+          "name": "Eritritolo naturale Eridania",
+          "qty": "1 barattolo",
+          "status": "disponibile",
+          "notes": "Ideale per Torta allo yogurt senza zucchero"
+        },
+        {
+          "name": "Pangrattato Pan di Vita",
+          "qty": "400 g",
+          "status": "disponibile"
+        },
+        {
+          "name": "Esselunga Sale iodato",
+          "qty": "1 scatola",
+          "status": "disponibile"
+        },
+        {
+          "name": "Bicarbonato di sodio Belbake",
+          "qty": "1 scatola",
+          "status": "disponibile"
+        },
+        {
+          "name": "La Drogheria Peperoncino frantumato + Spezie Cannamela",
+          "qty": "scorta spezie",
+          "status": "disponibile"
+        },
+        {
+          "name": "Aceto balsamico in bottiglia",
+          "qty": "1 bottiglia",
+          "status": "disponibile"
+        },
+        {
+          "name": "Popcorn da microonde",
+          "qty": "1 scatola",
+          "status": "disponibile"
+        },
+        {
+          "name": "Frutta secca / farina Euro Company 250g + barattolo 100g",
+          "qty": "2 pz",
+          "status": "disponibile"
+        },
+        {
+          "name": "Spiedini in bambù",
+          "qty": "50 pz",
           "status": "disponibile"
         }
       ]
