@@ -1,0 +1,34 @@
+{
+  "last_updated": "2026-11-28T12:48:00Z",
+  "profiles": {
+    "davide": {
+      "name": "Davide Braghiroli",
+      "diet_protocol": "Dott.ssa Elena Caglioni (05/11/2025) — 2063 kcal, 112g P, 251g C, 68g F, 42g fibra",
+      "dislikes": ["merluzzo", "nasello"],
+      "preferred_fish": ["orata", "branzino", "salmone fresco", "trota salmonata", "tonno"],
+      "notes": "Escludere sempre merluzzo e nasello da ricette e lista spesa."
+    },
+    "cecilia": {
+      "name": "Cecilia Laker Pizzi",
+      "diet_protocol": "Dott.ssa Elena Caglioni (05/08/2025 reintroduzione + 04/03/2025 bilanciato) adattato a gravidanza",
+      "dislikes": [],
+      "pregnancy_safety_rules": {
+        "toxo_negative": true,
+        "forbidden": [
+          "affettati crudi (prosciutto crudo, bresaola, speck, salame)",
+          "pesce crudo o affumicato (salmone affumicato, sushi)",
+          "formaggi non pastorizzati",
+          "uova o carni poco cotte"
+        ],
+        "required_handling": [
+          "lavare sempre frutta e verdura cruda con bicarbonato di sodio e acqua corrente",
+          "preferire affettati cotti senza nitriti (fesa di tacchino arrosto o prosciutto cotto alta qualità senza E250)"
+        ]
+      }
+    }
+  },
+  "shopping_modes": {
+    "differenziata": "Inserire articoli separati quando Davide e Cecilia hanno preferenze diverse.",
+    "condivisa_ceci_ok": "Scegliere articoli che piacciono a Cecilia e vanno bene anche a Davide per massimizzare la cucina condivisa."
+  }
+}

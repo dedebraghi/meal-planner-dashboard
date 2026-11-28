@@ -73,8 +73,37 @@ export interface CartSummary {
   items_count: number;
   cart_url: string;
   last_updated: string;
-  store: "Esselunga";
+  store: string;
   grouped_items?: CartGroupedItem[];
+}
+
+export type InventoryStatus = "disponibile" | "da_smaltire" | "in_esaurimento" | "riservato";
+
+export interface InventoryItem {
+  name: string;
+  qty: string;
+  status: InventoryStatus;
+  notes?: string;
+}
+
+export interface InventorySection {
+  id: string;
+  label: string;
+  items: InventoryItem[];
+}
+
+export interface PendingDelivery {
+  order_number?: string;
+  expected_date: string;
+  store?: string;
+  items: string[];
+}
+
+export interface HouseholdInventoryData {
+  last_updated: string;
+  last_source: string;
+  pending_deliveries?: PendingDelivery[];
+  sections: InventorySection[];
 }
 
 export interface WeeklyPlanData {

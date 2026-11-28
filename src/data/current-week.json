@@ -10,64 +10,74 @@
     "fiber_g": 42
   },
   "cart_summary": {
-    "total_estimated_eur": 91.74,
-    "gross_total_eur": 91.74,
+    "total_estimated_eur": 97.66,
+    "gross_total_eur": 97.66,
     "discount_eur": 0.0,
-    "items_count": 27,
+    "items_count": 31,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-    "last_updated": "2026-11-28T10:35:00Z",
+    "last_updated": "2026-11-28T12:48:00Z",
     "store": "Esselunga (Spesa per 2 — Davide & Cecilia)",
     "grouped_items": [
       {
         "category": "Proteine (Carne, Pesce, Uova, Legumi, Latticini)",
         "items": [
           {
-            "name": "Petto di pollo a fette Esselunga Naturama senza antibiotici",
-            "qty": "1 conf (~600g)",
-            "estimated_eur": 7.5
+            "name": "Esselunga Naturama filetto di pollo a fette senza antibiotici 500g",
+            "qty": "1 conf (500g)",
+            "estimated_eur": 6.79
           },
           {
-            "name": "Fettine magre bovino adulto Esselunga Naturama",
+            "name": "Esselunga Naturama fettine scelte di bovino adulto (~280g)",
             "qty": "1 conf (~280g)",
             "estimated_eur": 5.9
           },
           {
-            "name": "Filetti di orata o branzino Esselunga",
-            "qty": "1 conf (~400g)",
-            "estimated_eur": 6.9
+            "name": "Esselunga filetto di orata 200g",
+            "qty": "2 conf (400g)",
+            "estimated_eur": 10.84
           },
           {
-            "name": "Trancio di salmone fresco Esselunga",
-            "qty": "1 conf (~300g)",
-            "estimated_eur": 6.9
+            "name": "Esselunga filetto di salmone fresco 390g",
+            "qty": "1 conf (390g)",
+            "estimated_eur": 8.15
           },
           {
-            "name": "Tonno al naturale o olio d'oliva Esselunga",
-            "qty": "1 pack (3x80g)",
+            "name": "Esselunga Tonno al naturale 3 x 80g",
+            "qty": "1 pack (240g)",
             "estimated_eur": 3.2
           },
           {
-            "name": "Uova italiane allevate all'aperto Esselunga Naturama",
-            "qty": "2 conf da 6 (12 uova)",
+            "name": "Esselunga Naturama uova allevate all'aperto (6 pz)",
+            "qty": "2 conf (12 uova)",
             "estimated_eur": 4.5
           },
           {
-            "name": "Legumi cotti al naturale Esselunga (ceci, lenticchie, cannellini)",
-            "qty": "4 vasetti/latte",
-            "estimated_eur": 3.4
+            "name": "Esselunga Ceci lessati 3 x 380g",
+            "qty": "1 tris (1140g)",
+            "estimated_eur": 1.85
           },
           {
-            "name": "Ricotta fresca vaccina pastorizzata Esselunga",
+            "name": "Esselunga Lenticchie lessate 400g",
+            "qty": "1 barattolo (400g)",
+            "estimated_eur": 0.73
+          },
+          {
+            "name": "Esselunga Fagioli cannellini lessati 400g",
+            "qty": "1 barattolo (400g)",
+            "estimated_eur": 0.75
+          },
+          {
+            "name": "Esselunga Ricotta fresca vaccina pastorizzata 250g",
             "qty": "1 conf (250g)",
             "estimated_eur": 1.45
           },
           {
-            "name": "Fiocchi di latte o mozzarella pastorizzata Esselunga",
-            "qty": "2 conf (~200g cad.)",
-            "estimated_eur": 3.1
+            "name": "Esselunga Fiocchi di latte 200g",
+            "qty": "2 conf (400g)",
+            "estimated_eur": 2.98
           },
           {
-            "name": "Fesa di tacchino arrosto o prosciutto cotto Esselunga Naturama senza nitriti",
+            "name": "Esselunga Naturama fesa di tacchino arrosto senza nitriti 100g",
             "qty": "2 vaschette (200g)",
             "estimated_eur": 4.9
           }
@@ -77,37 +87,42 @@
         "category": "Dispensa e Forno",
         "items": [
           {
-            "name": "Pane 4 cereali del forno Esselunga",
+            "name": "Esselunga Pane ai 4 cereali del forno (~450g)",
             "qty": "1 pagnotta (~450g)",
             "estimated_eur": 2.6
           },
           {
-            "name": "Crema di arachidi 100% Esselunga Equilibrio o Fiorentini",
-            "qty": "1 vasetto (250-350g)",
+            "name": "Esselunga Equilibrio Crema 100% arachidi 350g",
+            "qty": "1 vasetto (350g)",
             "estimated_eur": 3.49
           },
           {
-            "name": "Fiocchi d'avena integrali Esselunga",
+            "name": "Esselunga Fiocchi d'avena integrali 500g",
             "qty": "1 pacco (500g)",
             "estimated_eur": 1.19
           },
           {
-            "name": "Farro perlato o Riso Basmati integrale Esselunga",
+            "name": "Esselunga Farro perlato 500g",
             "qty": "1 pacco (500g)",
-            "estimated_eur": 2.1
+            "estimated_eur": 1.89
           },
           {
-            "name": "Patate Esselunga Naturama",
+            "name": "Esselunga Riso Basmati integrale 500g",
+            "qty": "1 pacco (500g)",
+            "estimated_eur": 2.15
+          },
+          {
+            "name": "Esselunga Naturama Patate confezionate 1,5 kg",
             "qty": "1 rete (1.5 kg)",
             "estimated_eur": 2.48
           },
           {
-            "name": "Bicarbonato di sodio puro Esselunga o Solvay",
+            "name": "Solvay Bicarbonato di sodio puro 500g",
             "qty": "1 conf (500g)",
             "estimated_eur": 1.29
           },
           {
-            "name": "Aceto di vino bianco Esselunga",
+            "name": "Esselunga Aceto di vino bianco 1 L",
             "qty": "1 bottiglia (1 L)",
             "estimated_eur": 1.15
           }
@@ -117,38 +132,43 @@
         "category": "Frutta e Verdura Fresca",
         "items": [
           {
-            "name": "Pomodorini gialli Esselunga Naturama",
-            "qty": "1 vaschetta (~350g)",
+            "name": "Esselunga Naturama Pomodorini datterini gialli 350g",
+            "qty": "1 vaschetta (350g)",
             "estimated_eur": 2.48
           },
           {
-            "name": "Mele Fuji o Golden Esselunga Naturama",
-            "qty": "1.5 - 2 kg",
-            "estimated_eur": 3.4
-          },
-          {
-            "name": "Kiwi verdi Esselunga Naturama",
-            "qty": "1 kg",
-            "estimated_eur": 3.29
-          },
-          {
-            "name": "Clementine o arance Esselunga Naturama",
-            "qty": "1.5 kg",
+            "name": "Esselunga Naturama Mele Fuji confezionate 1200g",
+            "qty": "1 cestino (1.2 kg)",
             "estimated_eur": 2.98
           },
           {
-            "name": "Verdure di stagione Esselunga Naturama (cavolfiore/broccolo + verza o zucca)",
-            "qty": "~1.5 kg",
-            "estimated_eur": 3.5
+            "name": "Esselunga Naturama Kiwi verdi 1 kg",
+            "qty": "1 conf (1 kg)",
+            "estimated_eur": 3.29
           },
           {
-            "name": "Insalata o valeriana in busta Esselunga Naturama",
-            "qty": "2 buste",
-            "estimated_eur": 2.58
+            "name": "Esselunga Naturama Clementine confezionate 1,5 kg",
+            "qty": "1 rete (1.5 kg)",
+            "estimated_eur": 2.98
           },
           {
-            "name": "Minestrone / verdure surgelate al naturale Esselunga senza patate",
-            "qty": "1 busta (600-750g)",
+            "name": "Esselunga Naturama Broccoletti (~600g)",
+            "qty": "1 conf (~600g)",
+            "estimated_eur": 1.55
+          },
+          {
+            "name": "Verza tagliata Esselunga 400g",
+            "qty": "1 busta (400g)",
+            "estimated_eur": 1.98
+          },
+          {
+            "name": "Esselunga Cuori di Iceberg 200g",
+            "qty": "2 buste (400g)",
+            "estimated_eur": 1.96
+          },
+          {
+            "name": "Esselunga Minestrone surgelato al naturale senza patate 750g",
+            "qty": "1 busta (750g)",
             "estimated_eur": 1.99
           }
         ]
@@ -157,17 +177,17 @@
         "category": "Casa (da Alexa)",
         "items": [
           {
-            "name": "Smacchiatore pretrattante spray/gel Esselunga o Chanteclair",
+            "name": "Omino Bianco Smacchiafacile pretrattante",
             "qty": "1 flacone",
-            "estimated_eur": 2.99
+            "estimated_eur": 3.98
           },
           {
-            "name": "Sgrassatore universale Esselunga o Chanteclair",
+            "name": "Ace Trigger Sgrassatore spray al limone",
             "qty": "1 spray",
-            "estimated_eur": 2.49
+            "estimated_eur": 2.2
           },
           {
-            "name": "Bastone / manico universale per mocio Esselunga o Vileda",
+            "name": "Vileda Manico universale per mocio",
             "qty": "1 pz",
             "estimated_eur": 3.99
           }
@@ -1035,7 +1055,7 @@
               "category": "dispensa"
             },
             {
-              "name": "Finocchio o insalata lavata",
+              "name": "Finocchio fresco",
               "qty": "200g",
               "category": "frutta_verdura"
             },
@@ -1236,7 +1256,7 @@
               "category": "frutta_verdura"
             },
             {
-              "name": "Spinaci o verdura verde",
+              "name": "Spinaci freschi",
               "qty": "120g",
               "category": "frutta_verdura"
             },
@@ -1304,7 +1324,7 @@
           },
           "ingredients": [
             {
-              "name": "Filetti di orata freschi o surgelati al naturale",
+              "name": "Esselunga filetto di orata 200g",
               "qty": "200g",
               "category": "carne_pesce"
             },
@@ -1314,7 +1334,7 @@
               "category": "frutta_verdura"
             },
             {
-              "name": "Insalata in busta rilavata",
+              "name": "Esselunga Cuori di Iceberg lavati",
               "qty": "100g",
               "category": "frutta_verdura"
             },
@@ -1436,7 +1456,7 @@
               "category": "dispensa"
             },
             {
-              "name": "Finocchio o cavolfiore",
+              "name": "Finocchio fresco",
               "qty": "200g",
               "category": "frutta_verdura"
             },
@@ -1509,7 +1529,7 @@
               "category": "carne_pesce"
             },
             {
-              "name": "Verza o cavolfiore",
+              "name": "Verza tagliata Esselunga",
               "qty": "200g",
               "category": "frutta_verdura"
             },
@@ -1526,7 +1546,7 @@
           ],
           "recipe_steps": [
             "Arrostire le patate a cubetti in forno con rosmarino e metà olio EVO.",
-            "Stufare la verza o il cavolfiore e cuocere le fettine di manzo ben cotte in padella calda."
+            "Stufare la verza tagliata e cuocere le fettine di manzo ben cotte in padella calda."
           ],
           "prep_time_min": 8,
           "cook_time_min": 22,

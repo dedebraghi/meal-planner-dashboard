@@ -1,0 +1,98 @@
+{
+  "last_updated": "2026-11-28T12:48:00Z",
+  "last_source": "Foto dispensa, frigo e freezer del 28/11/2026",
+  "pending_deliveries": [],
+  "sections": [
+    {
+      "id": "frigorifero",
+      "label": "Frigorifero",
+      "items": [
+        { "name": "Yogurt intero cremoso Fior di Latte Latteria", "qty": "~1 kg (secchiello)", "status": "da_smaltire", "notes": "Travasato in secchiello, valido — usare per Torta allo yogurt" },
+        { "name": "Yogurt intero bianco Sterzing Vipiteno", "qty": "500 g", "status": "da_smaltire", "notes": "Vasetto aperto/in frigo" },
+        { "name": "Yogurt greco bianco 0% Esselunga", "qty": "1 vasetto", "status": "disponibile" },
+        { "name": "Latte parzialmente scremato UHT Esselunga", "qty": "1 brick aperto", "status": "disponibile" },
+        { "name": "Grana Padano / Parmigiano Reggiano", "qty": "1 pezzo", "status": "disponibile" },
+        { "name": "Burro", "qty": "1 panetto iniziato", "status": "disponibile" },
+        { "name": "Spinaci freschi in busta", "qty": "1 busta", "status": "da_smaltire" },
+        { "name": "Finocchio fresco", "qty": "1 grande", "status": "da_smaltire" },
+        { "name": "Pomodorini a grappolo", "qty": "~450 g", "status": "da_smaltire" },
+        { "name": "Carote fresche", "qty": "3–4 grandi", "status": "disponibile" },
+        { "name": "Zucchine fresche", "qty": "2 grandi", "status": "da_smaltire" },
+        { "name": "Broccoli cotti", "qty": "1 vaschetta", "status": "da_smaltire" },
+        { "name": "Mandarini con foglia", "qty": "4–5 frutti", "status": "da_smaltire" },
+        { "name": "Limoni", "qty": "3 in retina + 2 mezzi", "status": "disponibile" },
+        { "name": "Passata di pomodoro Garofalo", "qty": "1 bottiglia aperta", "status": "disponibile" },
+        { "name": "Pesto alla genovese", "qty": "1 vaschetta", "status": "da_smaltire" },
+        { "name": "Avanzi cereali/legumi/verdure + contenitore funghi/cipolle", "qty": "2 contenitori", "status": "da_smaltire" },
+        { "name": "Composta / frutta cotta in vaschetta", "qty": "1 vaschetta", "status": "da_smaltire" },
+        { "name": "Panetto / pane in pellicola + sacchetto compostabile", "qty": "2 pz", "status": "da_smaltire" },
+        { "name": "Confettura frutti di bosco senza zuccheri aggiunti", "qty": "1 vasetto", "status": "disponibile" },
+        { "name": "Filetti di acciughe Nixe", "qty": "1 vasetto", "status": "disponibile" },
+        { "name": "Capperi Coop", "qty": "1 vasetto", "status": "disponibile" },
+        { "name": "Olive / sottoli Freshona e Primia", "qty": "2 vasetti", "status": "disponibile" },
+        { "name": "Salsa di soia Kikkoman", "qty": "1 bottiglietta", "status": "disponibile" },
+        { "name": "Glassa balsamica", "qty": "1 vasetto", "status": "disponibile" },
+        { "name": "Crema / tahina Syrian Gourmet", "qty": "1 vasetto", "status": "disponibile" },
+        { "name": "Triplo concentrato Mutti + Doppio concentrato Esselunga", "qty": "2 tubetti", "status": "disponibile" },
+        { "name": "Maionese Calvé, Ketchup, Senape, Salsa bianca", "qty": "4 condimenti", "status": "disponibile" },
+        { "name": "Vino bianco da cucina tetrapak + Vino rosso Sedàra aperto", "qty": "2 pz", "status": "disponibile" }
+      ]
+    },
+    {
+      "id": "freezer",
+      "label": "Freezer",
+      "items": [
+        { "name": "Ravioloni / tortelloni freschi surgelati in vaschetta Cuki", "qty": "6 pezzi", "status": "da_smaltire" },
+        { "name": "Baguette congelata", "qty": "1 pezzo", "status": "disponibile" },
+        { "name": "Ghiaccioli Gelatelli", "qty": "1 scatola aperta", "status": "disponibile" },
+        { "name": "Scatolina verde CSQA + busta surgelata", "qty": "2 pz", "status": "disponibile" }
+      ]
+    },
+    {
+      "id": "dispensa",
+      "label": "Dispensa",
+      "items": [
+        { "name": "Olio EVO Carapelli Oro Verde 100% Italiano", "qty": "1 L nuovo", "status": "disponibile" },
+        { "name": "Latte parzialmente scremato UHT Esselunga + Latte blu", "qty": "2–3 brick nuovi", "status": "disponibile" },
+        { "name": "Passata Le Conserve della Nonna Pomodoro Dolce", "qty": "1 vaso nuovo", "status": "disponibile" },
+        { "name": "Spaghetti n.5 Barilla", "qty": "1 pacco", "status": "disponibile" },
+        { "name": "Penne rigate Esselunga", "qty": "1 pacco", "status": "disponibile" },
+        { "name": "Noodles / spaghetti di riso orientali", "qty": "2 pacchi", "status": "disponibile" },
+        { "name": "Riso Arborio aperto + Riso Carnaroli Conad", "qty": "2 pacchi", "status": "disponibile" },
+        { "name": "Piadine / schiacciatine", "qty": "~8–10 pezzi", "status": "da_smaltire" },
+        { "name": "Gran Bauletto integrale con noci Mulino Bianco", "qty": "1 pacco aperto", "status": "da_smaltire" },
+        { "name": "Farina Manitoba Tipo 0 Belbake", "qty": "2 pacchi", "status": "disponibile" },
+        { "name": "Amido di Mais Amizea", "qty": "250 g", "status": "disponibile", "notes": "Usare 65 g per Torta allo yogurt" },
+        { "name": "Cereali Nestlé Miele Cheerios", "qty": "1 scatola quasi piena", "status": "disponibile" },
+        { "name": "Muesli croccante cioccolato e nocciole", "qty": "1 pacco aperto", "status": "da_smaltire" },
+        { "name": "Frollini Fior di Cioccolato Realforno + Amaretti Sondey + Cioccolato Esselunga", "qty": "scorta dolci", "status": "disponibile" },
+        { "name": "Albicocche secche bio Verso Natura Conad", "qty": "1 pacco aperto", "status": "disponibile" },
+        { "name": "Mandorle al naturale", "qty": "1 sacchetto aperto", "status": "disponibile" },
+        { "name": "Crema 100% arachidi Conad", "qty": "quasi finita", "status": "in_esaurimento", "notes": "Da ricomprare" },
+        { "name": "Dado vegetale Star + Frutti di cappero Coelsanus + barattoli dispensa", "qty": "scorta", "status": "disponibile" },
+        { "name": "Esselunga Cola Zero", "qty": "1 L", "status": "disponibile" },
+        { "name": "Carta forno / alluminio / pellicola", "qty": "scorta rotoli", "status": "disponibile" }
+      ]
+    },
+    {
+      "id": "casa_detersivi",
+      "label": "Casa e Detersivi",
+      "items": [
+        { "name": "Dash Power Pods", "qty": "19 pods", "status": "disponibile" },
+        { "name": "Finish Quantum lavastoviglie", "qty": "1 busta", "status": "disponibile" },
+        { "name": "Sole Cura Lavatrice + Calgon + Sale lavastoviglie W5", "qty": "scorta completa", "status": "disponibile" },
+        { "name": "Formil candeggina delicata", "qty": "2 L", "status": "disponibile" },
+        { "name": "Vetril spray, WC Net, Mr Muscle, detersivi piatti/pavimenti/lavatrice/ammorbidente", "qty": "scorta completa", "status": "disponibile", "notes": "Mancano solo smacchiatore pretrattante, sgrassatore spray e bastone mocio" },
+        { "name": "Pino Silvestre Bagno Doccia Idratante", "qty": "2 flaconi × 750 ml", "status": "disponibile" }
+      ]
+    },
+    {
+      "id": "riservati",
+      "label": "Riservati (Regali — Non Usare)",
+      "items": [
+        { "name": "Salami in 2 sacchetti di carta marrone (Frigo)", "qty": "2 sacchetti", "status": "riservato", "notes": "Regalo per Stefano ed Elena — non includere nei pasti" },
+        { "name": "Cotechini in sacchetti di carta (960g / 1140g) (Freezer)", "qty": "2+ sacchetti", "status": "riservato", "notes": "Regalo per Stefano ed Elena — non includere nei pasti" }
+      ]
+    }
+  ]
+}

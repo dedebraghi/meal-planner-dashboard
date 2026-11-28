@@ -1,13 +1,15 @@
 import currentWeekJson from "@/data/current-week.json";
-import { WeeklyPlanData } from "@/types/meal-plan";
+import inventoryJson from "@/data/inventory.json";
+import { WeeklyPlanData, HouseholdInventoryData } from "@/types/meal-plan";
 import { DashboardShell } from "@/components/DashboardShell";
 
 export default function Home() {
   const planData = currentWeekJson as unknown as WeeklyPlanData;
+  const inventoryData = inventoryJson as unknown as HouseholdInventoryData;
 
   return (
     <main className="min-h-screen bg-[#FAF9F6] pb-16">
-      <DashboardShell initialData={planData} />
+      <DashboardShell initialData={planData} inventoryData={inventoryData} />
     </main>
   );
 }

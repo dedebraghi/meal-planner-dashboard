@@ -1,17 +1,24 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { WeeklyPlanData, Meal, DayPlan } from "@/types/meal-plan";
+import {
+  WeeklyPlanData,
+  HouseholdInventoryData,
+  Meal,
+  DayPlan,
+} from "@/types/meal-plan";
 import { Header } from "./Header";
 import { MacroBar } from "./MacroBar";
 import { DayTabs } from "./DayTabs";
 import { DayView } from "./DayView";
 import { RecipeDrawer } from "./RecipeDrawer";
 import { CartModal } from "./CartModal";
+import { InventoryModal } from "./InventoryModal";
 import { X, CheckCircle2, ShieldCheck, Heart } from "lucide-react";
 
 interface DashboardShellProps {
   initialData: WeeklyPlanData;
+  inventoryData: HouseholdInventoryData;
 }
 
 function getTodayIsoDate(): string {
@@ -39,7 +46,10 @@ function resolveTodayDayId(days: DayPlan[]): string {
   return days[0].id;
 }
 
-export function DashboardShell({ initialData }: DashboardShellProps) {
+export function DashboardShell({
+  initialData,
+  inventoryData,
+}: DashboardShellProps) {
   const [selectedDayId, setSelectedDayId] = useState<string>(() => {
     if (typeof window !== "undefined") {
       return resolveTodayDayId(initialData.days);
@@ -48,7 +58,13 @@ export function DashboardShell({ initialData }: DashboardShellProps) {
   });
   const [activeRecipeMeal, setActiveRecipeMeal] = useState<Meal | null>(null);
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
+  const [isInventoryOpen, setIsInventoryOpen] = useState<boolean>(false);
   const [isDietInfoOpen, setIsDietInfoOpen] = useState<boolean>(false);
+
+  const inventoryCount = inventoryData.sections.reduce(
+    (sum, sec) => sum + sec.items.length,
+    0
+  );
 
   // Automatically advance to today on mount and when app resumes from background
   useEffect(() => {
@@ -83,11 +99,13 @@ export function DashboardShell({ initialData }: DashboardShellProps) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* 1. Header with Cart Summary & Navigation */}
+      {/* 1. Header with Inventory, Diet Guidelines & Shopping List */}
       <Header
         cartSummary={initialData.cart_summary}
         weekStart={initialData.week_start}
         weekEnd={initialData.week_end}
+        inventoryCount={inventoryCount}
+        onOpenInventory={() => setIsInventoryOpen(true)}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenDietInfo={() => setIsDietInfoOpen(true)}
       />
@@ -128,6 +146,13 @@ export function DashboardShell({ initialData }: DashboardShellProps) {
         weekEnd={initialData.week_end}
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
+      />
+
+      {/* 7. Household Inventory Drawer */}
+      <InventoryModal
+        inventory={inventoryData}
+        isOpen={isInventoryOpen}
+        onClose={() => setIsInventoryOpen(false)}
       />
 
       {/* 7. Nutritionist Clinical Guidelines Modal */}

@@ -1,20 +1,31 @@
 # AGENTS.md — Meal Planner Dashboard
 
 ## Panoramica Progetto
-Web dashboard Next.js (`https://meal-planner-dashboard-gold.vercel.app`) e orchestratore settimanale del venerdì (`\MealPlannerWeeklyOrchestrator`) per il piano alimentare di Davide Braghiroli (protocollo Dott.ssa Elena Caglioni) e lista della spesa interattiva.
+Web dashboard Next.js (`https://meal-planner-dashboard-gold.vercel.app`) e orchestratore settimanale del venerdì (`\MealPlannerWeeklyOrchestrator`) per il piano alimentare di Davide Braghiroli e Cecilia Laker Pizzi (protocolli Dott.ssa Elena Caglioni), inventario domestico persistente e lista della spesa interattiva.
 
 - **Stack e File Principali**:
-  - `src/app/`, `src/components/` (`DashboardShell.tsx`, `Header.tsx`, `CartModal.tsx`, `DayView.tsx`, `RecipeDrawer.tsx`) — Next.js App Router, Tailwind CSS, deploy Vercel via `Git-as-CMS`.
+  - `src/app/`, `src/components/` (`DashboardShell.tsx`, `Header.tsx`, `CartModal.tsx`, `InventoryModal.tsx`, `DayView.tsx`, `RecipeDrawer.tsx`) — Next.js App Router, Tailwind CSS, deploy Vercel via `Git-as-CMS`.
   - `src/data/current-week.json` — Piano pasti settimanale e lista della spesa raggruppata.
-  - `scripts/weekly_orchestrator.py` & `scripts/run_weekly.bat` — Generazione piano settimanale, push GitHub/Vercel e alert Telegram.
+  - `src/data/inventory.json` — Inventario persistente di frigo, freezer, dispensa, casa/detersivi, articoli riservati e consegne in arrivo (`pending_deliveries`).
+  - `src/data/preferences.json` — Preferenze alimentari separate per Davide e Cecilia (inclusi vincoli gravidanza/toxo-negatività e modalità spesa differenziata vs condivisa).
+  - `src/data/esselunga_catalog_prices.json` — Storico prezzi reali e codici catalogo Esselunga estratti dagli scontrini verificati.
+  - `scripts/weekly_orchestrator.py` & `scripts/run_weekly.bat` — Generazione piano settimanale (`--skip-cart`), push GitHub/Vercel e alert Telegram.
   - `scripts/esselunga_cart_filler.py` — Legacy script Playwright **DISATTIVATO**.
 
 ## Regole Operative
-- **Divieto Assoluto Automazione/Scraping Esselunga**: NON lanciare `esselunga_cart_filler.py` né interrogare `spesaonline.esselunga.it` / `www.esselunga.it` tramite Playwright o browser headless. Il firewall perimetrale Esselunga (`185.96.117.x`) mette in quarantena temporanea l'IP pubblico di casa TIM a ogni run automatico.
-- **Modalità Ufficiale Orchestratore**: `scripts/run_weekly.bat` e `scripts/weekly_orchestrator.py` girano sempre con `--skip-cart` attivo di default: generano esclusivamente menù settimanale, ricette e lista della spesa interattiva sulla dashboard Vercel, lasciando l'inserimento nel carrello Esselunga all'utente.
-- **Preferenze Alimentari di Davide (NO Merluzzo)**: A Davide non piace il merluzzo (né il nasello). Non inserirlo mai nei piani settimanali né nella lista della spesa; preferire orata, branzino, salmone fresco, trota salmonata o tonno.
+1. **Divieto Assoluto Automazione/Scraping Esselunga**: NON lanciare `esselunga_cart_filler.py` né interrogare `spesaonline.esselunga.it` / `www.esselunga.it` tramite Playwright o browser headless. Il firewall perimetrale Esselunga (`185.96.117.x`) mette in quarantena temporanea l'IP pubblico di casa TIM a ogni run automatico.
+2. **Modalità Ufficiale Orchestratore**: `scripts/run_weekly.bat` e `scripts/weekly_orchestrator.py` girano sempre con `--skip-cart` attivo di default: generano esclusivamente menù settimanale, ricette e lista della spesa interattiva sulla dashboard Vercel, lasciando l'inserimento nel carrello Esselunga all'utente.
+3. **Zero Prodotti Generici ("A o B")**: Nella lista della spesa e nelle ricette NON inserire mai voci ambigue tipo `"cavolfiore/broccolo + verza o zucca"` o `"farro o riso"`. Ogni voce della lista deve indicare il singolo prodotto preciso e univoco Esselunga che verrà poi usato esattamente nelle ricette della settimana.
+4. **Ricette Guidate dallo Scontrino Reale & Durata ~7 Giorni**: Ogni settimana la spesa deve coprire circa 7 giorni. Quando Davide invia lo scontrino reale Esselunga del sabato, aggiornare immediatamente le ricette della settimana in `src/data/current-week.json` e `src/data/inventory.json` in base a ciò che è stato effettivamente acquistato (spesso diverso dalla lista iniziale).
+5. **Data di Arrivo Consegna / Ritiro Locker (`pending_deliveries` / `available_from`)**: Chiedere o registrare sempre quando la spesa dello scontrino entra fisicamente in casa (spesso il giorno dopo o 2 giorni dopo per ordine/ritiro al Locker). NON pianificare mai ricette nei giorni precedenti all'ingresso effettivo di quegli ingredienti in casa.
+6. **Workflow Inventario del Sabato (`Dispensa`)**: Ogni sabato (quando Davide invia foto o scontrini in `G:\Il mio Drive\Assistente Personale\File utili per Jarvis\Dispensa`), verificare tutti gli articoli, aggiornare `src/data/inventory.json` (esposto direttamente nell'Header della dashboard tramite il pulsante **Dispensa**), eliminare le foto ormai inventariate dalla cartella Drive lasciandola vuota e pronta per il giro successivo, e pushare su Vercel.
+7. **Preferenze Separate Davide & Cecilia (`src/data/preferences.json`)**:
+   - **Davide**: NON ama **merluzzo** né **nasello** (mai inserirli; preferire orata, branzino, salmone fresco, trota salmonata o tonno).
+   - **Cecilia**: Regole gravidanza/toxo-negativa (zero affettati crudi, zero pesce crudo/affumicato, solo latticini pastorizzati, carni/uova ben cotte).
+   - **Modalità Spesa**: Tenere sempre aggiornato `preferences.json` per supportare sia spese differenziate (articoli diversi quando i gusti divergono) sia spese condivise basate su ciò che piace a Cecilia e va bene anche a Davide.
+8. **Memoria Storica Prezzi & Catalogo Esselunga (`src/data/esselunga_catalog_prices.json`)**: A ogni nuovo scontrino Esselunga ricevuto, memorizzare nomi esatti dei prodotti, formati, codici e prezzi reali pagati/di listino per affinare progressivamente le stime economiche e la coerenza col catalogo reale Esselunga.
 
 ## Stato Corrente & Passaggio di Consegne (Ultimo Aggiornamento: 28/11/2026)
-- **Completato:** Disabilitato lo step Esselunga Playwright (`skip_cart=True` di default); aggiornati `Header.tsx`, `CartModal.tsx` e `DashboardShell.tsx` con Lista della Spesa interattiva (`localStorage`, Copia Lista, date dinamiche); rigenerato `src/data/current-week.json` su `2026-W48` (`28/11–04/12/2026`) con lista da 27 articoli per 2 persone e regola **NO merluzzo/nasello** (sostituito con orata/branzino in regole, prompt orchestratore, Supermemory e piano W48); tutti i 39 unit test e `npm run build` verdi; push su `origin/main` per deploy Vercel.
+- **Completato:** Creati `src/data/inventory.json` (inventario completo dalle 23 foto del 28/11), `src/data/preferences.json` e `src/data/esselunga_catalog_prices.json` (inizializzato con gli scontrini del 16/10 e 31/10); aggiunto pulsante **Dispensa** nell'Header e drawer `InventoryModal.tsx`; eliminato ogni prodotto generico `"A o B"` dalla lista della spesa W48 (31 voci esatte con prezzi reali Esselunga) e dalle ricette; eliminate le 23 foto ormai inventariate da Drive `Dispensa`; codificate tutte le 8 regole operative in `AGENTS.md` e Supermemory; verificati 39/39 unit test e `npm run build` e pushato su `origin/main` per deploy Vercel.
 - **In Sospeso / Bug Noti:** Nessuno.
-- **Prossimo Passo Immediato:** Al prossimo venerdì `04/12` alle 08:00 l'orchestratore genererà `2026-W49` in `--skip-cart` senza toccare Esselunga.
+- **Prossimo Passo Immediato:** Al ricevimento dello scontrino Esselunga di oggi/domani e relativa data di consegna/ritiro al Locker, aggiornare `inventory.json`, `esselunga_catalog_prices.json` e riallineare le ricette della settimana W48 in `current-week.json`.

@@ -1,13 +1,15 @@
 "use client";
 
 import React from "react";
-import { ShoppingCart, BookOpen, Calendar } from "lucide-react";
+import { ShoppingCart, BookOpen, Calendar, Package } from "lucide-react";
 import { CartSummary } from "@/types/meal-plan";
 
 interface HeaderProps {
   cartSummary: CartSummary;
   weekStart?: string;
   weekEnd?: string;
+  inventoryCount: number;
+  onOpenInventory: () => void;
   onOpenCart: () => void;
   onOpenDietInfo: () => void;
 }
@@ -48,6 +50,8 @@ export function Header({
   cartSummary,
   weekStart,
   weekEnd,
+  inventoryCount,
+  onOpenInventory,
   onOpenCart,
   onOpenDietInfo,
 }: HeaderProps) {
@@ -77,7 +81,22 @@ export function Header({
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Household Inventory Button */}
+          <button
+            onClick={onOpenInventory}
+            className="flex items-center gap-2 rounded-md border border-[#4A6B53]/40 bg-[#4A6B53]/5 px-3 py-2 text-xs font-semibold text-[#1A1A1A] transition-colors hover:border-[#4A6B53] hover:bg-white"
+            title="Inventario attuale di frigo, freezer e dispensa"
+          >
+            <Package className="h-4 w-4 text-[#4A6B53]" />
+            <div className="flex flex-col text-left">
+              <span className="leading-tight">Dispensa</span>
+              <span className="text-[11px] font-normal text-stone-500">
+                {inventoryCount} voci
+              </span>
+            </div>
+          </button>
+
           {/* Nutritionist Guidelines Button */}
           <button
             onClick={onOpenDietInfo}

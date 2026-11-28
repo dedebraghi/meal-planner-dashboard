@@ -224,6 +224,7 @@ def generate_weekly_plan(
                 "secondo la prescrizione del Dr. Caglioni: 2063 kcal/die, 112g proteine, 251g carboidrati, 68g grassi. "
                 "Rotazione proteica esatta: 3 carne, 3 pesce, 2 uova, 2 legumi, 2 formaggi, 1 vegetale/tofu, 1 pasto libero (Pizza Margherita). "
                 "NON includere mai merluzzo o nasello (a Davide non piace); preferisci orata, branzino, salmone fresco o trota salmonata. "
+                "Usa esclusivamente nomi di prodotti precisi e univoci (mai opzioni generiche tipo A o B). "
                 "Restituisci esclusivamente il JSON conforme allo schema."
             )
 
