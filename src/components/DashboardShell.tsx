@@ -70,11 +70,13 @@ export function DashboardShell({
 
   // Hydrate from localStorage for instant UX, then sync from /api/meal-feedback
   useEffect(() => {
+    let localLastUpdated = "";
     try {
       const cached = localStorage.getItem(FEEDBACK_STORAGE_KEY);
       if (cached) {
         const parsed = JSON.parse(cached) as MealFeedbackData;
         if (parsed && parsed.eaten_meals && parsed.disliked_combinations) {
+          localLastUpdated = parsed.last_updated || "";
           setFeedback(parsed);
         }
       }
@@ -86,14 +88,19 @@ export function DashboardShell({
       .then((res) => (res.ok ? res.json() : null))
       .then((payload) => {
         if (payload?.ok && payload?.data) {
-          setFeedback(payload.data as MealFeedbackData);
-          try {
-            localStorage.setItem(
-              FEEDBACK_STORAGE_KEY,
-              JSON.stringify(payload.data)
-            );
-          } catch {
-            // ignore
+          const remote = payload.data as MealFeedbackData;
+          const remoteUpdated = remote.last_updated || "";
+          // Never overwrite newer local unsynced changes with an older remote snapshot
+          if (!localLastUpdated || remoteUpdated >= localLastUpdated) {
+            setFeedback(remote);
+            try {
+              localStorage.setItem(
+                FEEDBACK_STORAGE_KEY,
+                JSON.stringify(remote)
+              );
+            } catch {
+              // ignore
+            }
           }
         }
       })
