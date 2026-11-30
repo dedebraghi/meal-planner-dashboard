@@ -139,6 +139,7 @@ export interface DislikedCombination {
 export interface MealFeedbackData {
   last_updated: string;
   eaten_meals: Record<string, EatenMealRecord>;
+  consumed_ingredients?: Record<string, string[]>; // meal_id -> consumed ingredient names
   disliked_combinations: DislikedCombination[];
   disliked_meal_ids: Record<string, string>; // meal_id -> combination id
 }

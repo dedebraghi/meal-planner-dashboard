@@ -128,8 +128,9 @@ export async function GET() {
 }
 
 interface PostBody {
-  action: "toggle_eaten" | "toggle_dislike";
+  action: "toggle_eaten" | "toggle_dislike" | "toggle_ingredient";
   meal: MinimalMealPayload;
+  ingredientName?: string;
   clientState?: MealFeedbackData;
 }
 
@@ -146,11 +147,14 @@ export async function POST(req: NextRequest) {
 
   if (
     !body ||
-    (body.action !== "toggle_eaten" && body.action !== "toggle_dislike") ||
-    !body.meal?.id
+    (body.action !== "toggle_eaten" &&
+      body.action !== "toggle_dislike" &&
+      body.action !== "toggle_ingredient") ||
+    !body.meal?.id ||
+    (body.action === "toggle_ingredient" && !body.ingredientName)
   ) {
     return NextResponse.json(
-      { ok: false, error: "Missing action or meal.id" },
+      { ok: false, error: "Missing action, meal.id, or ingredientName" },
       { status: 400 }
     );
   }
@@ -168,7 +172,13 @@ export async function POST(req: NextRequest) {
           repo,
           branch
         );
-        const updated = applyFeedbackAction(current, body.action, body.meal);
+        const updated = applyFeedbackAction(
+          current,
+          body.action,
+          body.meal,
+          new Date(),
+          body.ingredientName
+        );
         await commitToGitHub(
           token,
           repo,
@@ -197,7 +207,13 @@ export async function POST(req: NextRequest) {
   if (process.env.VERCEL !== "1") {
     try {
       const current = await readLocalFeedback();
-      const updated = applyFeedbackAction(current, body.action, body.meal);
+      const updated = applyFeedbackAction(
+        current,
+        body.action,
+        body.meal,
+        new Date(),
+        body.ingredientName
+      );
       await writeLocalFeedback(updated);
       return NextResponse.json({
         ok: true,
@@ -211,7 +227,13 @@ export async function POST(req: NextRequest) {
 
   // Fallback for Vercel without GITHUB_TOKEN configured yet
   const base = body.clientState || (await readLocalFeedback());
-  const updated = applyFeedbackAction(base, body.action, body.meal);
+  const updated = applyFeedbackAction(
+    base,
+    body.action,
+    body.meal,
+    new Date(),
+    body.ingredientName
+  );
   return NextResponse.json({
     ok: true,
     persistedTo: "client_only",

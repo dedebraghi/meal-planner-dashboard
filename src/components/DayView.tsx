@@ -10,6 +10,7 @@ interface DayViewProps {
   onOpenRecipe: (meal: Meal) => void;
   onToggleEaten: (meal: Meal) => void;
   onToggleDislike: (meal: Meal) => void;
+  onToggleIngredient: (meal: Meal, ingredientName: string) => void;
 }
 
 export function DayView({
@@ -18,11 +19,13 @@ export function DayView({
   onOpenRecipe,
   onToggleEaten,
   onToggleDislike,
+  onToggleIngredient,
 }: DayViewProps) {
   const { colazione, pranzo, spuntino_pomeriggio, cena, dopocena } = day.meals;
 
   const getMealFeedbackProps = (meal: Meal) => {
     const isEaten = Boolean(feedback.eaten_meals[meal.id]);
+    const consumedIngredients = feedback.consumed_ingredients?.[meal.id] || [];
     const dislikedComboId = feedback.disliked_meal_ids[meal.id];
     const isDisliked = Boolean(dislikedComboId);
     const matchedDislikedCombo: DislikedCombination | undefined = dislikedComboId
@@ -31,11 +34,13 @@ export function DayView({
 
     return {
       isEaten,
+      consumedIngredients,
       isDisliked,
       matchedDislikedCombo,
       onOpenRecipe,
       onToggleEaten,
       onToggleDislike,
+      onToggleIngredient,
     };
   };
 

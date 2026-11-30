@@ -303,9 +303,10 @@ export function isCombinationCurrentlyBlocked(
 
 export function applyFeedbackAction(
   current: MealFeedbackData,
-  action: "toggle_eaten" | "toggle_dislike",
+  action: "toggle_eaten" | "toggle_dislike" | "toggle_ingredient",
   meal: MinimalMealPayload,
-  now: Date = new Date()
+  now: Date = new Date(),
+  ingredientName?: string
 ): MealFeedbackData {
   const nowIso = now.toISOString();
   const todayIso = nowIso.slice(0, 10);
@@ -313,6 +314,7 @@ export function applyFeedbackAction(
   const next: MealFeedbackData = {
     last_updated: nowIso,
     eaten_meals: { ...current.eaten_meals },
+    consumed_ingredients: { ...(current.consumed_ingredients || {}) },
     disliked_combinations: current.disliked_combinations.map((c) => ({
       ...c,
       concepts: [...c.concepts],
@@ -323,6 +325,9 @@ export function applyFeedbackAction(
   if (action === "toggle_eaten") {
     if (next.eaten_meals[meal.id]) {
       delete next.eaten_meals[meal.id];
+      if (next.consumed_ingredients) {
+        delete next.consumed_ingredients[meal.id];
+      }
     } else {
       next.eaten_meals[meal.id] = {
         meal_id: meal.id,
@@ -331,6 +336,43 @@ export function applyFeedbackAction(
         title: meal.title,
         eaten_at: nowIso,
       };
+      if (next.consumed_ingredients) {
+        next.consumed_ingredients[meal.id] = meal.ingredients.map((i) => i.name);
+      }
+    }
+    return next;
+  }
+
+  if (action === "toggle_ingredient" && ingredientName) {
+    const existingList = next.consumed_ingredients?.[meal.id] || [];
+    const exists = existingList.includes(ingredientName);
+    const updatedList = exists
+      ? existingList.filter((name) => name !== ingredientName)
+      : [...existingList, ingredientName];
+
+    if (next.consumed_ingredients) {
+      if (updatedList.length === 0) {
+        delete next.consumed_ingredients[meal.id];
+      } else {
+        next.consumed_ingredients[meal.id] = updatedList;
+      }
+    }
+
+    const allIngredients = meal.ingredients.map((i) => i.name);
+    const allConsumed =
+      allIngredients.length > 0 &&
+      allIngredients.every((name) => updatedList.includes(name));
+
+    if (allConsumed) {
+      next.eaten_meals[meal.id] = {
+        meal_id: meal.id,
+        date: meal.date || todayIso,
+        meal_type: meal.meal_type,
+        title: meal.title,
+        eaten_at: nowIso,
+      };
+    } else {
+      delete next.eaten_meals[meal.id];
     }
     return next;
   }

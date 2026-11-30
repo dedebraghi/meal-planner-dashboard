@@ -16,22 +16,26 @@ interface MealCardProps {
   meal: Meal;
   isMainMeal?: boolean;
   isEaten?: boolean;
+  consumedIngredients?: string[];
   isDisliked?: boolean;
   matchedDislikedCombo?: DislikedCombination;
   onOpenRecipe: (meal: Meal) => void;
   onToggleEaten?: (meal: Meal) => void;
   onToggleDislike?: (meal: Meal) => void;
+  onToggleIngredient?: (meal: Meal, ingredientName: string) => void;
 }
 
 export function MealCard({
   meal,
   isMainMeal = false,
   isEaten = false,
+  consumedIngredients = [],
   isDisliked = false,
   matchedDislikedCombo,
   onOpenRecipe,
   onToggleEaten,
   onToggleDislike,
+  onToggleIngredient,
 }: MealCardProps) {
   const [imgSrc, setImgSrc] = useState<string>(meal.image_url || "/placeholder-dish.svg");
 
@@ -116,12 +120,40 @@ export function MealCard({
               Ingredienti Chiave
             </span>
             <ul className="mt-1.5 space-y-1">
-              {meal.ingredients.slice(0, 3).map((ing, idx) => (
-                <li key={idx} className="flex items-center justify-between text-xs text-stone-600">
-                  <span className="truncate pr-2">{ing.name}</span>
-                  <span className="font-medium text-stone-900 shrink-0">{ing.qty}</span>
-                </li>
-              ))}
+              {meal.ingredients.slice(0, 3).map((ing, idx) => {
+                const isIngConsumed = isEaten || consumedIngredients.includes(ing.name);
+                return (
+                  <li key={idx} className="flex items-center justify-between text-xs text-stone-600">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleIngredient?.(meal, ing.name);
+                      }}
+                      className="flex min-w-0 items-center gap-2 pr-2 text-left hover:text-stone-900"
+                      title={isIngConsumed ? "Segnato come consumato" : "Segna ingrediente consumato"}
+                    >
+                      <span
+                        className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border transition-colors ${
+                          isIngConsumed
+                            ? "border-[#4A6B53] bg-[#4A6B53] text-white"
+                            : "border-stone-300 bg-white"
+                        }`}
+                      >
+                        {isIngConsumed && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+                      </span>
+                      <span
+                        className={`truncate ${
+                          isIngConsumed ? "text-stone-400 line-through" : ""
+                        }`}
+                      >
+                        {ing.name}
+                      </span>
+                    </button>
+                    <span className="font-medium text-stone-900 shrink-0">{ing.qty}</span>
+                  </li>
+                );
+              })}
               {meal.ingredients.length > 3 && (
                 <li className="text-[11px] italic text-stone-400">
                   + altri {meal.ingredients.length - 3} ingredienti

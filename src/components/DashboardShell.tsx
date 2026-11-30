@@ -103,8 +103,9 @@ export function DashboardShell({
   }, []);
 
   const handleFeedbackToggle = async (
-    action: "toggle_eaten" | "toggle_dislike",
-    meal: Meal
+    action: "toggle_eaten" | "toggle_dislike" | "toggle_ingredient",
+    meal: Meal,
+    ingredientName?: string
   ) => {
     const mealPayload = {
       id: meal.id,
@@ -119,7 +120,13 @@ export function DashboardShell({
       })),
     };
 
-    const optimistic = applyFeedbackAction(feedback, action, mealPayload);
+    const optimistic = applyFeedbackAction(
+      feedback,
+      action,
+      mealPayload,
+      new Date(),
+      ingredientName
+    );
     setFeedback(optimistic);
     try {
       localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(optimistic));
@@ -134,6 +141,7 @@ export function DashboardShell({
         body: JSON.stringify({
           action,
           meal: mealPayload,
+          ingredientName,
           clientState: feedback,
         }),
       });
@@ -228,12 +236,23 @@ export function DashboardShell({
           onOpenRecipe={(meal) => setActiveRecipeMeal(meal)}
           onToggleEaten={(meal) => handleFeedbackToggle("toggle_eaten", meal)}
           onToggleDislike={(meal) => handleFeedbackToggle("toggle_dislike", meal)}
+          onToggleIngredient={(meal, ingredientName) =>
+            handleFeedbackToggle("toggle_ingredient", meal, ingredientName)
+          }
         />
       </main>
 
       {/* 5. Interactive Recipe Drawer for Cooking Steps & Raw Ingredients */}
       <RecipeDrawer
         meal={activeRecipeMeal}
+        consumedIngredients={
+          activeRecipeMeal
+            ? feedback.consumed_ingredients?.[activeRecipeMeal.id] || []
+            : []
+        }
+        onToggleIngredient={(meal, ingredientName) =>
+          handleFeedbackToggle("toggle_ingredient", meal, ingredientName)
+        }
         onClose={() => setActiveRecipeMeal(null)}
       />
 

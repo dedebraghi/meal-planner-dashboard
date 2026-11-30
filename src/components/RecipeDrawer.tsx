@@ -7,16 +7,21 @@ import { Meal } from "@/types/meal-plan";
 
 interface RecipeDrawerProps {
   meal: Meal | null;
+  consumedIngredients?: string[];
+  onToggleIngredient?: (meal: Meal, ingredientName: string) => void;
   onClose: () => void;
 }
 
-export function RecipeDrawer({ meal, onClose }: RecipeDrawerProps) {
-  const [checkedIngredients, setCheckedIngredients] = useState<Record<number, boolean>>({});
+export function RecipeDrawer({
+  meal,
+  consumedIngredients = [],
+  onToggleIngredient,
+  onClose,
+}: RecipeDrawerProps) {
   const [imgSrc, setImgSrc] = useState<string>("/placeholder-dish.svg");
 
   useEffect(() => {
     if (meal) {
-      setCheckedIngredients({});
       setImgSrc(meal.image_url || "/placeholder-dish.svg");
     }
   }, [meal]);
@@ -33,13 +38,6 @@ export function RecipeDrawer({ meal, onClose }: RecipeDrawerProps) {
   }, [onClose]);
 
   if (!meal) return null;
-
-  const toggleIngredient = (idx: number) => {
-    setCheckedIngredients((prev) => ({
-      ...prev,
-      [idx]: !prev[idx],
-    }));
-  };
 
   const isFreeMeal = meal.is_free_meal;
 
@@ -156,11 +154,11 @@ export function RecipeDrawer({ meal, onClose }: RecipeDrawerProps) {
 
                 <ul className="mt-3 divide-y divide-stone-100 rounded-lg border border-[#E7E5E4] bg-[#FAF9F6]">
                   {meal.ingredients.map((ing, idx) => {
-                    const isChecked = checkedIngredients[idx];
+                    const isChecked = consumedIngredients.includes(ing.name);
                     return (
                       <li
                         key={idx}
-                        onClick={() => toggleIngredient(idx)}
+                        onClick={() => onToggleIngredient?.(meal, ing.name)}
                         className="flex cursor-pointer items-center justify-between px-3.5 py-2.5 transition-colors hover:bg-stone-100"
                       >
                         <div className="flex items-center gap-3">
