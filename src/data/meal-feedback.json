@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30T12:41:31.920Z",
+  "last_updated": "2026-11-30T16:04:13.729Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -7,6 +7,13 @@
       "meal_type": "colazione",
       "title": "Muesli croccante al cioccolato con latte parzialmente scremato",
       "eaten_at": "2026-11-30T12:41:31.920Z"
+    },
+    "lunedi-spuntino": {
+      "meal_id": "lunedi-spuntino",
+      "date": "2026-11-30",
+      "meal_type": "spuntino_pomeriggio",
+      "title": "Torta cremosa allo yogurt al forno e mela Fuji Naturama",
+      "eaten_at": "2026-11-30T16:04:13.729Z"
     }
   },
   "consumed_ingredients": {
@@ -17,6 +24,10 @@
     "lunedi-colazione": [
       "Latte parzialmente scremato UHT Esselunga",
       "Muesli croccante al cioccolato"
+    ],
+    "lunedi-spuntino": [
+      "Torta cremosa allo yogurt (yogurt intero, uova, Amizea, limone)",
+      "Esselunga Naturama Mele Fuji"
     ]
   },
   "disliked_combinations": [
