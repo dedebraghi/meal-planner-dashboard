@@ -1,13 +1,22 @@
 {
-  "last_updated": "2026-11-30T12:41:30.543Z",
-  "eaten_meals": {},
+  "last_updated": "2026-11-30T12:41:31.920Z",
+  "eaten_meals": {
+    "lunedi-colazione": {
+      "meal_id": "lunedi-colazione",
+      "date": "2026-11-30",
+      "meal_type": "colazione",
+      "title": "Muesli croccante al cioccolato con latte parzialmente scremato",
+      "eaten_at": "2026-11-30T12:41:31.920Z"
+    }
+  },
   "consumed_ingredients": {
     "lunedi-pranzo": [
       "Orogel Virtù di Zuppa Leggerezza",
       "Olio EVO Carapelli"
     ],
     "lunedi-colazione": [
-      "Latte parzialmente scremato UHT Esselunga"
+      "Latte parzialmente scremato UHT Esselunga",
+      "Muesli croccante al cioccolato"
     ]
   },
   "disliked_combinations": [
