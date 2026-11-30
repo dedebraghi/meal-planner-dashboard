@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30T17:49:37.843Z",
+  "last_updated": "2026-11-30T18:29:29.559Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -39,6 +39,9 @@
     "lunedi-dopocena": [
       "Esselunga clementine confezionate",
       "Grana Padano"
+    ],
+    "lunedi-cena": [
+      "Carote fresche"
     ]
   },
   "disliked_combinations": [
