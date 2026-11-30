@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30T16:04:13.729Z",
+  "last_updated": "2026-11-30T17:49:37.843Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -14,6 +14,13 @@
       "meal_type": "spuntino_pomeriggio",
       "title": "Torta cremosa allo yogurt al forno e mela Fuji Naturama",
       "eaten_at": "2026-11-30T16:04:13.729Z"
+    },
+    "lunedi-dopocena": {
+      "meal_id": "lunedi-dopocena",
+      "date": "2026-11-30",
+      "meal_type": "dopocena",
+      "title": "Clementine Esselunga e Grana Padano",
+      "eaten_at": "2026-11-30T17:49:37.843Z"
     }
   },
   "consumed_ingredients": {
@@ -28,6 +35,10 @@
     "lunedi-spuntino": [
       "Torta cremosa allo yogurt (yogurt intero, uova, Amizea, limone)",
       "Esselunga Naturama Mele Fuji"
+    ],
+    "lunedi-dopocena": [
+      "Esselunga clementine confezionate",
+      "Grana Padano"
     ]
   },
   "disliked_combinations": [
