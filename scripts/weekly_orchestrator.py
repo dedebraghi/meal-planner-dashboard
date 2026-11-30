@@ -297,6 +297,17 @@ def generate_weekly_plan(
         day_date = week_start + timedelta(days=idx)
         day["date"] = day_date.strftime("%Y-%m-%d")
 
+    # Recalculate meal and daily macros from nutrition_db.json when available
+    try:
+        from scripts.recalculate_macros import recalculate_plan_macros
+        macro_report = recalculate_plan_macros(updated_plan)
+        if macro_report.get("missing_ingredients"):
+            logger.warning(f"Ingredients missing from nutrition_db.json: {macro_report['missing_ingredients']}")
+        else:
+            logger.info("Recalculated exact meal and daily macros from nutrition_db.json.")
+    except Exception as macro_err:
+        logger.warning(f"Macro recalculation skipped: {macro_err}")
+
     # Update cart summary timestamp
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     if "cart_summary" in updated_plan:

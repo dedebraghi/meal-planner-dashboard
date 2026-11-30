@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "last_updated": "2026-11-30T11:41:00Z",
+  "description": "Database nutrizionale incrementale per 100g/100ml di prodotto. Prodotti confezionati da etichetta ufficiale; freschi da tabelle CREA.",
+  "unit_equivalents_g": {
+    "uova": 60,
+    "uovo": 60,
+    "pizza": 340,
+    "piadina": 60,
+    "fetta": 150,
+    "cucchiaio": 10,
+    "cucchiaino": 5,
+    "succo q.b.": 10,
+    "q.b.": 5
+  },
+  "items": {
+    "orogel virtu di zuppa leggerezza": {
+      "label": "Orogel Virtù di Zuppa Leggerezza",
+      "source": "label_official",
+      "per_100g": { "kcal": 38, "proteins_g": 1.7, "carbs_g": 4.9, "fats_g": 0.9, "fiber_g": 1.5 },
+      "aliases": ["Orogel Virtù di Zuppa Leggerezza"]
+    },
+    "ferrarini prosciutto cotto alta qualita": {
+      "label": "Ferrarini Prosciutto Cotto Alta Qualità",
+      "source": "label_official",
+      "per_100g": { "kcal": 145, "proteins_g": 20.0, "carbs_g": 0.6, "fats_g": 7.0, "fiber_g": 0.0 },
+      "aliases": ["Ferrarini Prosciutto Cotto Alta Qualità 100 g"]
+    },
+    "esselunga 100% arachidi crema": {
+      "label": "Esselunga 100% Arachidi Crema",
+      "source": "label_official",
+      "per_100g": { "kcal": 633, "proteins_g": 27.0, "carbs_g": 12.0, "fats_g": 52.0, "fiber_g": 4.5 },
+      "aliases": ["Esselunga 100% Arachidi crema 180 g"]
+    },
+    "esselunga equilibrio fiocchi di avena": {
+      "label": "Esselunga Equilibrio Fiocchi di Avena",
+      "source": "label_official",
+      "per_100g": { "kcal": 356, "proteins_g": 12.0, "carbs_g": 55.0, "fats_g": 6.7, "fiber_g": 13.0 },
+      "aliases": ["Esselunga Equilibrio Fiocchi di avena 300 g"]
+    },
+    "esselunga mozzarella di bufala campana dop": {
+      "label": "Esselunga Mozzarella di Bufala Campana DOP",
+      "source": "label_official",
+      "per_100g": { "kcal": 261, "proteins_g": 13.0, "carbs_g": 0.6, "fats_g": 23.0, "fiber_g": 0.0 },
+      "aliases": ["Esselunga Mozzarella di bufala campana DOP 250 g"]
+    },
+    "cheerios integrali al miele": {
+      "label": "Nestlé Cheerios Miele",
+      "source": "label_official",
+      "per_100g": { "kcal": 377, "proteins_g": 8.9, "carbs_g": 72.5, "fats_g": 3.7, "fiber_g": 9.1 },
+      "aliases": ["Cheerios integrali al miele"]
+    },
+    "yogurt intero bianco sterzing vipiteno": {
+      "label": "Yogurt Intero Bianco Sterzing Vipiteno",
+      "source": "label_official",
+      "per_100g": { "kcal": 74, "proteins_g": 3.7, "carbs_g": 5.5, "fats_g": 4.2, "fiber_g": 0.0 },
+      "aliases": ["Yogurt intero bianco Sterzing Vipiteno", "Yogurt intero bianco"]
+    },
+    "yogurt greco bianco 0% esselunga": {
+      "label": "Yogurt Greco Bianco 0% Esselunga",
+      "source": "label_official",
+      "per_100g": { "kcal": 54, "proteins_g": 10.0, "carbs_g": 3.5, "fats_g": 0.0, "fiber_g": 0.0 },
+      "aliases": ["Yogurt greco bianco 0% Esselunga"]
+    },
+    "caseificio pugliese ricotta fresca": {
+      "label": "Caseificio Pugliese Ricotta Fresca",
+      "source": "label_official",
+      "per_100g": { "kcal": 146, "proteins_g": 9.0, "carbs_g": 3.5, "fats_g": 11.0, "fiber_g": 0.0 },
+      "aliases": ["Caseificio Pugliese Ricotta Fresca 220 g"]
+    },
+    "esselunga pane morbido ai 6 cereali": {
+      "label": "Esselunga Pane Morbido ai 6 Cereali",
+      "source": "label_official",
+      "per_100g": { "kcal": 265, "proteins_g": 9.5, "carbs_g": 43.0, "fats_g": 4.5, "fiber_g": 6.0 },
+      "aliases": ["Esselunga Pane morbido ai 6 cereali"]
+    },
+    "gran bauletto integrale con noci": {
+      "label": "Gran Bauletto Integrale con Noci",
+      "source": "label_official",
+      "per_100g": { "kcal": 288, "proteins_g": 10.0, "carbs_g": 41.0, "fats_g": 7.8, "fiber_g": 6.5 },
+      "aliases": ["Gran Bauletto integrale con noci"]
+    },
+    "muesli croccante al cioccolato": {
+      "label": "Muesli Croccante al Cioccolato",
+      "source": "label_official",
+      "per_100g": { "kcal": 445, "proteins_g": 8.5, "carbs_g": 63.0, "fats_g": 16.0, "fiber_g": 6.5 },
+      "aliases": ["Muesli croccante al cioccolato"]
+    },
+    "cioccolato fondente extra esselunga": {
+      "label": "Cioccolato Fondente Extra Esselunga",
+      "source": "label_official",
+      "per_100g": { "kcal": 546, "proteins_g": 6.5, "carbs_g": 46.0, "fats_g": 35.0, "fiber_g": 8.0 },
+      "aliases": ["Cioccolato fondente extra Esselunga", "Esselunga Cioccolato fondente extra 100 g"]
+    },
+    "confettura ai frutti di bosco senza zuccheri": {
+      "label": "Confettura ai Frutti di Bosco Senza Zuccheri",
+      "source": "label_official",
+      "per_100g": { "kcal": 115, "proteins_g": 0.5, "carbs_g": 27.0, "fats_g": 0.2, "fiber_g": 2.0 },
+      "aliases": ["Confettura ai frutti di bosco senza zuccheri"]
+    },
+    "albicocche secche bio verso natura": {
+      "label": "Albicocche Secche Bio Verso Natura",
+      "source": "label_official",
+      "per_100g": { "kcal": 241, "proteins_g": 3.4, "carbs_g": 55.0, "fats_g": 0.5, "fiber_g": 7.3 },
+      "aliases": ["Albicocche secche bio Verso Natura"]
+    },
+    "latte parzialmente scremato": {
+      "label": "Latte Parzialmente Scremato UHT",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 46, "proteins_g": 3.5, "carbs_g": 4.9, "fats_g": 1.6, "fiber_g": 0.0 },
+      "aliases": ["Latte parzialmente scremato", "Latte parzialmente scremato UHT Esselunga"]
+    },
+    "olio evo": {
+      "label": "Olio Extravergine d'Oliva",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 884, "proteins_g": 0.0, "carbs_g": 0.0, "fats_g": 100.0, "fiber_g": 0.0 },
+      "aliases": ["Olio EVO Carapelli"]
+    },
+    "penne rigate": {
+      "label": "Pasta di Semola (Penne rigate Esselunga)",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 353, "proteins_g": 12.5, "carbs_g": 71.0, "fats_g": 1.5, "fiber_g": 3.0 },
+      "aliases": ["Penne rigate Esselunga"]
+    },
+    "riso carnaroli": {
+      "label": "Riso Carnaroli",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 356, "proteins_g": 7.0, "carbs_g": 79.0, "fats_g": 0.6, "fiber_g": 1.0 },
+      "aliases": ["Riso Carnaroli Conad"]
+    },
+    "grana padano": {
+      "label": "Grana Padano DOP",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 398, "proteins_g": 33.0, "carbs_g": 0.0, "fats_g": 29.0, "fiber_g": 0.0 },
+      "aliases": ["Grana Padano"]
+    },
+    "petti di pollo": {
+      "label": "Filetti di Pollo",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 110, "proteins_g": 23.3, "carbs_g": 0.0, "fats_g": 1.5, "fiber_g": 0.0 },
+      "aliases": ["Esselunga Naturama mini filetti di pollo 350g"]
+    },
+    "scottona fettine": {
+      "label": "Fettine di Scottona Magra",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 128, "proteins_g": 21.5, "carbs_g": 0.0, "fats_g": 4.5, "fiber_g": 0.0 },
+      "aliases": ["Esselunga Naturama scottona fettine 300g"]
+    },
+    "filetto di branzino": {
+      "label": "Filetto di Branzino",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 97, "proteins_g": 18.4, "carbs_g": 0.0, "fats_g": 2.4, "fiber_g": 0.0 },
+      "aliases": ["Esselunga filetto di branzino 200g"]
+    },
+    "filetto di salmone": {
+      "label": "Filetto di Salmone Fresco",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 208, "proteins_g": 20.4, "carbs_g": 0.0, "fats_g": 13.4, "fiber_g": 0.0 },
+      "aliases": ["Esselunga filetto di salmone 390g"]
+    },
+    "uova fresche": {
+      "label": "Uova Fresche di Gallina",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 143, "proteins_g": 12.6, "carbs_g": 0.7, "fats_g": 9.5, "fiber_g": 0.0 },
+      "aliases": ["Esselunga Uova fresche da allevamento all'aperto"]
+    },
+    "mandorle al naturale": {
+      "label": "Mandorle Dolci Secche",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 579, "proteins_g": 21.2, "carbs_g": 9.5, "fats_g": 50.6, "fiber_g": 12.5 },
+      "aliases": ["Mandorle al naturale"]
+    },
+    "patate gialle": {
+      "label": "Patate Gialle",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 77, "proteins_g": 2.0, "carbs_g": 17.5, "fats_g": 0.1, "fiber_g": 1.8 },
+      "aliases": ["Esselunga Bio patate gialle biologiche 1 kg"]
+    },
+    "broccoletti": {
+      "label": "Broccoli / Broccoletti",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 34, "proteins_g": 2.8, "carbs_g": 4.0, "fats_g": 0.4, "fiber_g": 2.6 },
+      "aliases": ["Broccoli cotti", "Esselunga Bio broccoletti biologici 500 g"]
+    },
+    "carote fresche": {
+      "label": "Carote Fresche",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 41, "proteins_g": 0.9, "carbs_g": 7.6, "fats_g": 0.2, "fiber_g": 2.8 },
+      "aliases": ["Carote fresche"]
+    },
+    "finocchio fresco": {
+      "label": "Finocchio Fresco",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 31, "proteins_g": 1.2, "carbs_g": 4.0, "fats_g": 0.2, "fiber_g": 3.1 },
+      "aliases": ["Finocchio fresco"]
+    },
+    "spinaci freschi": {
+      "label": "Spinaci Freschi",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 23, "proteins_g": 2.9, "carbs_g": 1.4, "fats_g": 0.4, "fiber_g": 2.2 },
+      "aliases": ["Spinaci freschi"]
+    },
+    "zucchine fresche": {
+      "label": "Zucchine Fresche",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 17, "proteins_g": 1.2, "carbs_g": 2.4, "fats_g": 0.3, "fiber_g": 1.0 },
+      "aliases": ["Zucchine fresche"]
+    },
+    "pomodorini": {
+      "label": "Pomodorini / Datterini",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 19, "proteins_g": 0.9, "carbs_g": 3.5, "fats_g": 0.2, "fiber_g": 1.2 },
+      "aliases": ["Pomodorini a grappolo", "Esselunga Naturama Pomodoro datterino giallo"]
+    },
+    "insalata": {
+      "label": "Insalata / Verze",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 20, "proteins_g": 1.5, "carbs_g": 2.5, "fats_g": 0.2, "fiber_g": 1.8 },
+      "aliases": ["Esselunga Insalata aromatica 150 g", "Esselunga Insalatina di verze 200 g", "Esselunga Naturama Insalatina 100 g"]
+    },
+    "mele fuji": {
+      "label": "Mele Fuji",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 52, "proteins_g": 0.3, "carbs_g": 12.0, "fats_g": 0.2, "fiber_g": 2.4 },
+      "aliases": ["Esselunga Naturama Mele Fuji"]
+    },
+    "clementine e mandarini": {
+      "label": "Clementine / Mandarini",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 53, "proteins_g": 0.8, "carbs_g": 11.5, "fats_g": 0.3, "fiber_g": 1.8 },
+      "aliases": ["Esselunga clementine confezionate", "Mandarini", "Mandarini freschi"]
+    },
+    "kiwi sungold": {
+      "label": "Kiwi Giallo Sungold",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 63, "proteins_g": 1.0, "carbs_g": 13.8, "fats_g": 0.3, "fiber_g": 1.4 },
+      "aliases": ["Kiwi Sungold"]
+    },
+    "limone fresco": {
+      "label": "Succo di Limone",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 22, "proteins_g": 0.4, "carbs_g": 2.5, "fats_g": 0.2, "fiber_g": 0.3 },
+      "aliases": ["Limone fresco"]
+    },
+    "capperi": {
+      "label": "Capperi",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 23, "proteins_g": 2.4, "carbs_g": 2.0, "fats_g": 0.9, "fiber_g": 3.2 },
+      "aliases": ["Capperi Coop"]
+    },
+    "piadine": {
+      "label": "Piadine Classiche",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 310, "proteins_g": 7.5, "carbs_g": 50.0, "fats_g": 8.5, "fiber_g": 2.5 },
+      "aliases": ["Piadine della dispensa"]
+    },
+    "avanzo cereali e legumi": {
+      "label": "Mix Cereali e Legumi Cotti",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 130, "proteins_g": 6.5, "carbs_g": 22.0, "fats_g": 1.5, "fiber_g": 4.5 },
+      "aliases": ["Avanzo cereali e legumi del frigo"]
+    },
+    "torta cremosa allo yogurt": {
+      "label": "Torta Cremosa allo Yogurt (con Eritritolo)",
+      "source": "recipe_computed",
+      "per_100g": { "kcal": 118, "proteins_g": 6.2, "carbs_g": 11.5, "fats_g": 4.8, "fiber_g": 0.2 },
+      "aliases": ["Torta cremosa allo yogurt", "Torta cremosa allo yogurt (yogurt intero, uova, Amizea, limone)"]
+    },
+    "pizza margherita tradizionale": {
+      "label": "Pizza Margherita Tradizionale",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 229, "proteins_g": 10.0, "carbs_g": 31.0, "fats_g": 7.0, "fiber_g": 2.0 },
+      "aliases": ["Pizza Margherita tradizionale"]
+    }
+  }
+}
