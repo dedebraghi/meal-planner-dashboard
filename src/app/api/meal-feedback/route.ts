@@ -110,7 +110,7 @@ async function commitToGitHub(
 }
 
 export async function GET() {
-  const token = process.env.GITHUB_TOKEN;
+  const token = process.env.GITHUB_TOKEN || process.env.GHITHUB_TOKEN;
   const repo = process.env.GITHUB_REPO || DEFAULT_REPO;
   const branch = process.env.GITHUB_BRANCH || "main";
 
@@ -155,7 +155,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const token = process.env.GITHUB_TOKEN;
+  const token = process.env.GITHUB_TOKEN || process.env.GHITHUB_TOKEN;
   const repo = process.env.GITHUB_REPO || DEFAULT_REPO;
   const branch = process.env.GITHUB_BRANCH || "main";
 
