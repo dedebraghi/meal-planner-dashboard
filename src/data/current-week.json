@@ -779,9 +779,9 @@
       "date": "2026-12-01",
       "daily_macros": {
         "kcal": 2065,
-        "proteins_g": 93,
-        "carbs_g": 230,
-        "fats_g": 82
+        "carbs_g": 234,
+        "proteins_g": 90,
+        "fats_g": 78
       },
       "meals": {
         "colazione": {
@@ -824,7 +824,7 @@
         "pranzo": {
           "id": "martedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Uova strapazzate ben cotte con zucchine, pomodoro datterino giallo e pane ai 6 cereali",
+          "title": "Uova strapazzate ben cotte con spinaci, pomodoro datterino giallo e pane ai 6 cereali",
           "subtitle": "Pasto proteico rapido con uova Esselunga allevate all'aperto",
           "category": "Uova",
           "kcal": 615,
@@ -840,7 +840,7 @@
               "category": "latticini"
             },
             {
-              "name": "Zucchine fresche",
+              "name": "Spinaci freschi",
               "qty": "150g",
               "category": "frutta_verdura"
             },
@@ -861,7 +861,7 @@
             }
           ],
           "recipe_steps": [
-            "Spadellare zucchine e datterini gialli con mezzo olio EVO.",
+            "Appassire gli spinaci freschi in padella con i datterini gialli e mezzo olio EVO.",
             "Unire 2 uova sbattute cuocendo fino a completa rappresa e servire con pane ai 6 cereali tostato."
           ],
           "prep_time_min": 6,
@@ -907,48 +907,43 @@
         "cena": {
           "id": "martedi-cena",
           "meal_type": "cena",
-          "title": "Esselunga filetto di salmone al forno al limone con broccoletti bio e patate gialle bio",
-          "subtitle": "Salmone fresco ricco di Omega-3 cotto al cuore",
+          "title": "La Cina (Fuori casa): #192 Salmon Poke",
+          "subtitle": "Cena con Peppe e Dega — Riso, salmone, avocado, edamame, wakame e ponzu (14 €)",
           "category": "Pesce",
           "kcal": 685,
           "macros": {
-            "carbs_g": 62,
-            "proteins_g": 39,
-            "fats_g": 30
+            "carbs_g": 66,
+            "proteins_g": 36,
+            "fats_g": 26
           },
           "ingredients": [
             {
-              "name": "Esselunga filetto di salmone 390g",
-              "qty": "140g",
+              "name": "Riso Gohan",
+              "qty": "180g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Salmone fresco",
+              "qty": "130g",
               "category": "carne_pesce"
             },
             {
-              "name": "Esselunga Bio broccoletti biologici 500 g",
-              "qty": "250g",
+              "name": "Avocado",
+              "qty": "50g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Esselunga Bio patate gialle biologiche 1 kg",
-              "qty": "250g",
+              "name": "Edamame e alghe wakame",
+              "qty": "80g",
               "category": "frutta_verdura"
-            },
-            {
-              "name": "Limone fresco",
-              "qty": "succo q.b.",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Olio EVO Carapelli",
-              "qty": "10g",
-              "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Infornare il filetto di salmone con patate a spicchi e broccoletti biologici a 190°C per 22-25 minuti.",
-            "Condire con succo di limone e olio EVO a crudo."
+            "Ordinare alla carta il piatto #192 Salmon Poke (evitando formula All You Can Eat e salse maionese/fritti).",
+            "Accompagnare con acqua naturale o tè caldo al gelsomino."
           ],
-          "prep_time_min": 10,
-          "cook_time_min": 25,
+          "prep_time_min": 0,
+          "cook_time_min": 0,
           "image_url": "/recipes/martedi_cena.webp"
         },
         "dopocena": {
