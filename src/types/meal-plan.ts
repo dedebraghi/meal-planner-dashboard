@@ -114,3 +114,31 @@ export interface WeeklyPlanData {
   cart_summary: CartSummary;
   days: DayPlan[];
 }
+
+export interface EatenMealRecord {
+  meal_id: string;
+  date: string;
+  meal_type: Meal["meal_type"];
+  title: string;
+  eaten_at: string;
+}
+
+export interface DislikedCombination {
+  id: string;
+  label: string;
+  concepts: string[];
+  example_title: string;
+  example_meal_id: string;
+  rejection_count: number;
+  cooldown_years: number;
+  first_rejected_at: string;
+  last_rejected_at: string;
+  retest_after: string; // YYYY-MM-DD
+}
+
+export interface MealFeedbackData {
+  last_updated: string;
+  eaten_meals: Record<string, EatenMealRecord>;
+  disliked_combinations: DislikedCombination[];
+  disliked_meal_ids: Record<string, string>; // meal_id -> combination id
+}

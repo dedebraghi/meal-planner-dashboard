@@ -44,6 +44,7 @@ LOGS_DIR = PROJECT_ROOT / "logs"
 
 CURRENT_WEEK_PATH = DATA_DIR / "current-week.json"
 PANTRY_TAXONOMY_PATH = DATA_DIR / "pantry_taxonomy.json"
+MEAL_FEEDBACK_PATH = DATA_DIR / "meal-feedback.json"
 CART_FILLER_SCRIPT = SCRIPTS_DIR / "esselunga_cart_filler.py"
 IMAGE_GENERATOR_SCRIPT = SCRIPTS_DIR / "generate_dish_images.py"
 DEFAULT_ALERT_SCRIPT = Path(r"C:\Users\david\Desktop\Progetti\telegram-antigravity-bridge\send_alert.py")
@@ -150,6 +151,28 @@ def load_current_plan(data_path: Path = CURRENT_WEEK_PATH) -> Optional[Dict[str,
     return None
 
 
+def load_active_disliked_combinations(
+    feedback_path: Path = MEAL_FEEDBACK_PATH,
+    reference_date: Optional[datetime] = None,
+) -> List[Dict[str, Any]]:
+    """Returns disliked ingredient combinations whose exponential cooldown (1y->2y->4y...) is still active."""
+    if not feedback_path.exists():
+        return []
+    try:
+        with open(feedback_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return []
+
+    today_iso = (reference_date or datetime.now(timezone.utc)).strftime("%Y-%m-%d")
+    active = []
+    for combo in data.get("disliked_combinations", []):
+        retest_after = combo.get("retest_after", "")
+        if retest_after > today_iso:
+            active.append(combo)
+    return active
+
+
 def resolve_gemini_api_key(api_key: Optional[str] = None) -> Optional[str]:
     """Resolves Gemini API Key from args, environment, local .env, or Organizzatore cartelle config."""
     if api_key:
@@ -218,6 +241,17 @@ def generate_weekly_plan(
             from google import genai
             client = genai.Client(api_key=effective_api_key)
 
+            active_disliked = load_active_disliked_combinations(reference_date=week_start)
+            disliked_clause = ""
+            if active_disliked:
+                combo_descriptions = "; ".join(
+                    f"{c.get('label', c.get('id'))} (esclusa fino al {c.get('retest_after')})"
+                    for c in active_disliked
+                )
+                disliked_clause = (
+                    f" COMBINAZIONI DA EVITARE (non escludere i singoli ingredienti separati, evita solo di abbinarli nello stesso piatto fino alla data indicata): {combo_descriptions}."
+                )
+
             prompt = (
                 f"Genera il piano nutrizionale e ricette settimanali per la settimana {week_id} "
                 f"dal {week_start.strftime('%d/%m/%Y')} al {week_end.strftime('%d/%m/%Y')} "
@@ -226,7 +260,8 @@ def generate_weekly_plan(
                 "NON includere mai merluzzo, nasello, fiocchi di latte o farro (preferisci orata, branzino, salmone fresco, trota salmonata, pasta/riso, mozzarella/ricotta). "
                 "Usa frutta e verdura rigorosamente di stagione in Italia e più locali possibile (es. mele del Trentino, agrumi e kiwi italiani, verdure invernali italiane). "
                 "Verifica che le ricette proposte siano fattibili con gli ingredienti già presenti in inventario. "
-                "Usa esclusivamente nomi di prodotti precisi e univoci (mai opzioni generiche tipo A o B). "
+                "Usa esclusivamente nomi di prodotti precisi e univoci (mai opzioni generiche tipo A o B)."
+                f"{disliked_clause} "
                 "Restituisci esclusivamente il JSON conforme allo schema."
             )
 

@@ -1,16 +1,43 @@
 "use client";
 
 import React from "react";
-import { DayPlan, Meal } from "@/types/meal-plan";
+import { DayPlan, DislikedCombination, Meal, MealFeedbackData } from "@/types/meal-plan";
 import { MealCard } from "./MealCard";
 
 interface DayViewProps {
   day: DayPlan;
+  feedback: MealFeedbackData;
   onOpenRecipe: (meal: Meal) => void;
+  onToggleEaten: (meal: Meal) => void;
+  onToggleDislike: (meal: Meal) => void;
 }
 
-export function DayView({ day, onOpenRecipe }: DayViewProps) {
+export function DayView({
+  day,
+  feedback,
+  onOpenRecipe,
+  onToggleEaten,
+  onToggleDislike,
+}: DayViewProps) {
   const { colazione, pranzo, spuntino_pomeriggio, cena, dopocena } = day.meals;
+
+  const getMealFeedbackProps = (meal: Meal) => {
+    const isEaten = Boolean(feedback.eaten_meals[meal.id]);
+    const dislikedComboId = feedback.disliked_meal_ids[meal.id];
+    const isDisliked = Boolean(dislikedComboId);
+    const matchedDislikedCombo: DislikedCombination | undefined = dislikedComboId
+      ? feedback.disliked_combinations.find((c) => c.id === dislikedComboId)
+      : undefined;
+
+    return {
+      isEaten,
+      isDisliked,
+      matchedDislikedCombo,
+      onOpenRecipe,
+      onToggleEaten,
+      onToggleDislike,
+    };
+  };
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -31,8 +58,8 @@ export function DayView({ day, onOpenRecipe }: DayViewProps) {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-          <MealCard key={pranzo.id} meal={pranzo} isMainMeal={true} onOpenRecipe={onOpenRecipe} />
-          <MealCard key={cena.id} meal={cena} isMainMeal={true} onOpenRecipe={onOpenRecipe} />
+          <MealCard key={pranzo.id} meal={pranzo} isMainMeal={true} {...getMealFeedbackProps(pranzo)} />
+          <MealCard key={cena.id} meal={cena} isMainMeal={true} {...getMealFeedbackProps(cena)} />
         </div>
       </section>
 
@@ -53,9 +80,9 @@ export function DayView({ day, onOpenRecipe }: DayViewProps) {
         </div>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-12">
-          <MealCard key={colazione.id} meal={colazione} isMainMeal={false} onOpenRecipe={onOpenRecipe} />
-          <MealCard key={spuntino_pomeriggio.id} meal={spuntino_pomeriggio} isMainMeal={false} onOpenRecipe={onOpenRecipe} />
-          <MealCard key={dopocena.id} meal={dopocena} isMainMeal={false} onOpenRecipe={onOpenRecipe} />
+          <MealCard key={colazione.id} meal={colazione} isMainMeal={false} {...getMealFeedbackProps(colazione)} />
+          <MealCard key={spuntino_pomeriggio.id} meal={spuntino_pomeriggio} isMainMeal={false} {...getMealFeedbackProps(spuntino_pomeriggio)} />
+          <MealCard key={dopocena.id} meal={dopocena} isMainMeal={false} {...getMealFeedbackProps(dopocena)} />
         </div>
       </section>
     </div>

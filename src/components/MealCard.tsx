@@ -2,16 +2,37 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Utensils, Clock, Flame, ChevronRight, Sparkles } from "lucide-react";
-import { Meal } from "@/types/meal-plan";
+import {
+  Utensils,
+  Flame,
+  ChevronRight,
+  Sparkles,
+  Check,
+  ThumbsDown,
+} from "lucide-react";
+import { DislikedCombination, Meal } from "@/types/meal-plan";
 
 interface MealCardProps {
   meal: Meal;
   isMainMeal?: boolean;
+  isEaten?: boolean;
+  isDisliked?: boolean;
+  matchedDislikedCombo?: DislikedCombination;
   onOpenRecipe: (meal: Meal) => void;
+  onToggleEaten?: (meal: Meal) => void;
+  onToggleDislike?: (meal: Meal) => void;
 }
 
-export function MealCard({ meal, isMainMeal = false, onOpenRecipe }: MealCardProps) {
+export function MealCard({
+  meal,
+  isMainMeal = false,
+  isEaten = false,
+  isDisliked = false,
+  matchedDislikedCombo,
+  onOpenRecipe,
+  onToggleEaten,
+  onToggleDislike,
+}: MealCardProps) {
   const [imgSrc, setImgSrc] = useState<string>(meal.image_url || "/placeholder-dish.svg");
 
   useEffect(() => {
@@ -141,6 +162,61 @@ export function MealCard({ meal, isMainMeal = false, onOpenRecipe }: MealCardPro
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
         </div>
+      </div>
+
+      {/* Persistent Feedback Toggles (Eaten / Disliked Combination) */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="border-t border-[#E7E5E4] bg-white px-4 py-2.5 sm:px-6"
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={isEaten}
+            onClick={() => onToggleEaten?.(meal)}
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              isEaten
+                ? "border-[#4A6B53] bg-[#4A6B53]/10 text-[#4A6B53]"
+                : "border-[#E7E5E4] bg-[#FAF9F6] text-stone-600 hover:border-stone-300 hover:text-stone-900"
+            }`}
+          >
+            <span
+              className={`flex h-3.5 w-3.5 items-center justify-center rounded border ${
+                isEaten
+                  ? "border-[#4A6B53] bg-[#4A6B53] text-white"
+                  : "border-stone-300 bg-white"
+              }`}
+            >
+              {isEaten && <Check className="h-2.5 w-2.5 stroke-[3]" />}
+            </span>
+            <span>{isEaten ? "Mangiato" : "Segna mangiato"}</span>
+          </button>
+
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={isDisliked}
+            onClick={() => onToggleDislike?.(meal)}
+            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              isDisliked
+                ? "border-[#C25E3F] bg-[#C25E3F]/10 text-[#C25E3F]"
+                : "border-[#E7E5E4] bg-[#FAF9F6] text-stone-600 hover:border-stone-300 hover:text-stone-900"
+            }`}
+          >
+            <ThumbsDown className="h-3.5 w-3.5" />
+            <span>{isDisliked ? "Combinazione esclusa" : "Non mi piace"}</span>
+          </button>
+        </div>
+
+        {matchedDislikedCombo && (
+          <p className="mt-1.5 text-[11px] leading-snug text-[#C25E3F]">
+            Esclusa: <strong>{matchedDislikedCombo.label}</strong> • riproponibile dal{" "}
+            {matchedDislikedCombo.retest_after.split("-").reverse().join("/")} (cooldown{" "}
+            {matchedDislikedCombo.cooldown_years}{" "}
+            {matchedDislikedCombo.cooldown_years === 1 ? "anno" : "anni"})
+          </p>
+        )}
       </div>
     </article>
   );

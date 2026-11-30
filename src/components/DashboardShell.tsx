@@ -6,7 +6,9 @@ import {
   HouseholdInventoryData,
   Meal,
   DayPlan,
+  MealFeedbackData,
 } from "@/types/meal-plan";
+import { applyFeedbackAction } from "@/lib/combination-normalizer";
 import { Header } from "./Header";
 import { MacroBar } from "./MacroBar";
 import { DayTabs } from "./DayTabs";
@@ -19,7 +21,10 @@ import { X, CheckCircle2, ShieldCheck, Heart } from "lucide-react";
 interface DashboardShellProps {
   initialData: WeeklyPlanData;
   inventoryData: HouseholdInventoryData;
+  initialFeedback: MealFeedbackData;
 }
+
+const FEEDBACK_STORAGE_KEY = "meal-planner-feedback-v1";
 
 function getTodayIsoDate(): string {
   const now = new Date();
@@ -49,6 +54,7 @@ function resolveTodayDayId(days: DayPlan[]): string {
 export function DashboardShell({
   initialData,
   inventoryData,
+  initialFeedback,
 }: DashboardShellProps) {
   const [selectedDayId, setSelectedDayId] = useState<string>(() => {
     if (typeof window !== "undefined") {
@@ -60,6 +66,95 @@ export function DashboardShell({
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [isInventoryOpen, setIsInventoryOpen] = useState<boolean>(false);
   const [isDietInfoOpen, setIsDietInfoOpen] = useState<boolean>(false);
+  const [feedback, setFeedback] = useState<MealFeedbackData>(initialFeedback);
+
+  // Hydrate from localStorage for instant UX, then sync from /api/meal-feedback
+  useEffect(() => {
+    try {
+      const cached = localStorage.getItem(FEEDBACK_STORAGE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached) as MealFeedbackData;
+        if (parsed && parsed.eaten_meals && parsed.disliked_combinations) {
+          setFeedback(parsed);
+        }
+      }
+    } catch {
+      // ignore localStorage errors
+    }
+
+    fetch("/api/meal-feedback", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload?.ok && payload?.data) {
+          setFeedback(payload.data as MealFeedbackData);
+          try {
+            localStorage.setItem(
+              FEEDBACK_STORAGE_KEY,
+              JSON.stringify(payload.data)
+            );
+          } catch {
+            // ignore
+          }
+        }
+      })
+      .catch(() => {
+        // offline or network error: keep cached/initial state
+      });
+  }, []);
+
+  const handleFeedbackToggle = async (
+    action: "toggle_eaten" | "toggle_dislike",
+    meal: Meal
+  ) => {
+    const mealPayload = {
+      id: meal.id,
+      date: selectedDay?.date,
+      meal_type: meal.meal_type,
+      title: meal.title,
+      category: meal.category,
+      ingredients: meal.ingredients.map((i) => ({
+        name: i.name,
+        qty: i.qty,
+        category: i.category,
+      })),
+    };
+
+    const optimistic = applyFeedbackAction(feedback, action, mealPayload);
+    setFeedback(optimistic);
+    try {
+      localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(optimistic));
+    } catch {
+      // ignore
+    }
+
+    try {
+      const res = await fetch("/api/meal-feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action,
+          meal: mealPayload,
+          clientState: feedback,
+        }),
+      });
+      if (res.ok) {
+        const payload = await res.json();
+        if (payload?.ok && payload?.data) {
+          setFeedback(payload.data as MealFeedbackData);
+          try {
+            localStorage.setItem(
+              FEEDBACK_STORAGE_KEY,
+              JSON.stringify(payload.data)
+            );
+          } catch {
+            // ignore
+          }
+        }
+      }
+    } catch {
+      // keep optimistic localStorage state when offline
+    }
+  };
 
   const inventoryCount = inventoryData.sections.reduce(
     (sum, sec) => sum + sec.items.length,
@@ -129,7 +224,10 @@ export function DashboardShell({
         <DayView
           key={selectedDay.id}
           day={selectedDay}
+          feedback={feedback}
           onOpenRecipe={(meal) => setActiveRecipeMeal(meal)}
+          onToggleEaten={(meal) => handleFeedbackToggle("toggle_eaten", meal)}
+          onToggleDislike={(meal) => handleFeedbackToggle("toggle_dislike", meal)}
         />
       </main>
 
