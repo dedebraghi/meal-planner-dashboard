@@ -824,7 +824,7 @@
         "pranzo": {
           "id": "martedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Uova strapazzate ben cotte con spinaci, pomodoro datterino giallo e pane ai 6 cereali",
+          "title": "Uova strapazzate ben cotte con insalata aromatica, datterini gialli e pane ai 6 cereali",
           "subtitle": "Pasto proteico rapido con uova Esselunga allevate all'aperto",
           "category": "Uova",
           "kcal": 615,
@@ -840,7 +840,7 @@
               "category": "latticini"
             },
             {
-              "name": "Spinaci freschi",
+              "name": "Esselunga Insalata aromatica 150 g",
               "qty": "150g",
               "category": "frutta_verdura"
             },
@@ -861,8 +861,8 @@
             }
           ],
           "recipe_steps": [
-            "Appassire gli spinaci freschi in padella con i datterini gialli e mezzo olio EVO.",
-            "Unire 2 uova sbattute cuocendo fino a completa rappresa e servire con pane ai 6 cereali tostato."
+            "Cuocere 2 uova strapazzate con mezzo olio EVO fino a completa rappresa.",
+            "Servire con insalata aromatica, pomodorini datterini gialli conditi col restante olio EVO e pane ai 6 cereali tostato."
           ],
           "prep_time_min": 6,
           "cook_time_min": 10,

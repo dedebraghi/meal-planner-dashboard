@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-11-30T20:39:00Z",
-  "last_source": "Aggiornamento manuale Davide (zucchine finite + cena La Cina 01/12)",
+  "last_updated": "2026-11-30T20:42:00Z",
+  "last_source": "Aggiornamento manuale Davide (spinaci finiti)",
   "pending_deliveries": [
     {
       "order_number": "157749525",
@@ -75,11 +75,6 @@
           "name": "Burro",
           "qty": "1 panetto iniziato",
           "status": "disponibile"
-        },
-        {
-          "name": "Spinaci freschi in busta",
-          "qty": "1 busta",
-          "status": "da_smaltire"
         },
         {
           "name": "Finocchio fresco",
