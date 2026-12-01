@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-01T13:24:35.299Z",
+  "last_updated": "2026-12-01T13:25:27.139Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -126,6 +126,14 @@
       "title": "Uova strapazzate ben cotte con insalata aromatica, datterini gialli e pane ai 6 cereali",
       "text": "L'insalata ne ho mangiata solo metà busta quindi solo 75g",
       "updated_at": "2026-12-01T13:24:35.299Z"
+    },
+    "2026-12-01::martedi-colazione": {
+      "meal_id": "martedi-colazione",
+      "date": "2026-12-01",
+      "meal_type": "colazione",
+      "title": "Porridge di fiocchi d'avena Esselunga Equilibrio con latte e Kiwi Sungold",
+      "text": "L'avena con il latte non male ma con la frutta proprio no, voglio qualcosa di dolce non di acido. Il kiwi lo mangio più volentieri da solo a parte e nella avena con il latte ci voglio qualcosa d'altro",
+      "updated_at": "2026-12-01T13:25:27.139Z"
     }
   }
 }
