@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
 from tests.fixtures import (
     validate_telegram_alert_html,
@@ -20,6 +21,11 @@ from scripts.weekly_orchestrator import (
     format_telegram_alert,
     ensure_recipe_images,
     load_recent_meal_notes,
+    scan_dispensa_photos,
+    merge_photo_findings_into_inventory,
+    sync_dispensa_from_photos,
+    format_inventory_by_priority,
+    generate_weekly_plan,
     DEFAULT_VERCEL_URL
 )
 
@@ -195,6 +201,315 @@ class TestMealNotesIngestion(unittest.TestCase):
             all_non_empty = load_recent_meal_notes(feedback_file, max_notes=10)
             self.assertEqual(len(all_non_empty), 3)
             self.assertEqual(all_non_empty[2]["text"], "Finita tutta, ottimo abbinamento")
+
+
+class TestDispensaPhotoSync(unittest.TestCase):
+    """Tests SHA-256 photo tracking, Gemini Vision reconciliation, and inventory merging."""
+
+    def test_scan_dispensa_missing_or_empty_dir_returns_empty(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            missing_dir = Path(tmpdir) / "nonexistent"
+            state_file = Path(tmpdir) / "state.json"
+            self.assertEqual(scan_dispensa_photos(missing_dir, state_file), [])
+
+            empty_dir = Path(tmpdir) / "empty"
+            empty_dir.mkdir()
+            (empty_dir / "desktop.ini").write_text("ignored", encoding="utf-8")
+            (empty_dir / "notes.txt").write_text("not an image", encoding="utf-8")
+            self.assertEqual(scan_dispensa_photos(empty_dir, state_file), [])
+
+    def test_scan_dispensa_skips_processed_sha256_and_detects_new_content_even_same_filename(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            disp_dir = Path(tmpdir) / "dispensa"
+            disp_dir.mkdir()
+            state_file = Path(tmpdir) / "dispensa_sync_state.json"
+
+            photo_path = disp_dir / "photo_1.jpg"
+            photo_path.write_bytes(b"old-image-bytes-v1")
+
+            first_scan = scan_dispensa_photos(disp_dir, state_file)
+            self.assertEqual(len(first_scan), 1)
+            sha_v1 = first_scan[0]["sha256"]
+
+            state_file.write_text(
+                json.dumps({"last_checked": "2026-12-01T08:00:00Z", "processed_photos": {sha_v1: {"filename": "photo_1.jpg"}}}),
+                encoding="utf-8",
+            )
+            self.assertEqual(scan_dispensa_photos(disp_dir, state_file), [])
+
+            # Same filename, different bytes -> must be treated as new photo
+            photo_path.write_bytes(b"new-image-bytes-v2")
+            second_scan = scan_dispensa_photos(disp_dir, state_file)
+            self.assertEqual(len(second_scan), 1)
+            self.assertNotEqual(second_scan[0]["sha256"], sha_v1)
+
+    def test_merge_photo_findings_adds_new_updates_existing_and_prevents_duplicates(self):
+        base_inventory = {
+            "last_updated": "2026-11-30T10:00:00Z",
+            "last_source": "manual",
+            "sections": [
+                {
+                    "id": "frigorifero",
+                    "label": "Frigorifero",
+                    "items": [
+                        {"name": "Finocchio fresco", "qty": "1 grande", "status": "disponibile"}
+                    ],
+                },
+                {
+                    "id": "dispensa",
+                    "label": "Dispensa",
+                    "items": [
+                        {"name": "Riso Basmati", "qty": "500 g", "status": "disponibile"}
+                    ],
+                },
+            ],
+        }
+        findings = {
+            "already_present": ["Riso Basmati"],
+            "updated_items": [
+                {
+                    "existing_name": "Finocchio fresco",
+                    "section_id": "frigorifero",
+                    "qty": "1 mezzo",
+                    "status": "da_smaltire",
+                    "notes": "aperto da foto",
+                }
+            ],
+            "added_items": [
+                # Same name as existing in dispensa -> updates rather than duplicating
+                {
+                    "name": "Riso Basmati",
+                    "section_id": "dispensa",
+                    "qty": "1 kg",
+                    "status": "disponibile",
+                },
+                {
+                    "name": "Ceci cotti in vetro",
+                    "section_id": "dispensa",
+                    "qty": "2 vasetti",
+                    "status": "disponibile",
+                    "notes": "nuovo da foto",
+                },
+            ],
+        }
+
+        merged, added, updated = merge_photo_findings_into_inventory(
+            base_inventory, findings, now_iso="2026-12-01T08:00:00Z", source_label="test-sync"
+        )
+        self.assertEqual(added, ["Ceci cotti in vetro"])
+        self.assertIn("Finocchio fresco", updated)
+        self.assertIn("Riso Basmati", updated)
+
+        frigo_items = merged["sections"][0]["items"]
+        dispensa_items = merged["sections"][1]["items"]
+        self.assertEqual(frigo_items[0]["status"], "da_smaltire")
+        self.assertEqual(frigo_items[0]["qty"], "1 mezzo")
+        self.assertEqual(len(dispensa_items), 2)
+        self.assertEqual(dispensa_items[0]["qty"], "1 kg")
+        self.assertEqual(dispensa_items[1]["name"], "Ceci cotti in vetro")
+
+    @patch("google.genai.Client", create=True)
+    def test_sync_dispensa_no_new_photos_skips_gemini_call(self, mock_client_cls):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            disp_dir = Path(tmpdir) / "dispensa"
+            disp_dir.mkdir()
+            inv_file = Path(tmpdir) / "inventory.json"
+            inv_file.write_text(json.dumps({"sections": []}), encoding="utf-8")
+            state_file = Path(tmpdir) / "state.json"
+
+            result = sync_dispensa_from_photos(
+                dispensa_dir=disp_dir,
+                inventory_path=inv_file,
+                state_path=state_file,
+                api_key="dummy-key",
+                dry_run=False,
+            )
+            self.assertTrue(result["checked"])
+            self.assertEqual(result["new_photos"], 0)
+            self.assertIsNone(result["error"])
+            mock_client_cls.assert_not_called()
+
+    @patch("google.genai.Client", create=True)
+    def test_sync_dispensa_processes_new_photos_updates_inventory_and_state(self, mock_client_cls):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            disp_dir = Path(tmpdir) / "dispensa"
+            disp_dir.mkdir()
+            photo = disp_dir / "frigo.jpg"
+            photo.write_bytes(b"\xff\xd8\xff\xe0fake-jpeg")
+
+            inv_file = Path(tmpdir) / "inventory.json"
+            inv_file.write_text(
+                json.dumps({"sections": [{"id": "frigorifero", "label": "Frigorifero", "items": []}]}),
+                encoding="utf-8",
+            )
+            state_file = Path(tmpdir) / "state.json"
+
+            mock_client = MagicMock()
+            mock_resp = MagicMock()
+            mock_resp.text = json.dumps({
+                "already_present": [],
+                "updated_items": [],
+                "added_items": [
+                    {"name": "Zucchine fresche", "section_id": "frigorifero", "qty": "3 pz", "status": "da_smaltire"}
+                ],
+            })
+            mock_client.models.generate_content.return_value = mock_resp
+            mock_client_cls.return_value = mock_client
+
+            result = sync_dispensa_from_photos(
+                dispensa_dir=disp_dir,
+                inventory_path=inv_file,
+                state_path=state_file,
+                api_key="dummy-key",
+                dry_run=False,
+            )
+            self.assertEqual(result["new_photos"], 1)
+            self.assertEqual(result["added_items"], ["Zucchine fresche"])
+            self.assertIsNone(result["error"])
+
+            updated_inv = json.loads(inv_file.read_text(encoding="utf-8"))
+            self.assertEqual(updated_inv["sections"][0]["items"][0]["name"], "Zucchine fresche")
+
+            saved_state = json.loads(state_file.read_text(encoding="utf-8"))
+            self.assertEqual(len(saved_state["processed_photos"]), 1)
+
+    @patch("google.genai.Client", create=True)
+    def test_sync_dispensa_gemini_failure_does_not_mark_photos_processed(self, mock_client_cls):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            disp_dir = Path(tmpdir) / "dispensa"
+            disp_dir.mkdir()
+            (disp_dir / "frigo.jpg").write_bytes(b"photo-bytes")
+
+            inv_file = Path(tmpdir) / "inventory.json"
+            inv_file.write_text(json.dumps({"sections": []}), encoding="utf-8")
+            state_file = Path(tmpdir) / "state.json"
+
+            mock_client = MagicMock()
+            mock_client.models.generate_content.side_effect = RuntimeError("API down")
+            mock_client_cls.return_value = mock_client
+
+            result = sync_dispensa_from_photos(
+                dispensa_dir=disp_dir,
+                inventory_path=inv_file,
+                state_path=state_file,
+                api_key="dummy-key",
+                dry_run=False,
+            )
+            self.assertEqual(result["new_photos"], 1)
+            self.assertIn("API down", result["error"])
+            self.assertFalse(state_file.exists())
+
+
+class TestPantryFirstPromptGeneration(unittest.TestCase):
+    """Tests inventory priority bucketing and pantry-first ordering in weekly generation."""
+
+    def test_format_inventory_by_priority_buckets_correctly(self):
+        inv = {
+            "sections": [
+                {
+                    "id": "frigorifero",
+                    "items": [
+                        {"name": "Pesto", "qty": "1 vaschetta", "status": "da_smaltire"},
+                        {"name": "Carote", "qty": "3", "status": "disponibile"},
+                    ],
+                },
+                {
+                    "id": "dispensa",
+                    "items": [
+                        {"name": "Olio EVO", "qty": "1 bottiglia", "status": "in_esaurimento"},
+                    ],
+                },
+                {
+                    "id": "casa_detersivi",
+                    "items": [
+                        {"name": "Detersivo piatti", "qty": "1", "status": "disponibile"},
+                    ],
+                },
+                {
+                    "id": "riservati",
+                    "items": [
+                        {"name": "Panettone regalo", "qty": "1", "status": "riservato"},
+                    ],
+                },
+            ]
+        }
+        buckets = format_inventory_by_priority(inv)
+        self.assertEqual(len(buckets["da_smaltire"]), 1)
+        self.assertIn("Pesto", buckets["da_smaltire"][0])
+        self.assertEqual(len(buckets["disponibile"]), 1)
+        self.assertIn("Carote", buckets["disponibile"][0])
+        self.assertEqual(len(buckets["in_esaurimento"]), 1)
+        self.assertIn("Olio EVO", buckets["in_esaurimento"][0])
+        self.assertEqual(len(buckets["riservati"]), 1)
+        self.assertIn("Panettone regalo", buckets["riservati"][0])
+
+    @patch("google.genai.Client", create=True)
+    def test_generate_weekly_plan_prompt_contains_pantry_first_sections_in_order(self, mock_client_cls):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            inv_file = tmp / "inventory.json"
+            inv_file.write_text(
+                json.dumps({
+                    "sections": [
+                        {"id": "frigorifero", "items": [{"name": "Yogurt da finire", "qty": "500g", "status": "da_smaltire"}]},
+                        {"id": "dispensa", "items": [{"name": "Riso Basmati", "qty": "1kg", "status": "disponibile"}]},
+                    ]
+                }),
+                encoding="utf-8",
+            )
+            pref_file = tmp / "preferences.json"
+            pref_file.write_text(
+                json.dumps({"profiles": {"davide": {"dislikes": ["merluzzo", "farro"]}, "cecilia": {"pregnancy_safety_rules": {"forbidden": ["affettati crudi"]}}}}),
+                encoding="utf-8",
+            )
+            prices_file = tmp / "prices.json"
+            prices_file.write_text(json.dumps({"products": {"Pollo Naturama 350g": {"last_price_eur": 4.64}}}), encoding="utf-8")
+            feedback_file = tmp / "meal-feedback.json"
+            feedback_file.write_text(
+                json.dumps({
+                    "eaten_meals": {},
+                    "disliked_combinations": [],
+                    "meal_notes": {
+                        "2026-12-01::lunedi-pranzo": {
+                            "meal_id": "lunedi-pranzo",
+                            "date": "2026-12-01",
+                            "title": "Zuppa",
+                            "text": "Troppa acqua",
+                            "updated_at": "2026-12-01T12:00:00Z",
+                        }
+                    },
+                }),
+                encoding="utf-8",
+            )
+
+            mock_client = MagicMock()
+            mock_client.models.generate_content.return_value = MagicMock(text=json.dumps(SAMPLE_VALID_WEEK))
+            mock_client_cls.return_value = mock_client
+
+            start = datetime(2026, 12, 5)
+            end = datetime(2026, 12, 11)
+            generate_weekly_plan(
+                start,
+                end,
+                "2026-W49",
+                api_key="dummy-key",
+                inventory_path=inv_file,
+                preferences_path=pref_file,
+                prices_path=prices_file,
+                feedback_path=feedback_file,
+            )
+
+            call_kwargs = mock_client.models.generate_content.call_args.kwargs
+            prompt_sent = call_kwargs["contents"]
+            idx_smaltire = prompt_sent.index("1) DA SMALTIRE")
+            idx_disp = prompt_sent.index("2) GIÀ DISPONIBILE IN CASA")
+            idx_integ = prompt_sent.index("3) INTEGRAZIONE & SPESA DIFFERENZIALE")
+            self.assertLess(idx_smaltire, idx_disp)
+            self.assertLess(idx_disp, idx_integ)
+            self.assertIn("Yogurt da finire", prompt_sent)
+            self.assertIn("Riso Basmati", prompt_sent)
+            self.assertIn("Troppa acqua", prompt_sent)
+            self.assertIn("merluzzo, farro", prompt_sent)
 
 
 if __name__ == "__main__":
