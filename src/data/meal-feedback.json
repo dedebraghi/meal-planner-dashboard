@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-30T18:29:39.881Z",
+  "last_updated": "2026-12-01T10:06:09.635Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -28,6 +28,13 @@
       "meal_type": "cena",
       "title": "Mini filetti di pollo Naturama alla piastra con zucchine, carote e pane ai 6 cereali",
       "eaten_at": "2026-11-30T18:29:39.881Z"
+    },
+    "martedi-colazione": {
+      "meal_id": "martedi-colazione",
+      "date": "2026-12-01",
+      "meal_type": "colazione",
+      "title": "Porridge di fiocchi d'avena Esselunga Equilibrio con latte e Kiwi Sungold",
+      "eaten_at": "2026-12-01T10:06:09.635Z"
     }
   },
   "consumed_ingredients": {
@@ -53,6 +60,11 @@
       "Carote fresche",
       "Esselunga Pane morbido ai 6 cereali",
       "Olio EVO Carapelli"
+    ],
+    "martedi-colazione": [
+      "Esselunga Equilibrio Fiocchi di avena 300 g",
+      "Latte parzialmente scremato UHT Esselunga",
+      "Kiwi Sungold"
     ]
   },
   "disliked_combinations": [
