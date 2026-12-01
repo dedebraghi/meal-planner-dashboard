@@ -4,6 +4,7 @@ import path from "path";
 import { MealFeedbackData } from "@/types/meal-plan";
 import {
   applyFeedbackAction,
+  FeedbackAction,
   MinimalMealPayload,
 } from "@/lib/combination-normalizer";
 
@@ -17,6 +18,7 @@ const EMPTY_FEEDBACK: MealFeedbackData = {
   eaten_meals: {},
   disliked_combinations: [],
   disliked_meal_ids: {},
+  meal_notes: {},
 };
 
 function getLocalFilePath(): string {
@@ -128,9 +130,10 @@ export async function GET() {
 }
 
 interface PostBody {
-  action: "toggle_eaten" | "toggle_dislike" | "toggle_ingredient";
+  action: FeedbackAction;
   meal: MinimalMealPayload;
   ingredientName?: string;
+  noteText?: string;
   clientState?: MealFeedbackData;
 }
 
@@ -149,12 +152,14 @@ export async function POST(req: NextRequest) {
     !body ||
     (body.action !== "toggle_eaten" &&
       body.action !== "toggle_dislike" &&
-      body.action !== "toggle_ingredient") ||
+      body.action !== "toggle_ingredient" &&
+      body.action !== "set_note") ||
     !body.meal?.id ||
-    (body.action === "toggle_ingredient" && !body.ingredientName)
+    (body.action === "toggle_ingredient" && !body.ingredientName) ||
+    (body.action === "set_note" && typeof body.noteText !== "string")
   ) {
     return NextResponse.json(
-      { ok: false, error: "Missing action, meal.id, or ingredientName" },
+      { ok: false, error: "Invalid action, meal.id, ingredientName, or noteText" },
       { status: 400 }
     );
   }
@@ -177,7 +182,8 @@ export async function POST(req: NextRequest) {
           body.action,
           body.meal,
           new Date(),
-          body.ingredientName
+          body.ingredientName,
+          body.noteText
         );
         await commitToGitHub(
           token,
@@ -212,7 +218,8 @@ export async function POST(req: NextRequest) {
         body.action,
         body.meal,
         new Date(),
-        body.ingredientName
+        body.ingredientName,
+        body.noteText
       );
       await writeLocalFeedback(updated);
       return NextResponse.json({
@@ -232,7 +239,8 @@ export async function POST(req: NextRequest) {
     body.action,
     body.meal,
     new Date(),
-    body.ingredientName
+    body.ingredientName,
+    body.noteText
   );
   return NextResponse.json({
     ok: true,

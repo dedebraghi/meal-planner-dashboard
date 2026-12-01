@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   Utensils,
@@ -9,6 +9,7 @@ import {
   Sparkles,
   Check,
   ThumbsDown,
+  StickyNote,
 } from "lucide-react";
 import { DislikedCombination, Meal } from "@/types/meal-plan";
 
@@ -19,10 +20,12 @@ interface MealCardProps {
   consumedIngredients?: string[];
   isDisliked?: boolean;
   matchedDislikedCombo?: DislikedCombination;
+  noteText?: string;
   onOpenRecipe: (meal: Meal) => void;
   onToggleEaten?: (meal: Meal) => void;
   onToggleDislike?: (meal: Meal) => void;
   onToggleIngredient?: (meal: Meal, ingredientName: string) => void;
+  onSaveNote?: (meal: Meal, noteText: string) => void;
 }
 
 export function MealCard({
@@ -32,16 +35,35 @@ export function MealCard({
   consumedIngredients = [],
   isDisliked = false,
   matchedDislikedCombo,
+  noteText = "",
   onOpenRecipe,
   onToggleEaten,
   onToggleDislike,
   onToggleIngredient,
+  onSaveNote,
 }: MealCardProps) {
   const [imgSrc, setImgSrc] = useState<string>(meal.image_url || "/placeholder-dish.svg");
+  const [isNoteOpen, setIsNoteOpen] = useState<boolean>(false);
+  const [draftNote, setDraftNote] = useState<string>(noteText);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     setImgSrc(meal.image_url || "/placeholder-dish.svg");
   }, [meal.image_url, meal.id]);
+
+  useEffect(() => {
+    if (!isNoteOpen) {
+      setDraftNote(noteText);
+    }
+  }, [noteText, isNoteOpen]);
+
+  useEffect(() => {
+    if (isNoteOpen) {
+      textareaRef.current?.focus();
+    }
+  }, [isNoteOpen]);
+
+  const hasNote = Boolean(noteText.trim());
 
   const mealTypeLabels: Record<Meal["meal_type"], string> = {
     colazione: "Colazione",
@@ -196,25 +218,26 @@ export function MealCard({
         </div>
       </div>
 
-      {/* Persistent Feedback Toggles (Eaten / Disliked Combination) */}
+      {/* Persistent Feedback Toggles (Eaten / Disliked Combination / Note) */}
       <div
         onClick={(e) => e.stopPropagation()}
         className="border-t border-[#E7E5E4] bg-white px-4 py-2.5 sm:px-6"
       >
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-3 gap-1.5">
           <button
             type="button"
             role="checkbox"
             aria-checked={isEaten}
+            aria-label={isEaten ? "Segnato come mangiato" : "Segna come mangiato"}
             onClick={() => onToggleEaten?.(meal)}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-medium whitespace-nowrap transition-colors sm:text-xs ${
               isEaten
                 ? "border-[#4A6B53] bg-[#4A6B53]/10 text-[#4A6B53]"
                 : "border-[#E7E5E4] bg-[#FAF9F6] text-stone-600 hover:border-stone-300 hover:text-stone-900"
             }`}
           >
             <span
-              className={`flex h-3.5 w-3.5 items-center justify-center rounded border ${
+              className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded border ${
                 isEaten
                   ? "border-[#4A6B53] bg-[#4A6B53] text-white"
                   : "border-stone-300 bg-white"
@@ -222,24 +245,110 @@ export function MealCard({
             >
               {isEaten && <Check className="h-2.5 w-2.5 stroke-[3]" />}
             </span>
-            <span>{isEaten ? "Mangiato" : "Segna mangiato"}</span>
+            <span>Mangiato</span>
           </button>
 
           <button
             type="button"
             role="checkbox"
             aria-checked={isDisliked}
+            aria-label={isDisliked ? "Combinazione esclusa" : "Non mi piace"}
             onClick={() => onToggleDislike?.(meal)}
-            className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-medium whitespace-nowrap transition-colors sm:text-xs ${
               isDisliked
                 ? "border-[#C25E3F] bg-[#C25E3F]/10 text-[#C25E3F]"
                 : "border-[#E7E5E4] bg-[#FAF9F6] text-stone-600 hover:border-stone-300 hover:text-stone-900"
             }`}
           >
-            <ThumbsDown className="h-3.5 w-3.5" />
-            <span>{isDisliked ? "Combinazione esclusa" : "Non mi piace"}</span>
+            <ThumbsDown className="h-3.5 w-3.5 shrink-0" />
+            <span>{isDisliked ? "Esclusa" : "Non mi piace"}</span>
+          </button>
+
+          <button
+            type="button"
+            aria-expanded={isNoteOpen}
+            title={hasNote ? "Visualizza o modifica nota" : "Aggiungi nota"}
+            onClick={() => setIsNoteOpen((prev) => !prev)}
+            className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-medium whitespace-nowrap transition-colors sm:text-xs ${
+              hasNote || isNoteOpen
+                ? "border-amber-600/40 bg-amber-50 text-amber-800"
+                : "border-[#E7E5E4] bg-[#FAF9F6] text-stone-600 hover:border-stone-300 hover:text-stone-900"
+            }`}
+          >
+            <StickyNote className="h-3.5 w-3.5 shrink-0" />
+            <span>Nota</span>
+            {hasNote && (
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600"
+              />
+            )}
           </button>
         </div>
+
+        {isNoteOpen && (
+          <div className="mt-2 rounded-lg border border-[#E7E5E4] bg-[#FAF9F6] p-2.5">
+            <textarea
+              ref={textareaRef}
+              rows={2}
+              maxLength={1000}
+              value={draftNote}
+              onChange={(e) => setDraftNote(e.target.value)}
+              onKeyDown={(e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+                  e.preventDefault();
+                  onSaveNote?.(meal, draftNote);
+                  setIsNoteOpen(false);
+                } else if (e.key === "Escape") {
+                  e.preventDefault();
+                  setDraftNote(noteText);
+                  setIsNoteOpen(false);
+                }
+              }}
+              placeholder="Es. mangiato metà, ingrediente finito, variante fatta..."
+              className="w-full resize-none rounded-md border border-[#E7E5E4] bg-white px-2.5 py-1.5 text-xs text-stone-800 placeholder:text-stone-400 focus:border-[#4A6B53] focus:outline-none"
+            />
+            <div className="mt-2 flex items-center justify-between gap-2">
+              <div>
+                {hasNote && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onSaveNote?.(meal, "");
+                      setDraftNote("");
+                      setIsNoteOpen(false);
+                    }}
+                    className="rounded px-2 py-1 text-[11px] font-medium text-[#C25E3F] transition-colors hover:bg-[#C25E3F]/10"
+                  >
+                    Elimina
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDraftNote(noteText);
+                    setIsNoteOpen(false);
+                  }}
+                  className="rounded-md border border-[#E7E5E4] bg-white px-2.5 py-1 text-[11px] font-medium text-stone-600 transition-colors hover:bg-stone-100"
+                >
+                  Chiudi
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSaveNote?.(meal, draftNote);
+                    setIsNoteOpen(false);
+                  }}
+                  className="rounded-md bg-[#4A6B53] px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-[#3d5945]"
+                >
+                  Salva
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {matchedDislikedCombo && (
           <p className="mt-1.5 text-[11px] leading-snug text-[#C25E3F]">

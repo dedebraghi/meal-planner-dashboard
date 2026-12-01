@@ -13,6 +13,16 @@ export interface MinimalMealPayload {
   ingredients: Array<{ name: string; qty?: string; category?: string }>;
 }
 
+export type FeedbackAction =
+  | "toggle_eaten"
+  | "toggle_dislike"
+  | "toggle_ingredient"
+  | "set_note";
+
+export function getMealNoteKey(mealId: string, date?: string): string {
+  return date ? `${date}::${mealId}` : mealId;
+}
+
 const BRAND_AND_FILLER_TOKENS = new Set([
   "orogel",
   "barilla",
@@ -303,10 +313,11 @@ export function isCombinationCurrentlyBlocked(
 
 export function applyFeedbackAction(
   current: MealFeedbackData,
-  action: "toggle_eaten" | "toggle_dislike" | "toggle_ingredient",
+  action: FeedbackAction,
   meal: MinimalMealPayload,
   now: Date = new Date(),
-  ingredientName?: string
+  ingredientName?: string,
+  noteText?: string
 ): MealFeedbackData {
   const nowIso = now.toISOString();
   const todayIso = nowIso.slice(0, 10);
@@ -320,7 +331,30 @@ export function applyFeedbackAction(
       concepts: [...c.concepts],
     })),
     disliked_meal_ids: { ...current.disliked_meal_ids },
+    meal_notes: { ...(current.meal_notes || {}) },
   };
+
+  if (action === "set_note") {
+    const trimmed = (noteText ?? "").trim().slice(0, 1000);
+    const noteDate = meal.date || todayIso;
+    const noteKey = getMealNoteKey(meal.id, noteDate);
+    if (next.meal_notes) {
+      if (trimmed.length === 0) {
+        delete next.meal_notes[noteKey];
+        delete next.meal_notes[meal.id];
+      } else {
+        next.meal_notes[noteKey] = {
+          meal_id: meal.id,
+          date: noteDate,
+          meal_type: meal.meal_type,
+          title: meal.title,
+          text: trimmed,
+          updated_at: nowIso,
+        };
+      }
+    }
+    return next;
+  }
 
   if (action === "toggle_eaten") {
     if (next.eaten_meals[meal.id]) {

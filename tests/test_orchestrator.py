@@ -4,7 +4,9 @@ Validates Contract 3 (Telegram alert payload) and Contract 4 (Git-as-CMS automat
 as well as the Friday weekly orchestrator pipeline and Task Scheduler runner.
 """
 
+import json
 import re
+import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -17,6 +19,7 @@ from scripts.weekly_orchestrator import (
     calculate_week_window,
     format_telegram_alert,
     ensure_recipe_images,
+    load_recent_meal_notes,
     DEFAULT_VERCEL_URL
 )
 
@@ -137,6 +140,61 @@ class TestTaskSchedulerConfiguration(unittest.TestCase):
         self.assertIn("08:00", bat_content)
         self.assertIn("scripts\\weekly_orchestrator.py", bat_content)
         self.assertIn("orchestrator.log", bat_content)
+
+
+class TestMealNotesIngestion(unittest.TestCase):
+    """Verifies load_recent_meal_notes filtering, ordering, and capping."""
+
+    def test_missing_file_returns_empty_list(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            missing = Path(tmpdir) / "does-not-exist.json"
+            self.assertEqual(load_recent_meal_notes(missing), [])
+
+    def test_filters_empty_sorts_newest_and_respects_max_notes(self):
+        payload = {
+            "meal_notes": {
+                "2026-11-29::domenica-pranzo": {
+                    "meal_id": "domenica-pranzo",
+                    "date": "2026-11-29",
+                    "title": "Orata al forno",
+                    "text": "  Finita tutta, ottimo abbinamento  ",
+                    "updated_at": "2026-11-29T13:00:00Z",
+                },
+                "2026-11-30::lunedi-cena": {
+                    "meal_id": "lunedi-cena",
+                    "date": "2026-11-30",
+                    "title": "Pollo alla piastra",
+                    "text": "Finito il petto di pollo in frigo",
+                    "updated_at": "2026-11-30T20:15:00Z",
+                },
+                "2026-11-28::sabato-pranzo": {
+                    "meal_id": "sabato-pranzo",
+                    "date": "2026-11-28",
+                    "title": "Insalata di ceci",
+                    "text": "   ",
+                    "updated_at": "2026-11-28T13:00:00Z",
+                },
+                "2026-12-01::martedi-pranzo": {
+                    "meal_id": "martedi-pranzo",
+                    "date": "2026-12-01",
+                    "title": "Pasta al tonno",
+                    "text": "Mangiata metà porzione",
+                    "updated_at": "2026-12-01T13:10:00Z",
+                },
+            }
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            feedback_file = Path(tmpdir) / "meal-feedback.json"
+            feedback_file.write_text(json.dumps(payload), encoding="utf-8")
+
+            notes = load_recent_meal_notes(feedback_file, max_notes=2)
+            self.assertEqual(len(notes), 2)
+            self.assertEqual(notes[0]["meal_id"], "martedi-pranzo")
+            self.assertEqual(notes[1]["meal_id"], "lunedi-cena")
+
+            all_non_empty = load_recent_meal_notes(feedback_file, max_notes=10)
+            self.assertEqual(len(all_non_empty), 3)
+            self.assertEqual(all_non_empty[2]["text"], "Finita tutta, ottimo abbinamento")
 
 
 if __name__ == "__main__":

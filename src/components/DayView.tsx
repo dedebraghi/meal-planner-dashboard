@@ -2,6 +2,7 @@
 
 import React from "react";
 import { DayPlan, DislikedCombination, Meal, MealFeedbackData } from "@/types/meal-plan";
+import { getMealNoteKey } from "@/lib/combination-normalizer";
 import { MealCard } from "./MealCard";
 
 interface DayViewProps {
@@ -11,6 +12,7 @@ interface DayViewProps {
   onToggleEaten: (meal: Meal) => void;
   onToggleDislike: (meal: Meal) => void;
   onToggleIngredient: (meal: Meal, ingredientName: string) => void;
+  onSaveNote: (meal: Meal, noteText: string) => void;
 }
 
 export function DayView({
@@ -20,6 +22,7 @@ export function DayView({
   onToggleEaten,
   onToggleDislike,
   onToggleIngredient,
+  onSaveNote,
 }: DayViewProps) {
   const { colazione, pranzo, spuntino_pomeriggio, cena, dopocena } = day.meals;
 
@@ -31,16 +34,23 @@ export function DayView({
     const matchedDislikedCombo: DislikedCombination | undefined = dislikedComboId
       ? feedback.disliked_combinations.find((c) => c.id === dislikedComboId)
       : undefined;
+    const noteKey = getMealNoteKey(meal.id, day.date);
+    const noteText =
+      feedback.meal_notes?.[noteKey]?.text ||
+      feedback.meal_notes?.[meal.id]?.text ||
+      "";
 
     return {
       isEaten,
       consumedIngredients,
       isDisliked,
       matchedDislikedCombo,
+      noteText,
       onOpenRecipe,
       onToggleEaten,
       onToggleDislike,
       onToggleIngredient,
+      onSaveNote,
     };
   };
 

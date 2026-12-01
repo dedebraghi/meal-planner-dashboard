@@ -173,6 +173,39 @@ def load_active_disliked_combinations(
     return active
 
 
+def load_recent_meal_notes(
+    feedback_path: Path = MEAL_FEEDBACK_PATH,
+    max_notes: int = 20,
+) -> List[Dict[str, Any]]:
+    """Returns recent non-empty user meal notes sorted newest first."""
+    if not feedback_path.exists():
+        return []
+    try:
+        with open(feedback_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return []
+
+    raw_notes = data.get("meal_notes", {})
+    if not isinstance(raw_notes, dict):
+        return []
+
+    notes: List[Dict[str, Any]] = []
+    for note in raw_notes.values():
+        if not isinstance(note, dict):
+            continue
+        text = str(note.get("text", "")).strip()
+        if not text:
+            continue
+        notes.append({**note, "text": text})
+
+    notes.sort(
+        key=lambda n: str(n.get("updated_at") or n.get("date") or ""),
+        reverse=True,
+    )
+    return notes[:max_notes]
+
+
 def resolve_gemini_api_key(api_key: Optional[str] = None) -> Optional[str]:
     """Resolves Gemini API Key from args, environment, local .env, or Organizzatore cartelle config."""
     if api_key:
@@ -252,6 +285,18 @@ def generate_weekly_plan(
                     f" COMBINAZIONI DA EVITARE (non escludere i singoli ingredienti separati, evita solo di abbinarli nello stesso piatto fino alla data indicata): {combo_descriptions}."
                 )
 
+            recent_notes = load_recent_meal_notes()
+            notes_clause = ""
+            if recent_notes:
+                notes_clause = (
+                    " NOTE UTENTE SUI PASTI PRECEDENTI (usale per gestire dispensa, gusti, porzioni e sostituzioni): "
+                    + "; ".join(
+                        f"[{n.get('date', '')} - {n.get('title', n.get('meal_id', ''))}]: {n.get('text', '').strip()}"
+                        for n in recent_notes
+                    )
+                    + "."
+                )
+
             prompt = (
                 f"Genera il piano nutrizionale e ricette settimanali per la settimana {week_id} "
                 f"dal {week_start.strftime('%d/%m/%Y')} al {week_end.strftime('%d/%m/%Y')} "
@@ -261,7 +306,7 @@ def generate_weekly_plan(
                 "Usa frutta e verdura rigorosamente di stagione in Italia e più locali possibile (es. mele del Trentino, agrumi e kiwi italiani, verdure invernali italiane). "
                 "Verifica che le ricette proposte siano fattibili con gli ingredienti già presenti in inventario. "
                 "Usa esclusivamente nomi di prodotti precisi e univoci (mai opzioni generiche tipo A o B)."
-                f"{disliked_clause} "
+                f"{disliked_clause}{notes_clause} "
                 "Restituisci esclusivamente il JSON conforme allo schema."
             )
 

@@ -2,12 +2,13 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { X, Clock, Flame, Check, Info, Sparkles, ChefHat } from "lucide-react";
+import { X, Clock, Flame, Check, Info, Sparkles, ChefHat, StickyNote } from "lucide-react";
 import { Meal } from "@/types/meal-plan";
 
 interface RecipeDrawerProps {
   meal: Meal | null;
   consumedIngredients?: string[];
+  mealNote?: string;
   onToggleIngredient?: (meal: Meal, ingredientName: string) => void;
   onClose: () => void;
 }
@@ -15,6 +16,7 @@ interface RecipeDrawerProps {
 export function RecipeDrawer({
   meal,
   consumedIngredients = [],
+  mealNote = "",
   onToggleIngredient,
   onClose,
 }: RecipeDrawerProps) {
@@ -141,6 +143,20 @@ export function RecipeDrawer({
 
             {/* Drawer Body Content */}
             <div className="flex-1 space-y-6 px-6 py-6">
+              {mealNote.trim().length > 0 && (
+                <div className="rounded-lg border border-amber-600/30 bg-amber-50/80 p-3.5 text-xs text-amber-950">
+                  <div className="flex items-center gap-1.5 text-amber-800">
+                    <StickyNote className="h-3.5 w-3.5 shrink-0" />
+                    <span className="font-semibold uppercase tracking-wider text-[11px]">
+                      Nota personale
+                    </span>
+                  </div>
+                  <p className="mt-1.5 whitespace-pre-wrap leading-relaxed text-amber-900">
+                    {mealNote}
+                  </p>
+                </div>
+              )}
+
               {/* Ingredients Checklist */}
               <div>
                 <div className="flex items-center justify-between">

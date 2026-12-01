@@ -8,7 +8,11 @@ import {
   DayPlan,
   MealFeedbackData,
 } from "@/types/meal-plan";
-import { applyFeedbackAction } from "@/lib/combination-normalizer";
+import {
+  applyFeedbackAction,
+  FeedbackAction,
+  getMealNoteKey,
+} from "@/lib/combination-normalizer";
 import { Header } from "./Header";
 import { MacroBar } from "./MacroBar";
 import { DayTabs } from "./DayTabs";
@@ -110,9 +114,10 @@ export function DashboardShell({
   }, []);
 
   const handleFeedbackToggle = async (
-    action: "toggle_eaten" | "toggle_dislike" | "toggle_ingredient",
+    action: FeedbackAction,
     meal: Meal,
-    ingredientName?: string
+    ingredientName?: string,
+    noteText?: string
   ) => {
     const mealPayload = {
       id: meal.id,
@@ -132,7 +137,8 @@ export function DashboardShell({
       action,
       mealPayload,
       new Date(),
-      ingredientName
+      ingredientName,
+      noteText
     );
     setFeedback(optimistic);
     try {
@@ -149,6 +155,7 @@ export function DashboardShell({
           action,
           meal: mealPayload,
           ingredientName,
+          noteText,
           clientState: feedback,
         }),
       });
@@ -246,6 +253,9 @@ export function DashboardShell({
           onToggleIngredient={(meal, ingredientName) =>
             handleFeedbackToggle("toggle_ingredient", meal, ingredientName)
           }
+          onSaveNote={(meal, noteText) =>
+            handleFeedbackToggle("set_note", meal, undefined, noteText)
+          }
         />
       </main>
 
@@ -256,6 +266,15 @@ export function DashboardShell({
           activeRecipeMeal
             ? feedback.consumed_ingredients?.[activeRecipeMeal.id] || []
             : []
+        }
+        mealNote={
+          activeRecipeMeal
+            ? feedback.meal_notes?.[
+                getMealNoteKey(activeRecipeMeal.id, selectedDay.date)
+              ]?.text ||
+              feedback.meal_notes?.[activeRecipeMeal.id]?.text ||
+              ""
+            : ""
         }
         onToggleIngredient={(meal, ingredientName) =>
           handleFeedbackToggle("toggle_ingredient", meal, ingredientName)
