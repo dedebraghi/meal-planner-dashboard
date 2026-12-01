@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-01T12:37:52.713Z",
+  "last_updated": "2026-12-01T12:38:39.775Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -35,13 +35,6 @@
       "meal_type": "colazione",
       "title": "Porridge di fiocchi d'avena Esselunga Equilibrio con latte e Kiwi Sungold",
       "eaten_at": "2026-12-01T10:06:09.635Z"
-    },
-    "martedi-pranzo": {
-      "meal_id": "martedi-pranzo",
-      "date": "2026-12-01",
-      "meal_type": "pranzo",
-      "title": "Uova strapazzate ben cotte con insalata aromatica, datterini gialli e pane ai 6 cereali",
-      "eaten_at": "2026-12-01T12:37:52.713Z"
     }
   },
   "consumed_ingredients": {
@@ -76,7 +69,6 @@
     "martedi-pranzo": [
       "Esselunga Uova fresche da allevamento all'aperto",
       "Esselunga Insalata aromatica 150 g",
-      "Esselunga Naturama Pomodoro datterino giallo",
       "Esselunga Pane morbido ai 6 cereali",
       "Olio EVO Carapelli"
     ]
