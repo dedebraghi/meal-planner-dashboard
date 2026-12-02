@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T21:03:42.647Z",
+  "last_updated": "2026-12-02T21:04:03.737Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -227,6 +227,14 @@
       "title": "Pane morbido ai 6 cereali con Prosciutto Cotto Ferrarini e Insalata aromatica",
       "text": "Qua ho mangiato l'altra metà di insalata aromatica perché tu hai messo due volte la porzione da 150. Invece io avevo una sola porzione da 150. Nella spesa non avevo due quindi ho fatto metà l'altra volta mi dà stavolta. Ti è andata bene ma staccio attento alla prossima volta",
       "updated_at": "2026-12-02T13:19:37.734Z"
+    },
+    "2026-12-02::mercoledi-dopocena": {
+      "meal_id": "mercoledi-dopocena",
+      "date": "2026-12-02",
+      "meal_type": "dopocena",
+      "title": "Kiwi Sungold e Grana Padano",
+      "text": "Sostituito il grana 30g con 15g di cioccolato Esselunga",
+      "updated_at": "2026-12-02T21:04:03.737Z"
     }
   }
 }
