@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T20:51:57.365Z",
+  "last_updated": "2026-12-02T20:52:27.463Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -154,11 +154,27 @@
       "first_rejected_at": "2026-12-01T10:10:24.245Z",
       "last_rejected_at": "2026-12-01T10:10:24.245Z",
       "retest_after": "2027-12-01"
+    },
+    {
+      "id": "riso+zuppa",
+      "label": "Riso + Zuppa",
+      "concepts": [
+        "riso",
+        "zuppa"
+      ],
+      "example_title": "Zuppa Orogel Virtù di Leggerezza con riso Carnaroli e insalatina di verze",
+      "example_meal_id": "giovedi-pranzo",
+      "rejection_count": 1,
+      "cooldown_years": 1,
+      "first_rejected_at": "2026-12-02T20:52:27.463Z",
+      "last_rejected_at": "2026-12-02T20:52:27.463Z",
+      "retest_after": "2027-12-02"
     }
   ],
   "disliked_meal_ids": {
     "lunedi-pranzo": "pasta+zuppa",
-    "martedi-colazione": "avena+kiwi+latte"
+    "martedi-colazione": "avena+kiwi+latte",
+    "giovedi-pranzo": "riso+zuppa"
   },
   "meal_notes": {
     "2026-12-01::martedi-pranzo": {
