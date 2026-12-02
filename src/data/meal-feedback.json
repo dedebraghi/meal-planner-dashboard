@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T13:19:37.734Z",
+  "last_updated": "2026-12-02T13:19:51.847Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -91,6 +91,9 @@
       "Esselunga Pane morbido ai 6 cereali",
       "Esselunga 100% Arachidi crema 180 g",
       "Latte parzialmente scremato UHT Esselunga"
+    ],
+    "mercoledi-pranzo": [
+      "Esselunga Insalata aromatica 150 g"
     ]
   },
   "disliked_combinations": [
