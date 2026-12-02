@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T16:53:32.925Z",
+  "last_updated": "2026-12-02T17:02:35.601Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -168,8 +168,8 @@
       "date": "2026-12-02",
       "meal_type": "spuntino_pomeriggio",
       "title": "Torta cremosa allo yogurt al forno con confettura frutti di bosco",
-      "text": "La torta è finita perché l'abbiamo offerta agli ospiti",
-      "updated_at": "2026-12-02T07:01:25.935Z"
+      "text": "La torta è finita perché l'abbiamo offerta agli ospiti. Ho mangiato 150g yogurt sterzling con 30g granola con cioccolato fondente e nocciole",
+      "updated_at": "2026-12-02T17:02:35.601Z"
     },
     "2026-12-02::mercoledi-colazione": {
       "meal_id": "mercoledi-colazione",
