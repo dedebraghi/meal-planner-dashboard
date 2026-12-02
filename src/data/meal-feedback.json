@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T08:09:53.502Z",
+  "last_updated": "2026-12-02T08:15:01.801Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -154,6 +154,14 @@
       "title": "Torta cremosa allo yogurt al forno con confettura frutti di bosco",
       "text": "La torta è finita perché l'abbiamo offerta agli ospiti",
       "updated_at": "2026-12-02T07:01:25.935Z"
+    },
+    "2026-12-02::mercoledi-colazione": {
+      "meal_id": "mercoledi-colazione",
+      "date": "2026-12-02",
+      "meal_type": "colazione",
+      "title": "Pane morbido ai 6 cereali tostato con crema di arachidi 100% Esselunga e latte",
+      "text": "Lo capisco dal punto di vista nutrizionale, ma 15g di arachidi crema per 3 fette di pane sono veramente troppo poche, non si riesce a spalmarle su tutte e 3 è troppo poco.\nComunque mi piace ma non so se sia una combo giusta",
+      "updated_at": "2026-12-02T08:15:01.801Z"
     }
   }
 }
