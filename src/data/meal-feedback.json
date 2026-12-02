@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T20:52:44.193Z",
+  "last_updated": "2026-12-02T20:52:45.481Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -121,9 +121,6 @@
       "Capperi Coop",
       "Esselunga Pane morbido ai 6 cereali",
       "Olio EVO Carapelli"
-    ],
-    "giovedi-pranzo": [
-      "Orogel Virtù di Zuppa Leggerezza"
     ]
   },
   "disliked_combinations": [
