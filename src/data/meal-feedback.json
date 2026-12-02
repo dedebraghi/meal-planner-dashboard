@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T13:19:53.961Z",
+  "last_updated": "2026-12-02T13:19:58.534Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -49,6 +49,13 @@
       "meal_type": "colazione",
       "title": "Pane morbido ai 6 cereali tostato con crema di arachidi 100% Esselunga e latte",
       "eaten_at": "2026-12-02T08:09:53.502Z"
+    },
+    "mercoledi-pranzo": {
+      "meal_id": "mercoledi-pranzo",
+      "date": "2026-12-02",
+      "meal_type": "pranzo",
+      "title": "Pane morbido ai 6 cereali con Prosciutto Cotto Ferrarini e Insalata aromatica",
+      "eaten_at": "2026-12-02T13:19:58.534Z"
     }
   },
   "consumed_ingredients": {
@@ -91,6 +98,12 @@
       "Esselunga Pane morbido ai 6 cereali",
       "Esselunga 100% Arachidi crema 180 g",
       "Latte parzialmente scremato UHT Esselunga"
+    ],
+    "mercoledi-pranzo": [
+      "Ferrarini Prosciutto Cotto Alta Qualità 100 g",
+      "Esselunga Pane morbido ai 6 cereali",
+      "Esselunga Insalata aromatica 150 g",
+      "Olio EVO Carapelli"
     ]
   },
   "disliked_combinations": [
