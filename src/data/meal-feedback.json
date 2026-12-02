@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-01T13:25:27.139Z",
+  "last_updated": "2026-12-02T07:01:25.935Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -134,6 +134,14 @@
       "title": "Porridge di fiocchi d'avena Esselunga Equilibrio con latte e Kiwi Sungold",
       "text": "L'avena con il latte non male ma con la frutta proprio no, voglio qualcosa di dolce non di acido. Il kiwi lo mangio più volentieri da solo a parte e nella avena con il latte ci voglio qualcosa d'altro",
       "updated_at": "2026-12-01T13:25:27.139Z"
+    },
+    "2026-12-02::mercoledi-spuntino": {
+      "meal_id": "mercoledi-spuntino",
+      "date": "2026-12-02",
+      "meal_type": "spuntino_pomeriggio",
+      "title": "Torta cremosa allo yogurt al forno con confettura frutti di bosco",
+      "text": "La torta è finita perché l'abbiamo offerta agli ospiti",
+      "updated_at": "2026-12-02T07:01:25.935Z"
     }
   }
 }
