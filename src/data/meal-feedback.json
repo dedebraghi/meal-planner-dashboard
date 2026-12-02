@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T20:52:45.481Z",
+  "last_updated": "2026-12-02T21:03:35.036Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -63,6 +63,13 @@
       "meal_type": "cena",
       "title": "Uova al tegamino ben cotte con datterini gialli, capperi e pane ai 6 cereali",
       "eaten_at": "2026-12-02T20:51:57.365Z"
+    },
+    "mercoledi-dopocena": {
+      "meal_id": "mercoledi-dopocena",
+      "date": "2026-12-02",
+      "meal_type": "dopocena",
+      "title": "Kiwi Sungold e Grana Padano",
+      "eaten_at": "2026-12-02T21:03:35.036Z"
     }
   },
   "consumed_ingredients": {
@@ -121,6 +128,10 @@
       "Capperi Coop",
       "Esselunga Pane morbido ai 6 cereali",
       "Olio EVO Carapelli"
+    ],
+    "mercoledi-dopocena": [
+      "Kiwi Sungold",
+      "Grana Padano"
     ]
   },
   "disliked_combinations": [
