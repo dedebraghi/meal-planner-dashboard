@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T08:15:01.801Z",
+  "last_updated": "2026-12-02T13:19:37.734Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -162,6 +162,14 @@
       "title": "Pane morbido ai 6 cereali tostato con crema di arachidi 100% Esselunga e latte",
       "text": "Lo capisco dal punto di vista nutrizionale, ma 15g di arachidi crema per 3 fette di pane sono veramente troppo poche, non si riesce a spalmarle su tutte e 3 è troppo poco.\nComunque mi piace ma non so se sia una combo giusta",
       "updated_at": "2026-12-02T08:15:01.801Z"
+    },
+    "2026-12-02::mercoledi-pranzo": {
+      "meal_id": "mercoledi-pranzo",
+      "date": "2026-12-02",
+      "meal_type": "pranzo",
+      "title": "Pane morbido ai 6 cereali con Prosciutto Cotto Ferrarini e Insalata aromatica",
+      "text": "Qua ho mangiato l'altra metà di insalata aromatica perché tu hai messo due volte la porzione da 150. Invece io avevo una sola porzione da 150. Nella spesa non avevo due quindi ho fatto metà l'altra volta mi dà stavolta. Ti è andata bene ma staccio attento alla prossima volta",
+      "updated_at": "2026-12-02T13:19:37.734Z"
     }
   }
 }
