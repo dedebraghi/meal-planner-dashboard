@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T14:46:50.708Z",
+  "last_updated": "2026-12-03T14:46:53.462Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -149,8 +149,7 @@
       "Olio EVO Carapelli"
     ],
     "giovedi-spuntino": [
-      "Kiwi Sungold",
-      "Mandorle al naturale"
+      "Kiwi Sungold"
     ]
   },
   "disliked_combinations": [
