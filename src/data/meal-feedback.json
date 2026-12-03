@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T20:10:20.437Z",
+  "last_updated": "2026-12-03T20:10:22.008Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -311,6 +311,14 @@
       "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold e mandorle",
       "text": "Allora la ricotta così non mi piace, nel senso che o ci aggiungi dello zucchero. Ci aggiungi qualcosa dentro, ma così da sola non mi fa impazzire la merenda. Posso capirla a pranzo o a cena.\nFrutta secca + frutta mi piace. Mandorle non presenti in casa erano anacardi",
       "updated_at": "2026-12-03T14:47:36.369Z"
+    },
+    "2026-12-03::giovedi-dopocena": {
+      "meal_id": "giovedi-dopocena",
+      "date": "2026-12-03",
+      "meal_type": "dopocena",
+      "title": "Mela Fuji Naturama e cioccolato fondente extra Esselunga",
+      "text": "Sostituito mela con mandarino",
+      "updated_at": "2026-12-03T20:10:22.008Z"
     }
   }
 }
