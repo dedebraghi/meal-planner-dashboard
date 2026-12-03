@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02T21:04:03.737Z",
+  "last_updated": "2026-12-03T08:21:43.408Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -70,6 +70,13 @@
       "meal_type": "dopocena",
       "title": "Kiwi Sungold e Grana Padano",
       "eaten_at": "2026-12-02T21:03:42.647Z"
+    },
+    "giovedi-colazione": {
+      "meal_id": "giovedi-colazione",
+      "date": "2026-12-03",
+      "meal_type": "colazione",
+      "title": "Cheerios integrali al miele con latte parzialmente scremato",
+      "eaten_at": "2026-12-03T08:21:43.408Z"
     }
   },
   "consumed_ingredients": {
@@ -132,6 +139,10 @@
     "mercoledi-dopocena": [
       "Grana Padano",
       "Kiwi Sungold"
+    ],
+    "giovedi-colazione": [
+      "Cheerios integrali al miele",
+      "Latte parzialmente scremato UHT Esselunga"
     ]
   },
   "disliked_combinations": [
