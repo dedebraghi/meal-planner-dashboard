@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T10:58:48.058Z",
+  "last_updated": "2026-12-03T10:59:52.808Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -255,8 +255,8 @@
       "date": "2026-12-03",
       "meal_type": "pranzo",
       "title": "Zuppa Orogel Virtù di Leggerezza con riso Carnaroli e insalatina di verze",
-      "text": "E in questo pasto manca la proteina come macronutriente",
-      "updated_at": "2026-12-03T08:23:38.194Z"
+      "text": "E in questo pasto manca la proteina come macronutriente. Ho mangiato la zuppa e poi pollo con patate (così ho le fibre della verdura, i carbo delle patate e le prote del pollo)",
+      "updated_at": "2026-12-03T10:59:52.808Z"
     },
     "2026-12-03::giovedi-cena": {
       "meal_id": "giovedi-cena",
