@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T10:59:52.808Z",
+  "last_updated": "2026-12-03T14:41:36.119Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -145,7 +145,8 @@
       "Latte parzialmente scremato UHT Esselunga"
     ],
     "giovedi-pranzo": [
-      "Orogel Virtù di Zuppa Leggerezza"
+      "Orogel Virtù di Zuppa Leggerezza",
+      "Olio EVO Carapelli"
     ]
   },
   "disliked_combinations": [
