@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T14:47:36.369Z",
+  "last_updated": "2026-12-03T20:09:28.405Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -77,6 +77,13 @@
       "meal_type": "colazione",
       "title": "Cheerios integrali al miele con latte parzialmente scremato",
       "eaten_at": "2026-12-03T08:21:43.408Z"
+    },
+    "giovedi-cena": {
+      "meal_id": "giovedi-cena",
+      "date": "2026-12-03",
+      "meal_type": "cena",
+      "title": "Esselunga filetto di branzino al forno con patate gialle bio, capperi e Insalatina Naturama",
+      "eaten_at": "2026-12-03T20:09:28.405Z"
     }
   },
   "consumed_ingredients": {
@@ -150,6 +157,13 @@
     ],
     "giovedi-spuntino": [
       "Kiwi Sungold"
+    ],
+    "giovedi-cena": [
+      "Esselunga filetto di branzino 200g",
+      "Esselunga Bio patate gialle biologiche 1 kg",
+      "Esselunga Naturama Insalatina 100 g",
+      "Capperi Coop",
+      "Olio EVO Carapelli"
     ]
   },
   "disliked_combinations": [
