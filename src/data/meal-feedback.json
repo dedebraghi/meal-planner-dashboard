@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T08:23:38.194Z",
+  "last_updated": "2026-12-03T08:25:10.441Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -254,6 +254,14 @@
       "title": "Zuppa Orogel Virtù di Leggerezza con riso Carnaroli e insalatina di verze",
       "text": "E in questo pasto manca la proteina come macronutriente",
       "updated_at": "2026-12-03T08:23:38.194Z"
+    },
+    "2026-12-03::giovedi-cena": {
+      "meal_id": "giovedi-cena",
+      "date": "2026-12-03",
+      "meal_type": "cena",
+      "title": "Esselunga filetto di branzino al forno con patate gialle bio, capperi e Insalatina Naturama",
+      "text": "Siamo uscitina cena",
+      "updated_at": "2026-12-03T08:25:10.441Z"
     }
   }
 }
