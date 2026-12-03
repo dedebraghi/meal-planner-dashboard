@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T08:21:43.408Z",
+  "last_updated": "2026-12-03T08:23:38.194Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -246,6 +246,14 @@
       "title": "Kiwi Sungold e Grana Padano",
       "text": "Sostituito il grana 30g con 15g di cioccolato Esselunga",
       "updated_at": "2026-12-02T21:04:03.737Z"
+    },
+    "2026-12-03::giovedi-pranzo": {
+      "meal_id": "giovedi-pranzo",
+      "date": "2026-12-03",
+      "meal_type": "pranzo",
+      "title": "Zuppa Orogel Virtù di Leggerezza con riso Carnaroli e insalatina di verze",
+      "text": "E in questo pasto manca la proteina come macronutriente",
+      "updated_at": "2026-12-03T08:23:38.194Z"
     }
   }
 }
