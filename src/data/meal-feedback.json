@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T20:09:57.756Z",
+  "last_updated": "2026-12-03T20:10:07.832Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -228,29 +228,13 @@
       "first_rejected_at": "2026-12-03T14:47:14.637Z",
       "last_rejected_at": "2026-12-03T14:47:14.637Z",
       "retest_after": "2027-12-03"
-    },
-    {
-      "id": "cioccolato+mela",
-      "label": "Cioccolato + Mela",
-      "concepts": [
-        "cioccolato",
-        "mela"
-      ],
-      "example_title": "Mela Fuji Naturama e cioccolato fondente extra Esselunga",
-      "example_meal_id": "giovedi-dopocena",
-      "rejection_count": 1,
-      "cooldown_years": 1,
-      "first_rejected_at": "2026-12-03T20:09:57.756Z",
-      "last_rejected_at": "2026-12-03T20:09:57.756Z",
-      "retest_after": "2027-12-03"
     }
   ],
   "disliked_meal_ids": {
     "lunedi-pranzo": "pasta+zuppa",
     "martedi-colazione": "avena+kiwi+latte",
     "giovedi-pranzo": "riso+zuppa",
-    "giovedi-spuntino": "frutta secca+kiwi+ricotta",
-    "giovedi-dopocena": "cioccolato+mela"
+    "giovedi-spuntino": "frutta secca+kiwi+ricotta"
   },
   "meal_notes": {
     "2026-12-01::martedi-pranzo": {
