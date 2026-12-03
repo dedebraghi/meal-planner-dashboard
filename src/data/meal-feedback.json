@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T14:41:36.119Z",
+  "last_updated": "2026-12-03T14:46:49.228Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -147,6 +147,9 @@
     "giovedi-pranzo": [
       "Orogel Virtù di Zuppa Leggerezza",
       "Olio EVO Carapelli"
+    ],
+    "giovedi-spuntino": [
+      "Kiwi Sungold"
     ]
   },
   "disliked_combinations": [
