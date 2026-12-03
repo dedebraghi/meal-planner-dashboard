@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T14:47:14.637Z",
+  "last_updated": "2026-12-03T14:47:36.369Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -286,6 +286,14 @@
       "title": "Esselunga filetto di branzino al forno con patate gialle bio, capperi e Insalatina Naturama",
       "text": "Siamo uscitina cena",
       "updated_at": "2026-12-03T08:25:10.441Z"
+    },
+    "2026-12-03::giovedi-spuntino": {
+      "meal_id": "giovedi-spuntino",
+      "date": "2026-12-03",
+      "meal_type": "spuntino_pomeriggio",
+      "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold e mandorle",
+      "text": "Allora la ricotta così non mi piace, nel senso che o ci aggiungi dello zucchero. Ci aggiungi qualcosa dentro, ma così da sola non mi fa impazzire la merenda. Posso capirla a pranzo o a cena.\nFrutta secca + frutta mi piace. Mandorle non presenti in casa erano anacardi",
+      "updated_at": "2026-12-03T14:47:36.369Z"
     }
   }
 }
