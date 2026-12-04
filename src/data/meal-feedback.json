@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-04T13:45:29.559Z",
+  "last_updated": "2026-12-04T13:45:35.470Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -234,13 +234,29 @@
       "first_rejected_at": "2026-12-03T14:47:14.637Z",
       "last_rejected_at": "2026-12-03T14:47:14.637Z",
       "retest_after": "2027-12-03"
+    },
+    {
+      "id": "kiwi+ricotta",
+      "label": "Kiwi + Ricotta",
+      "concepts": [
+        "kiwi",
+        "ricotta"
+      ],
+      "example_title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold",
+      "example_meal_id": "venerdi-spuntino",
+      "rejection_count": 1,
+      "cooldown_years": 1,
+      "first_rejected_at": "2026-12-04T13:45:35.470Z",
+      "last_rejected_at": "2026-12-04T13:45:35.470Z",
+      "retest_after": "2027-12-04"
     }
   ],
   "disliked_meal_ids": {
     "lunedi-pranzo": "pasta+zuppa",
     "martedi-colazione": "avena+kiwi+latte",
     "giovedi-pranzo": "riso+zuppa",
-    "giovedi-spuntino": "frutta secca+kiwi+ricotta"
+    "giovedi-spuntino": "frutta secca+kiwi+ricotta",
+    "venerdi-spuntino": "kiwi+ricotta"
   },
   "meal_notes": {
     "2026-12-01::martedi-pranzo": {
