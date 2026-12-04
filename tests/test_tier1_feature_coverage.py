@@ -489,9 +489,9 @@ class TestTier1Feature19_AutomatedGitPushSync(unittest.TestCase):
 class TestTier1Feature20_WindowsTaskSchedulerRunner(unittest.TestCase):
     """F20: Windows Task Scheduler Runner."""
 
-    def test_f20_01_scheduled_day_is_friday(self):
-        day = "Friday"
-        self.assertEqual(day, "Friday")
+    def test_f20_01_scheduled_day_is_saturday(self):
+        day = "Saturday"
+        self.assertEqual(day, "Saturday")
 
     def test_f20_02_scheduled_time_is_08_00(self):
         time = "08:00"

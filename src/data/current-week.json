@@ -1,7 +1,7 @@
 {
-  "week_id": "2026-W49",
-  "week_start": "2026-12-05",
-  "week_end": "2026-12-11",
+  "week_id": "2026-W48",
+  "week_start": "2026-11-28",
+  "week_end": "2026-12-04",
   "macro_target": {
     "kcal": 2063,
     "carbs_g": 251,
@@ -15,7 +15,7 @@
     "discount_eur": 0.0,
     "items_count": 29,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-    "last_updated": "2026-12-04T07:04:26Z",
+    "last_updated": "2026-11-28T13:12:00Z",
     "store": "LOCKER Esselunga Via Adriano Milano — Ordine #157749525",
     "order_number": "157749525",
     "pickup_slot": "Domenica 29/11/2026, ore 12:30 - 16:00",
@@ -197,7 +197,7 @@
     {
       "id": "sabato-2026-11-28",
       "day_name": "Sabato",
-      "date": "2026-12-05",
+      "date": "2026-11-28",
       "daily_macros": {
         "kcal": 2065,
         "proteins_g": 84,
@@ -379,7 +379,7 @@
     {
       "id": "domenica-2026-11-29",
       "day_name": "Domenica",
-      "date": "2026-12-06",
+      "date": "2026-11-29",
       "daily_macros": {
         "kcal": 2060,
         "proteins_g": 87,
@@ -586,7 +586,7 @@
     {
       "id": "lunedi-2026-11-30",
       "day_name": "Lunedì",
-      "date": "2026-12-07",
+      "date": "2026-11-30",
       "daily_macros": {
         "kcal": 2060,
         "proteins_g": 107,
@@ -776,7 +776,7 @@
     {
       "id": "martedi-2026-12-01",
       "day_name": "Martedì",
-      "date": "2026-12-08",
+      "date": "2026-12-01",
       "daily_macros": {
         "kcal": 2065,
         "carbs_g": 234,
@@ -982,7 +982,7 @@
     {
       "id": "mercoledi-2026-12-02",
       "day_name": "Mercoledì",
-      "date": "2026-12-09",
+      "date": "2026-12-02",
       "daily_macros": {
         "kcal": 2060,
         "proteins_g": 102,
@@ -1182,7 +1182,7 @@
     {
       "id": "giovedi-2026-12-03",
       "day_name": "Giovedì",
-      "date": "2026-12-10",
+      "date": "2026-12-03",
       "daily_macros": {
         "kcal": 2060,
         "proteins_g": 99,
@@ -1382,7 +1382,7 @@
     {
       "id": "venerdi-2026-12-04",
       "day_name": "Venerdì",
-      "date": "2026-12-11",
+      "date": "2026-12-04",
       "daily_macros": {
         "kcal": 2065,
         "proteins_g": 126,

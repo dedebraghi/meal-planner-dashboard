@@ -1,10 +1,10 @@
 @echo off
 rem ==============================================================================
-rem Meal Planner Dashboard — Friday Morning Automation Runner
+rem Meal Planner Dashboard — Saturday Morning Automation Runner
 rem Windows Task Scheduler Target Script
 rem
 rem Scheduled Task Installation Command (Run in elevated CMD or PowerShell):
-rem schtasks /create /tn "MealPlannerWeeklyOrchestrator" /tr "C:\Users\david\Desktop\Progetti\meal-planner-dashboard\scripts\run_weekly.bat" /sc weekly /d FRI /st 08:00 /f
+rem schtasks /create /tn "MealPlannerWeeklyOrchestrator" /tr "C:\Users\david\Desktop\Progetti\meal-planner-dashboard\scripts\run_weekly.bat" /sc weekly /d SAT /st 08:00 /f
 rem
 rem To run or test immediately:
 rem schtasks /run /tn "MealPlannerWeeklyOrchestrator"
@@ -23,7 +23,7 @@ set "LOG_FILE=%LOG_DIR%\orchestrator.log"
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%"
 
 echo ============================================================ >> "%LOG_FILE%"
-echo [%DATE% %TIME%] Starting Friday Weekly Orchestrator Runner >> "%LOG_FILE%"
+echo [%DATE% %TIME%] Starting Saturday Weekly Orchestrator Runner >> "%LOG_FILE%"
 echo ============================================================ >> "%LOG_FILE%"
 
 cd /d "%PROJECT_DIR%"

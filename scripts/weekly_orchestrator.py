@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Meal Planner Dashboard — Friday Morning Weekly Orchestrator.
+Meal Planner Dashboard — Saturday Morning Weekly Orchestrator.
 
-Coordinates the complete end-to-end Friday automation cycle:
+Coordinates the complete end-to-end Saturday automation cycle:
 1. Calculates upcoming week date range (Saturday to Friday) & ISO week ID.
 2. Generates/validates weekly meal plan (35 meals, 2063 kcal target, 14 protein slots, Pizza Margherita free meal)
    using Gemini API (model 'gemini-3.8-flash') or verified Dr. Caglioni seasonal plan.
@@ -37,6 +37,8 @@ if hasattr(sys.stdout, "reconfigure"):
 
 # Project Directory Structure
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 SRC_DIR = PROJECT_ROOT / "src"
 DATA_DIR = SRC_DIR / "data"
 PUBLIC_DIR = PROJECT_ROOT / "public"
@@ -1161,10 +1163,10 @@ def run_orchestration_cycle(
     reference_date: Optional[datetime] = None,
     vercel_url: str = DEFAULT_VERCEL_URL
 ) -> int:
-    """Executes the complete Friday weekly orchestration cycle."""
+    """Executes the complete Saturday weekly orchestration cycle."""
     setup_logging()
     logger.info("=" * 70)
-    logger.info("  MEAL PLANNER DASHBOARD — FRIDAY WEEKLY ORCHESTRATOR")
+    logger.info("  MEAL PLANNER DASHBOARD — SATURDAY WEEKLY ORCHESTRATOR")
     logger.info("=" * 70)
     logger.info(f"Execution Mode : {'DRY-RUN (Safe Simulation)' if dry_run else 'LIVE PRODUCTION'}")
     logger.info(f"Skip Cart      : {skip_cart}")
@@ -1257,7 +1259,7 @@ def run_orchestration_cycle(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Meal Planner Dashboard — Friday Morning Weekly Orchestrator"
+        description="Meal Planner Dashboard — Saturday Morning Weekly Orchestrator"
     )
     parser.add_argument(
         "--dry-run",

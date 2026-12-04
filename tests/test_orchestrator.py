@@ -128,13 +128,13 @@ class TestGitAsCmsSyncContract(unittest.TestCase):
 
 
 class TestTaskSchedulerConfiguration(unittest.TestCase):
-    """Verifies Friday morning scheduling specifications and Windows batch runner."""
+    """Verifies Saturday morning scheduling specifications and Windows batch runner."""
 
     def test_scheduled_day_and_time(self):
-        """Automation is contracted to run every Friday morning at 08:00 AM via run_weekly.bat."""
-        SCHEDULED_DAY = "Friday"
+        """Automation is contracted to run every Saturday morning at 08:00 AM via run_weekly.bat."""
+        SCHEDULED_DAY = "Saturday"
         SCHEDULED_TIME = "08:00"
-        self.assertEqual(SCHEDULED_DAY, "Friday")
+        self.assertEqual(SCHEDULED_DAY, "Saturday")
         self.assertEqual(SCHEDULED_TIME, "08:00")
 
         # Validate scripts/run_weekly.bat content
@@ -142,7 +142,7 @@ class TestTaskSchedulerConfiguration(unittest.TestCase):
             bat_content = f.read()
 
         self.assertIn("schtasks", bat_content)
-        self.assertIn("FRI", bat_content)
+        self.assertIn("SAT", bat_content)
         self.assertIn("08:00", bat_content)
         self.assertIn("scripts\\weekly_orchestrator.py", bat_content)
         self.assertIn("orchestrator.log", bat_content)
