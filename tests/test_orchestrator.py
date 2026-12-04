@@ -501,7 +501,7 @@ class TestPantryFirstPromptGeneration(unittest.TestCase):
                 feedback_path=feedback_file,
             )
 
-            call_kwargs = mock_client.models.generate_content.call_args.kwargs
+            call_kwargs = mock_client.models.generate_content.call_args_list[0].kwargs
             prompt_sent = call_kwargs["contents"]
             idx_smaltire = prompt_sent.index("1) DA SMALTIRE")
             idx_disp = prompt_sent.index("2) GIÀ DISPONIBILE IN CASA")
@@ -512,6 +512,31 @@ class TestPantryFirstPromptGeneration(unittest.TestCase):
             self.assertIn("Riso Basmati", prompt_sent)
             self.assertIn("Troppa acqua", prompt_sent)
             self.assertIn("merluzzo, farro", prompt_sent)
+            self.assertIn("42g fibre", prompt_sent)
+            self.assertIn("SOLO ULTIMA SPIAGGIA", prompt_sent)
+
+    def test_format_inventory_by_priority_sorts_imminent_expiries_before_stale_warnings(self):
+        inv = {
+            "sections": [
+                {
+                    "id": "dispensa",
+                    "items": [
+                        {"name": "Pomodori secchi", "qty": "200g", "status": "da_smaltire", "notes": "TMC 13/08/2025 (verificare/scartare)"},
+                        {"name": "Pan bauletto", "qty": "160g", "status": "da_smaltire"},
+                    ],
+                },
+                {
+                    "id": "frigorifero",
+                    "items": [
+                        {"name": "Mozzarella", "qty": "250g", "status": "da_smaltire", "notes": "scadenza 09/12/2026"},
+                    ],
+                },
+            ]
+        }
+        buckets = format_inventory_by_priority(inv)
+        self.assertEqual(len(buckets["da_smaltire"]), 3)
+        self.assertIn("Mozzarella", buckets["da_smaltire"][0])
+        self.assertIn("Pomodori secchi", buckets["da_smaltire"][-1])
 
 
 class TestDispensaPrecedenceAndConsumptionFallback(unittest.TestCase):

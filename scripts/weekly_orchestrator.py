@@ -913,6 +913,17 @@ def format_inventory_by_priority(inventory: Dict[str, Any]) -> Dict[str, List[st
             else:
                 buckets["disponibile"].append(label)
 
+    # Sort da_smaltire putting imminent expiries / open perishables first and stale/2025 warnings marked clearly
+    def _expiry_sort_key(entry: str) -> Tuple[int, str]:
+        low = entry.lower()
+        if "verificare/scartare" in low or "scadut" in low or "2025" in low or "05/2026" in low:
+            return (2, low)
+        if "scad" in low or "apert" in low or "[frigorifero]" in low:
+            return (0, low)
+        return (1, low)
+
+    buckets["da_smaltire"].sort(key=_expiry_sort_key)
+
     for delivery in inventory.get("pending_deliveries", []) or []:
         if not isinstance(delivery, dict):
             continue
@@ -1062,23 +1073,68 @@ def generate_weekly_plan(
                 .get("forbidden", [])
             ) or "affettati crudi, pesce crudo/affumicato, formaggi non pastorizzati, uova/carni poco cotte"
 
+            schema_example = {
+                "week_id": week_id,
+                "week_start": week_start.strftime("%Y-%m-%d"),
+                "week_end": week_end.strftime("%Y-%m-%d"),
+                "macro_target": DR_CAGLIONI_TARGET,
+                "cart_summary": {
+                    "total_estimated_eur": 0.0,
+                    "items_count": 0,
+                    "cart_url": DEFAULT_ESSELUNGA_CART_URL,
+                    "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "store": "Esselunga",
+                    "grouped_items": [
+                        {
+                            "category": "Frutta e Verdura",
+                            "items": [{"name": "Nome esatto prodotto Esselunga", "qty": "500 g", "estimated_eur": 2.5}],
+                        }
+                    ],
+                },
+                "days": [
+                    {
+                        "id": f"sabato-{week_start.strftime('%Y-%m-%d')}",
+                        "day_name": "Sabato",
+                        "date": week_start.strftime("%Y-%m-%d"),
+                        "daily_macros": {"kcal": 2063, "carbs_g": 251, "proteins_g": 112, "fats_g": 68},
+                        "meals": {
+                            "colazione": {
+                                "id": "sabato-colazione",
+                                "meal_type": "colazione",
+                                "title": "...",
+                                "category": "Colazione",
+                                "kcal": 400,
+                                "macros": {"carbs_g": 55, "proteins_g": 15, "fats_g": 10},
+                                "ingredients": [{"name": "...", "qty": "150 g", "category": "dispensa"}],
+                                "recipe_steps": ["..."],
+                                "image_url": "/recipes/sabato_colazione.webp",
+                            }
+                        },
+                    }
+                ],
+            }
+
             prompt = (
                 f"Genera il piano nutrizionale e ricette settimanali per la settimana {week_id} "
                 f"dal {week_start.strftime('%d/%m/%Y')} al {week_end.strftime('%d/%m/%Y')} "
-                "secondo la prescrizione del Dr. Caglioni: 2063 kcal/die, 112g proteine, 251g carboidrati, 68g grassi. "
-                "Rotazione proteica esatta: 3 carne, 3 pesce, 2 uova, 2 legumi, 2 formaggi, 1 vegetale/tofu, 1 pasto libero (Pizza Margherita).\n\n"
-                "ORDINE OBBLIGATORIO DI PIANIFICAZIONE (PANTRY-FIRST):\n"
-                f"1) DA SMALTIRE (priorità massima, consumare nei primi giorni Sabato/Domenica prima di comprare altro): {da_smaltire_txt}.\n"
-                f"2) GIÀ DISPONIBILE IN CASA (riutilizza queste scorte per comporre i piatti della settimana): {disponibile_txt}.\n"
-                f"3) INTEGRAZIONE & SPESA DIFFERENZIALE: nella lista della spesa (cart_summary.grouped_items) inserisci ESCLUSIVAMENTE gli ingredienti mancanti o insufficienti per i 7 giorni, oppure quelli in esaurimento ({in_esaurimento_txt}). NON inserire doppioni di alimenti già presenti in casa.\n"
+                "secondo la prescrizione del Dr. Caglioni: 2063 kcal/die, 112g proteine, 251g carboidrati, 68g grassi, 42g fibre. "
+                "Rotazione proteica esatta su 14 pasti principali: 3 carne, 3 pesce, 2 uova, 2 legumi, 2 formaggi, 1 vegetale/tofu, 1 pasto libero (Pizza Margherita sabato sera). "
+                "OGNI pranzo e cena (eccetto il pasto libero) deve includere una fonte proteica chiara e bilanciata.\n\n"
+                "ORDINE OBBLIGATORIO DI PIANIFICAZIONE (DISPENSA & SCADENZE PRIMA DI TUTTO, SPESA SOLO IN ULTIMA SPIAGGIA):\n"
+                f"1) DA SMALTIRE & SCADENZE IMMINENTI (priorità #1 assoluta, da consumare tra Sabato e Lunedì prima di qualsiasi acquisto; NON inserire nelle ricette voci marcate con scadenza superata/TMC 2025 o 'verificare/scartare'): {da_smaltire_txt}.\n"
+                f"2) GIÀ DISPONIBILE IN CASA (priorità #2: costruisci l'intero menù spremendo queste scorte e rispettando rigorosamente le quantità reali rimaste, senza mai superare i grammi presenti in casa; Sabato colazione e Sabato pranzo DEVONO usare al 100% ingredienti già in casa): {disponibile_txt}.\n"
+                f"3) INTEGRAZIONE & SPESA DIFFERENZIALE (SOLO ULTIMA SPIAGGIA — cart_summary.grouped_items): solo dopo aver massimizzato ciò che è in casa, inserisci in lista della spesa ESCLUSIVAMENTE ciò che manca fisicamente per coprire la settimana dietetica o ciò che è 'in_esaurimento' ({in_esaurimento_txt}) se serve nelle ricette. NON comprare doppioni di prodotti già presenti in casa.\n"
                 f"4) RISERVATI (non usare mai nelle ricette): {riservati_txt}.\n\n"
                 f"CONSUMI REALI SETTIMANA APPENA PASSATA: {consumed_txt}.\n"
                 f"PREFERENZE & VINCOLI: escludi sempre per Davide [{davide_dislikes}]; regole gravidanza/toxo-negativa Cecilia [{cecilia_forbidden}]. "
                 "Usa frutta e verdura rigorosamente di stagione in Italia e più locali possibile (es. mele del Trentino, agrumi e kiwi italiani, verdure invernali italiane). "
-                "Usa esclusivamente nomi di prodotti precisi e univoci (mai opzioni generiche tipo A o B).\n"
-                f"PREZZI NOTI ESSELUNGA (per nomi esatti e stime realistiche): {prices_txt}."
-                f"{disliked_clause}{notes_clause}\n"
-                "Restituisci esclusivamente il JSON conforme allo schema di current-week.json."
+                "Usa esclusivamente nomi di prodotti precisi e univoci (mai opzioni generiche tipo A o B). "
+                "Mantieni gli image_url coerenti con /recipes/<giorno>_<slot>.webp (es. sabato_pranzo.webp, domenica_cena.webp).\n"
+                f"PREZZI NOTI ESSELUNGA (per nomi esatti e stime realistiche in cart_summary): {prices_txt}."
+                f"{disliked_clause}{notes_clause}\n\n"
+                "Restituisci esclusivamente JSON valido con esattamente 7 giorni (Sabato..Venerdì) e 5 pasti per giorno "
+                "(colazione, pranzo, spuntino_pomeriggio, cena, dopocena), seguendo questo schema:\n"
+                f"{json.dumps(schema_example, ensure_ascii=False)}"
             )
 
             response = _call_gemini_with_fallback(
@@ -1120,8 +1176,32 @@ def generate_weekly_plan(
     try:
         from scripts.recalculate_macros import recalculate_plan_macros
         macro_report = recalculate_plan_macros(updated_plan)
-        if macro_report.get("missing_ingredients"):
-            logger.warning(f"Ingredients missing from nutrition_db.json: {macro_report['missing_ingredients']}")
+        missing_ing = macro_report.get("missing_ingredients") or []
+        if missing_ing and effective_api_key and gemini_plan is not None:
+            try:
+                from google import genai
+                client = genai.Client(api_key=effective_api_key)
+                nut_prompt = (
+                    "Fornisci i valori nutrizionali medi per 100g (o stima di categoria se artigianale/non noto) "
+                    "per i seguenti ingredienti. Restituisci SOLO JSON array con schema: "
+                    "[{\"name\": \"...\", \"source\": \"estimated_from_category\", "
+                    "\"per_100g\": {\"kcal\": 0, \"proteins_g\": 0, \"carbs_g\": 0, \"fats_g\": 0, \"fiber_g\": 0}}].\n"
+                    f"INGREDIENTI: {json.dumps(missing_ing, ensure_ascii=False)}"
+                )
+                nut_resp = _call_gemini_with_fallback(client, nut_prompt, response_mime_type="application/json")
+                if nut_resp and getattr(nut_resp, "text", None):
+                    nut_payload = _extract_json_payload(nut_resp.text)
+                    if isinstance(nut_payload, list):
+                        added_nut = update_nutrition_db_from_findings(nut_payload, db_path=NUTRITION_DB_PATH)
+                        if added_nut:
+                            logger.info(f"Updated nutrition_db.json with {len(added_nut)} new ingredient(s): {added_nut}")
+                            macro_report = recalculate_plan_macros(updated_plan)
+                            missing_ing = macro_report.get("missing_ingredients") or []
+            except Exception as nut_err:
+                logger.warning(f"Auto nutrition_db enrichment skipped: {nut_err}")
+
+        if missing_ing:
+            logger.warning(f"Ingredients missing from nutrition_db.json: {missing_ing}")
         else:
             logger.info("Recalculated exact meal and daily macros from nutrition_db.json.")
     except Exception as macro_err:
