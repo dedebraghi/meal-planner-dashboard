@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-04T13:45:35.470Z",
+  "last_updated": "2026-12-04T13:45:51.285Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -346,6 +346,14 @@
       "title": "Torta cremosa allo yogurt al forno e latte parzialmente scremato",
       "text": "Torta è finita",
       "updated_at": "2026-12-04T13:45:29.559Z"
+    },
+    "2026-12-04::venerdi-spuntino": {
+      "meal_id": "venerdi-spuntino",
+      "date": "2026-12-04",
+      "meal_type": "spuntino_pomeriggio",
+      "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold",
+      "text": "No ricotta fuori dai pasti a meno che non sia con lo zucchero o il cacao",
+      "updated_at": "2026-12-04T13:45:51.285Z"
     }
   }
 }
