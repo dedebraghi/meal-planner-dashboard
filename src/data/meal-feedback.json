@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-04T13:45:21.866Z",
+  "last_updated": "2026-12-04T13:45:29.559Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -322,6 +322,14 @@
       "title": "Mela Fuji Naturama e cioccolato fondente extra Esselunga",
       "text": "Sostituito mela con mandarino",
       "updated_at": "2026-12-03T20:10:22.008Z"
+    },
+    "2026-12-04::venerdi-colazione": {
+      "meal_id": "venerdi-colazione",
+      "date": "2026-12-04",
+      "meal_type": "colazione",
+      "title": "Torta cremosa allo yogurt al forno e latte parzialmente scremato",
+      "text": "Torta è finita",
+      "updated_at": "2026-12-04T13:45:29.559Z"
     }
   }
 }
