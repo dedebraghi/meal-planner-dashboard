@@ -1,12 +1,28 @@
 {
-  "last_updated": "2026-12-04T14:32:00Z",
-  "last_source": "Analisi manuale completa 73 foto Dispensa/Frigo/Freezer (04/12/2026)",
+  "last_updated": "2026-12-04T15:08:00Z",
+  "last_source": "Analisi manuale completa 74 foto Dispensa/Frigo/Freezer (04/12/2026)",
   "pending_deliveries": [],
   "sections": [
     {
       "id": "frigorifero",
       "label": "Frigorifero",
       "items": [
+        {
+          "name": "Caseificio Pugliese Ricotta Fresca",
+          "qty": "220 g (1 vaschetta)",
+          "status": "da_smaltire",
+          "notes": "Usare a pranzo/cena o con cacao/zucchero (no spuntino da sola)"
+        },
+        {
+          "name": "Grana Padano / Parmigiano Reggiano DOP",
+          "qty": "~450-550 g (2 pezzi: ~200 g in busta + ~300 g in pellicola)",
+          "status": "disponibile"
+        },
+        {
+          "name": "Composta / frutta cotta in vaschetta trasparente",
+          "qty": "~50% vaschetta",
+          "status": "da_smaltire"
+        },
         {
           "name": "Esselunga Insalatina di Verze (200 g)",
           "qty": "~100-120 g (aperta con clip)",
@@ -119,6 +135,26 @@
         {
           "name": "Capperi Coop in aceto di vino",
           "qty": "~35-45 g sgocciolato (vaso 110 g, ~30-40%)",
+          "status": "disponibile"
+        },
+        {
+          "name": "Cirio Steam Cooked Sweet Corn (Mais dolce)",
+          "qty": "1 lattina (~140-160 g sgocciolato)",
+          "status": "disponibile"
+        },
+        {
+          "name": "Freshona Cetriolini all'aceto di vino",
+          "qty": "~80-100 g sgocciolato (vaso 545 g, ~25-30%)",
+          "status": "disponibile"
+        },
+        {
+          "name": "Maille Senape all'Antica (à l'Ancienne)",
+          "qty": "~25-30% vasetto vetro",
+          "status": "disponibile"
+        },
+        {
+          "name": "La Cremonese Mostarda Classica Cremonese",
+          "qty": "~80-90% vasetto",
           "status": "disponibile"
         },
         {

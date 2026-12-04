@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-04T14:35:00Z",
+  "last_updated": "2026-12-04T15:08:00Z",
   "description": "Database nutrizionale incrementale per 100g/100ml di prodotto. Prodotti confezionati da etichetta ufficiale (foto/web); freschi da tabelle CREA; prodotti artigianali/senza etichetta stimati da categoria.",
   "unit_equivalents_g": {
     "uova": 60,
@@ -66,7 +66,7 @@
       "label": "Caseificio Pugliese Ricotta Fresca",
       "source": "label_official",
       "per_100g": { "kcal": 146, "proteins_g": 9.0, "carbs_g": 3.5, "fats_g": 11.0, "fiber_g": 0.0 },
-      "aliases": ["Caseificio Pugliese Ricotta Fresca 220 g"]
+      "aliases": ["Caseificio Pugliese Ricotta Fresca 220 g", "Caseificio Pugliese Ricotta Fresca"]
     },
     "esselunga pane morbido ai 6 cereali": {
       "label": "Esselunga Pane Morbido / Pan Bauletto EVO & Cereali",
@@ -168,7 +168,31 @@
       "label": "Grana Padano DOP",
       "source": "crea_standard",
       "per_100g": { "kcal": 398, "proteins_g": 33.0, "carbs_g": 0.0, "fats_g": 29.0, "fiber_g": 0.0 },
-      "aliases": ["Grana Padano"]
+      "aliases": ["Grana Padano", "Grana Padano / Parmigiano Reggiano DOP"]
+    },
+    "cirio mais dolce": {
+      "label": "Cirio Mais Dolce Cotto a Vapore",
+      "source": "label_official",
+      "per_100g": { "kcal": 76, "proteins_g": 2.8, "carbs_g": 10.5, "fats_g": 1.7, "fiber_g": 3.7 },
+      "aliases": ["Cirio Steam Cooked Sweet Corn (Mais dolce)"]
+    },
+    "freshona cetriolini": {
+      "label": "Freshona Cetriolini all'Aceto di Vino (sgocciolati)",
+      "source": "label_official",
+      "per_100g": { "kcal": 17, "proteins_g": 0.4, "carbs_g": 3.0, "fats_g": 0.1, "fiber_g": 0.8 },
+      "aliases": ["Freshona Cetriolini all'aceto di vino"]
+    },
+    "maille senape all antica": {
+      "label": "Maille Senape à l'Ancienne",
+      "source": "label_official",
+      "per_100g": { "kcal": 158, "proteins_g": 6.9, "carbs_g": 6.5, "fats_g": 9.3, "fiber_g": 2.0 },
+      "aliases": ["Maille Senape all'Antica (à l'Ancienne)"]
+    },
+    "la cremonese mostarda classica": {
+      "label": "La Cremonese Mostarda Classica Cremonese",
+      "source": "label_official",
+      "per_100g": { "kcal": 281, "proteins_g": 0.0, "carbs_g": 70.0, "fats_g": 0.0, "fiber_g": 0.7 },
+      "aliases": ["La Cremonese Mostarda Classica Cremonese"]
     },
     "burro": {
       "label": "Burro Creme del Latte",
