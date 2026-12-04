@@ -1,4 +1,517 @@
 {
-  "last_checked": null,
-  "processed_photos": {}
+  "last_checked": "2026-12-04T14:34:23Z",
+  "latest_photo_mtime": "2026-12-04T14:22:43Z",
+  "processed_photos": {
+    "420400bf5a100ae0a9330608df02c6d8130647698da2b5c4cb02136015290531": {
+      "filename": "PXL_20261204_135808284.MP.jpg",
+      "size_bytes": 3148832,
+      "file_mtime": "2026-12-04T14:11:48Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "04035c4d9e343c3ba542445cb108a4bd35a6c18513006beb34548771037db0cb": {
+      "filename": "PXL_20261204_135813039.MP.jpg",
+      "size_bytes": 3179103,
+      "file_mtime": "2026-12-04T14:11:48Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "e66c117012a0adf5a839919cd79d01bafc0d1b0f100b2e1ee9cee1466e4a4d3f": {
+      "filename": "PXL_20261204_135820919.MP.jpg",
+      "size_bytes": 2649577,
+      "file_mtime": "2026-12-04T14:11:48Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "49ec9db38ebbe82535b3ccd558ffd145f96c2fd437b1c9cc2274106e227545dd": {
+      "filename": "PXL_20261204_135834073.MP.jpg",
+      "size_bytes": 3307304,
+      "file_mtime": "2026-12-04T14:11:48Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "b4cac05f50cf4ff6ca2766851e1008b606059c131af00cf70b43faad257e92b0": {
+      "filename": "PXL_20261204_135836928.MP.jpg",
+      "size_bytes": 3403000,
+      "file_mtime": "2026-12-04T14:11:47Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "6e8860dc214e9b0900ed9975fc80caf592d35d51b838b03ba337a0ff490742ec": {
+      "filename": "PXL_20261204_135842233.MP.jpg",
+      "size_bytes": 4587018,
+      "file_mtime": "2026-12-04T14:11:47Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "ec44fd46937473898358593b77c930378e9258e8ba1984664d44677df208abef": {
+      "filename": "PXL_20261204_135844836.MP.jpg",
+      "size_bytes": 2999225,
+      "file_mtime": "2026-12-04T14:11:47Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "f1c7d86926141b86ff660440229e750cedea9d4b434204208dae055e25f8a6ef": {
+      "filename": "PXL_20261204_135851429.MP.jpg",
+      "size_bytes": 4000441,
+      "file_mtime": "2026-12-04T14:11:46Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "4b186a9ccdf31369f790a781f09f4a74522eab7fde4e2c68343065a80e949941": {
+      "filename": "PXL_20261204_135856802.MP.jpg",
+      "size_bytes": 2926831,
+      "file_mtime": "2026-12-04T14:11:45Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "573aebd4edca71a991a6e4d4a09f04168ebc62e08aa89886d9bf673c0c77c3b7": {
+      "filename": "PXL_20261204_135900667.MP.jpg",
+      "size_bytes": 2537820,
+      "file_mtime": "2026-12-04T14:11:45Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "20c527573630f2f8c731f382c6371927bbe23fc37e60f8d1764df69fcabb56a6": {
+      "filename": "PXL_20261204_135908649.MP.jpg",
+      "size_bytes": 4103198,
+      "file_mtime": "2026-12-04T14:11:45Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "4ae0a528eb1e78920ae7dd1e32d30f6a97cc8df1b706ec8d15ae0d8fb859c88e": {
+      "filename": "PXL_20261204_135915240.MP.jpg",
+      "size_bytes": 2857221,
+      "file_mtime": "2026-12-04T14:11:45Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "02925d46eb6c768c633c891a1c827f6e41c426207364f2d80341aeea3d863f24": {
+      "filename": "PXL_20261204_135924541.MP.jpg",
+      "size_bytes": 4065194,
+      "file_mtime": "2026-12-04T14:11:45Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "6088b703b119f73e6898a1f3440fbd92eb1a6c85d7ba0e7455ffdf893b9726b2": {
+      "filename": "PXL_20261204_135932115.MP.jpg",
+      "size_bytes": 4035767,
+      "file_mtime": "2026-12-04T14:11:44Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "3b90d81a431e9bb7e95656ec7057fe8523aa6e21fe4d632dbc782c62330a6280": {
+      "filename": "PXL_20261204_135941232.MP.jpg",
+      "size_bytes": 3050525,
+      "file_mtime": "2026-12-04T14:11:44Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "bdb909eaaa4c9f6fcaa204184793b97af61434879b7552df6c6b541dbe641a91": {
+      "filename": "PXL_20261204_135947430.MP.jpg",
+      "size_bytes": 2733273,
+      "file_mtime": "2026-12-04T14:11:44Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "1f5ac5f469d7b757857988f9ebd2e579eea2f3643758b41681f13762a1a1fca1": {
+      "filename": "PXL_20261204_140001293.MP.jpg",
+      "size_bytes": 4156481,
+      "file_mtime": "2026-12-04T14:11:43Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "b08df5a9cf4909eacac39feb3b545a5d9b2e0354c1313757a457fdfd779a20db": {
+      "filename": "PXL_20261204_140007371.MP.jpg",
+      "size_bytes": 3667577,
+      "file_mtime": "2026-12-04T14:11:43Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "fd7a1c80c4fe0fdf73594640e2511259373a20cf4d48bcc5cafd408da0c249a1": {
+      "filename": "PXL_20261204_140014093.MP.jpg",
+      "size_bytes": 3780707,
+      "file_mtime": "2026-12-04T14:11:43Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "85131f50154b530e8432ee1ce23728df07689aeda517c8bb1868089a10a3d428": {
+      "filename": "PXL_20261204_140017959.MP.jpg",
+      "size_bytes": 3005067,
+      "file_mtime": "2026-12-04T14:11:43Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "bb6793fced7115bbcf39902e0135eb55a43cb900714b177160e43117d64ecb3a": {
+      "filename": "PXL_20261204_140023849.MP.jpg",
+      "size_bytes": 3127994,
+      "file_mtime": "2026-12-04T14:11:42Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "755b9ccea932a65f32961acfd9f3330940ecb511c2f0ea2340f3cb38e5ae9aec": {
+      "filename": "PXL_20261204_140030898.MP.jpg",
+      "size_bytes": 3351786,
+      "file_mtime": "2026-12-04T14:11:42Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "3df9fbbf26c654d1069af9f669820f303927c0203549f2f0291b3659cbc14e7d": {
+      "filename": "PXL_20261204_140049723.MP.jpg",
+      "size_bytes": 2808868,
+      "file_mtime": "2026-12-04T14:11:42Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "3b93bdff3816548b64cd144ac942e8c4c69fe168243082420c8e30aaddd03cf3": {
+      "filename": "PXL_20261204_140053301.MP.jpg",
+      "size_bytes": 3273377,
+      "file_mtime": "2026-12-04T14:11:42Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "69677134683e221c3c6d3b17265cbb819b2ed151595dd114ca29749a0988cbdd": {
+      "filename": "PXL_20261204_140057038.MP.jpg",
+      "size_bytes": 3202095,
+      "file_mtime": "2026-12-04T14:11:42Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "6657a00f6cc269b8d5b7577e4c16ebe209e2271cd715575a0d61dfab2b8b0e9c": {
+      "filename": "PXL_20261204_140101604.MP.jpg",
+      "size_bytes": 4085854,
+      "file_mtime": "2026-12-04T14:11:41Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "1f605f9bf46191f1ba30dac6b002dae303888333103598da174d84dcb322809f": {
+      "filename": "PXL_20261204_140121437.MP.jpg",
+      "size_bytes": 3922974,
+      "file_mtime": "2026-12-04T14:11:41Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "09d8789150aaca6abc3c3e48e3373891abbc2ceff73272b4b38a5b5edbe7a4fc": {
+      "filename": "PXL_20261204_140131698.MP.jpg",
+      "size_bytes": 3326288,
+      "file_mtime": "2026-12-04T14:11:41Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "10f96599da86a8b1d3df11a2d90cf6bcd7e0d5cba1a9b9f88b6286328e621db6": {
+      "filename": "PXL_20261204_140135336.MP.jpg",
+      "size_bytes": 4708702,
+      "file_mtime": "2026-12-04T14:11:41Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "3be8e5e9253a75e0d2d88bc67cc29f07097feb8d7f1e0384af18929f73e348da": {
+      "filename": "PXL_20261204_140141684.MP.jpg",
+      "size_bytes": 2942181,
+      "file_mtime": "2026-12-04T14:11:40Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "a5989362cb93a870181a8cedd3e609ea4db88238e47de149d82119212f62977d": {
+      "filename": "PXL_20261204_140147151.MP.jpg",
+      "size_bytes": 3342401,
+      "file_mtime": "2026-12-04T14:11:40Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "2d9f9a22da16f348762b338964b43601b93594207e62dd8aa7d3cc4efe886c94": {
+      "filename": "PXL_20261204_140307727.MP.jpg",
+      "size_bytes": 4493807,
+      "file_mtime": "2026-12-04T14:11:40Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "a99926b3f5d96224a11e4bb8671b25bbc5d04b9ab09d80a9eb2c05f211de9375": {
+      "filename": "PXL_20261204_140321908.MP.jpg",
+      "size_bytes": 5489545,
+      "file_mtime": "2026-12-04T14:11:37Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "886d0b4f01f108fe7235445612f917499c18759eee1fedef47abb8e533765721": {
+      "filename": "PXL_20261204_140326373.MP.jpg",
+      "size_bytes": 4802690,
+      "file_mtime": "2026-12-04T14:11:37Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "584b1af0b15cdb77121b419e4adde0766e662b621b79beae29795551af74e317": {
+      "filename": "PXL_20261204_140331080.MP.jpg",
+      "size_bytes": 2726315,
+      "file_mtime": "2026-12-04T14:11:36Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "6aea209c22684473a1c336b623c33aec9332e36e97d57059c8652c1cb1797e1c": {
+      "filename": "PXL_20261204_140335582.MP.jpg",
+      "size_bytes": 2657770,
+      "file_mtime": "2026-12-04T14:11:36Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "856f09817e67155040cc067d3af4a49647d15759161515a4ae196a12e522ccbe": {
+      "filename": "PXL_20261204_140337198.MP.jpg",
+      "size_bytes": 2735929,
+      "file_mtime": "2026-12-04T14:11:36Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "af6e29085cec454868dc8a6b974f2e8e0e3b8ceb2ba78a9dc48979ab04e9c5a9": {
+      "filename": "PXL_20261204_140341475.MP.jpg",
+      "size_bytes": 2247307,
+      "file_mtime": "2026-12-04T14:11:36Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "25ec0d0d0dc387aefdd96b7d97166ef587e9e66ed819b1f3906347e3e886666b": {
+      "filename": "PXL_20261204_140344020.MP.jpg",
+      "size_bytes": 2995466,
+      "file_mtime": "2026-12-04T14:11:36Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "9f5b90f40da302bf8dab19a70be2e1fa91e48a289f2f308dc93da845991a052a": {
+      "filename": "PXL_20261204_140346976.MP.jpg",
+      "size_bytes": 4351861,
+      "file_mtime": "2026-12-04T14:11:35Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "fdc8f7987c5486973eba47620465c7078edfc97d5074d361c8845281f9dbbfe5": {
+      "filename": "PXL_20261204_140356794.MP.jpg",
+      "size_bytes": 4972979,
+      "file_mtime": "2026-12-04T14:11:35Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "96a81b87c6cbbefb06823b4ed82451ffe36e5a0a45e62322781932a78ae71f7d": {
+      "filename": "PXL_20261204_140402339.MP.jpg",
+      "size_bytes": 3521696,
+      "file_mtime": "2026-12-04T14:11:35Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "326b5dbc49f822d96d6d48be43a17174f4b198e743245756b2675aaf68559393": {
+      "filename": "PXL_20261204_140426827.MP.jpg",
+      "size_bytes": 3458505,
+      "file_mtime": "2026-12-04T14:11:35Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "86c90da284976d49711942dffc4eb91ed0b3eaba1768d261500063414990e684": {
+      "filename": "PXL_20261204_140443470.MP.jpg",
+      "size_bytes": 3048798,
+      "file_mtime": "2026-12-04T14:11:35Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "c57289ef20c45baed325b423ecd87b59f1d98241255cbd6fda2f404aff9e4b12": {
+      "filename": "PXL_20261204_140447871.MP.jpg",
+      "size_bytes": 4001869,
+      "file_mtime": "2026-12-04T14:11:34Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "e3eb87e21a55e2b4a13d1983f7e9cb3edd08428b28e338e7a5d4837cd11d860a": {
+      "filename": "PXL_20261204_140455071.MP.jpg",
+      "size_bytes": 3773874,
+      "file_mtime": "2026-12-04T14:11:34Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "2f5d7ca0f0d5999e624bc939b9b3ae033cf5cded4d2de7fb59702ad6ab6acbae": {
+      "filename": "PXL_20261204_140503888.MP.jpg",
+      "size_bytes": 3684409,
+      "file_mtime": "2026-12-04T14:11:34Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "493a5f261f3e77417050f07bbae6ab6f2121ddafb74c0efed2c3cb5f4bff4c62": {
+      "filename": "PXL_20261204_140510030.MP.jpg",
+      "size_bytes": 3051525,
+      "file_mtime": "2026-12-04T14:11:34Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "e4d8820a08d7e601430fb1d1ce9444c41ab3b825ae76db412f8025c98589d253": {
+      "filename": "PXL_20261204_140524901.MP.jpg",
+      "size_bytes": 4282874,
+      "file_mtime": "2026-12-04T14:11:34Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "ff695396d77732c6eb509a3f0070e81d746cbd773108da028fce01aa8cf99c3c": {
+      "filename": "PXL_20261204_140538194.MP.jpg",
+      "size_bytes": 3079706,
+      "file_mtime": "2026-12-04T14:11:33Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "ea014d2ef918d08c2c9df7c3752b5bfd8078973903d161e809141bc512473bb8": {
+      "filename": "PXL_20261204_140606433.MP.jpg",
+      "size_bytes": 3041069,
+      "file_mtime": "2026-12-04T14:11:33Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "52db9e95898c366252bc96cb6ed426cc8b2b5ab083159d39ff37a7aa6017e4c7": {
+      "filename": "PXL_20261204_140610046.MP.jpg",
+      "size_bytes": 3131394,
+      "file_mtime": "2026-12-04T14:11:33Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "44e1606d58a174424f3f87abc6dc102459f0fa437b3cf61a80ef67891a2bad5d": {
+      "filename": "PXL_20261204_140616035.MP.jpg",
+      "size_bytes": 3392168,
+      "file_mtime": "2026-12-04T14:11:32Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "dd5b4a6598ac53140aaacf6251d1bea297a21b23c57f356ea4fa5c0cbbeecb5c": {
+      "filename": "PXL_20261204_140623048.MP.jpg",
+      "size_bytes": 3566169,
+      "file_mtime": "2026-12-04T14:11:32Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "aa5efc4a7a2666f29b632e21f389c622f15c4cad0ac46f3fde58ef53675cc184": {
+      "filename": "PXL_20261204_140642709.MP.jpg",
+      "size_bytes": 3475839,
+      "file_mtime": "2026-12-04T14:11:32Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "1b808e0c928d69dfb8baac9a4cb3e15762fb9d9e3eeadb5af5c691234951beb3": {
+      "filename": "PXL_20261204_140656255.MP.jpg",
+      "size_bytes": 3095415,
+      "file_mtime": "2026-12-04T14:11:32Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "30a8346586cd43b4ffa66428532498804f7c7cb09771fc49c9864f310990de79": {
+      "filename": "PXL_20261204_140710870.MP.jpg",
+      "size_bytes": 4031178,
+      "file_mtime": "2026-12-04T14:11:32Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "2d9c57c7c83a128499a77c49a33b0496e92ac3eae5aa9610e7c1184296600eae": {
+      "filename": "PXL_20261204_140718832.MP.jpg",
+      "size_bytes": 2819278,
+      "file_mtime": "2026-12-04T14:11:31Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "f8699034a92627cd59f6c1dd9fb451974c2137d0dc5b508597cc92eface19bcd": {
+      "filename": "PXL_20261204_140725571.MP.jpg",
+      "size_bytes": 2176258,
+      "file_mtime": "2026-12-04T14:11:31Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "b5263fe86718a5d37c376b30e72f431cdf4f5b93c5f73bfa79d6888ec7dd0285": {
+      "filename": "PXL_20261204_140739488.MP.jpg",
+      "size_bytes": 3166900,
+      "file_mtime": "2026-12-04T14:11:31Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "c6e3473d79df45dfc187346dbf232d45672e12e8cbabe8ef83b1212a6fa82fe4": {
+      "filename": "PXL_20261204_140816601.MP.jpg",
+      "size_bytes": 3160789,
+      "file_mtime": "2026-12-04T14:11:30Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "4e1854732b5290dc7854dca39a6f461695530bc773d9f2e3b7dcba6891de56eb": {
+      "filename": "PXL_20261204_140823572.MP.jpg",
+      "size_bytes": 3968942,
+      "file_mtime": "2026-12-04T14:11:30Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "831174ac3ef1e0b1486ada7530e58e69b839a6145b5cc260b9bc2da776f3a34b": {
+      "filename": "PXL_20261204_140829716.MP.jpg",
+      "size_bytes": 3099329,
+      "file_mtime": "2026-12-04T14:11:29Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "b02280a230725a17b17a462bdd6f8560829c6dfec5dae1f531779a8ebf28b854": {
+      "filename": "PXL_20261204_140906371.MP.jpg",
+      "size_bytes": 3707758,
+      "file_mtime": "2026-12-04T14:11:29Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "aea9627ddca85e10c7dbb86c89b64854fb41f71c04b0c44870561b83844d3081": {
+      "filename": "PXL_20261204_140914060.MP.jpg",
+      "size_bytes": 3759221,
+      "file_mtime": "2026-12-04T14:11:28Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "8a87e8f61ed2b8e7f66a5d659ec03fc0012f690b69632082408710a2c943a8de": {
+      "filename": "PXL_20261204_140925431.MP.jpg",
+      "size_bytes": 4204481,
+      "file_mtime": "2026-12-04T14:11:28Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "92d6a40d8d16ab899345bf42417f0d32418aa99fe848e6340e3379ed7a1ced48": {
+      "filename": "PXL_20261204_140935215.MP.jpg",
+      "size_bytes": 3595832,
+      "file_mtime": "2026-12-04T14:11:28Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "db64c58d7658760cd0bb8dff96b881fd90e228ce18f028c4e811719cd732940d": {
+      "filename": "PXL_20261204_140940594.MP.jpg",
+      "size_bytes": 3089122,
+      "file_mtime": "2026-12-04T14:11:27Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "f2346a641434342334a297d0d85c30c4fbaab6d5154dc3f64a34b713f077cbc0": {
+      "filename": "PXL_20261204_140946367.MP.jpg",
+      "size_bytes": 2829262,
+      "file_mtime": "2026-12-04T14:11:27Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "564d7e24ebd98152ae4667f9bc700fad5277d7de9c0e8a15e9fa4b676a22b9c0": {
+      "filename": "PXL_20261204_140956659.MP.jpg",
+      "size_bytes": 2816322,
+      "file_mtime": "2026-12-04T14:11:27Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "f4f24e0ed97505c9d79ca92064318916a1289e54acb2a3368e6ab31c24276583": {
+      "filename": "PXL_20261204_141010091.MP.jpg",
+      "size_bytes": 4402960,
+      "file_mtime": "2026-12-04T14:11:27Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "8da02997a22267f45255e595d13fe1d13548e4abae08d4d6023eaf09bf55dde2": {
+      "filename": "PXL_20261204_141018847.MP.jpg",
+      "size_bytes": 2830655,
+      "file_mtime": "2026-12-04T14:11:26Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    },
+    "44b4c5ec8c7150817d137e70c2e0ce837b9028a7ede734edb458929d48412aee": {
+      "filename": "PXL_20261204_142234434.MP.jpg",
+      "size_bytes": 4983872,
+      "file_mtime": "2026-12-04T14:22:43Z",
+      "processed_at": "2026-12-04T14:34:23Z",
+      "source": "manual_full_73_photos_audit"
+    }
+  }
 }

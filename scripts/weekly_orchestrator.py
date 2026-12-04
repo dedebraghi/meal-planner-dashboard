@@ -52,6 +52,7 @@ MEAL_FEEDBACK_PATH = DATA_DIR / "meal-feedback.json"
 INVENTORY_PATH = DATA_DIR / "inventory.json"
 PREFERENCES_PATH = DATA_DIR / "preferences.json"
 CATALOG_PRICES_PATH = DATA_DIR / "esselunga_catalog_prices.json"
+NUTRITION_DB_PATH = DATA_DIR / "nutrition_db.json"
 DISPENSA_SYNC_STATE_PATH = DATA_DIR / "dispensa_sync_state.json"
 DEFAULT_DISPENSA_DIR = Path(r"G:\Il mio Drive\Assistente Personale\File utili per Jarvis\Dispensa")
 SUPPORTED_PHOTO_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
@@ -339,6 +340,7 @@ def load_dispensa_sync_state(
         processed = {}
     return {
         "last_checked": data.get("last_checked"),
+        "latest_photo_mtime": data.get("latest_photo_mtime"),
         "processed_photos": processed,
     }
 
@@ -369,12 +371,13 @@ def scan_dispensa_photos(
     dispensa_dir: Path = DEFAULT_DISPENSA_DIR,
     state_path: Path = DISPENSA_SYNC_STATE_PATH,
 ) -> List[Dict[str, Any]]:
-    """Returns metadata for Dispensa photos whose SHA-256 has not been processed yet."""
+    """Returns metadata for Dispensa photos newer than latest_photo_mtime whose SHA-256 is unprocessed."""
     if not dispensa_dir.exists() or not dispensa_dir.is_dir():
         return []
 
     state = load_dispensa_sync_state(state_path)
     processed = state.get("processed_photos", {})
+    latest_mtime = state.get("latest_photo_mtime")
 
     new_photos: List[Dict[str, Any]] = []
     for entry in sorted(dispensa_dir.iterdir(), key=lambda p: p.name.lower()):
@@ -384,6 +387,10 @@ def scan_dispensa_photos(
             continue
         if entry.suffix.lower() not in SUPPORTED_PHOTO_EXTENSIONS:
             continue
+        stat = entry.stat()
+        mtime_iso = datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if latest_mtime and mtime_iso <= str(latest_mtime):
+            continue
         sha = compute_file_sha256(entry)
         if sha in processed:
             continue
@@ -392,7 +399,8 @@ def scan_dispensa_photos(
                 "path": entry,
                 "filename": entry.name,
                 "sha256": sha,
-                "size_bytes": entry.stat().st_size,
+                "size_bytes": stat.st_size,
+                "file_mtime": mtime_iso,
             }
         )
     return new_photos
@@ -507,9 +515,100 @@ def merge_photo_findings_into_inventory(
             target_sec["items"].append(new_entry)
             added_names.append(item_name)
 
+    # Remove items missing from new photos (foto = verità attuale)
+    removed_raw = findings.get("removed_items", []) or []
+    food_sections = {"frigorifero", "freezer", "dispensa"}
+    for rem in removed_raw:
+        if isinstance(rem, str):
+            rem_norm = _norm(rem)
+            target_secs = food_sections
+        elif isinstance(rem, dict):
+            rem_norm = _norm(rem.get("name") or rem.get("existing_name"))
+            sec_override = str(rem.get("section_id") or "").strip()
+            target_secs = {sec_override} if sec_override else food_sections
+        else:
+            continue
+        if not rem_norm:
+            continue
+        for sec in sections:
+            if sec.get("id") not in target_secs:
+                continue
+            sec["items"] = [
+                item for item in sec.get("items", [])
+                if _norm(item.get("name")) != rem_norm
+            ]
+
     updated_inv["last_updated"] = now_iso
     updated_inv["last_source"] = source_label
     return updated_inv, added_names, updated_names
+
+
+def update_nutrition_db_from_findings(
+    nutrition_findings: List[Dict[str, Any]],
+    db_path: Path = NUTRITION_DB_PATH,
+    now_iso: Optional[str] = None,
+) -> List[str]:
+    """Updates nutrition_db.json with label-read or category-estimated values from photo/plan analysis."""
+    if not nutrition_findings:
+        return []
+    db = _load_json_dict(db_path)
+    if not db:
+        db = {
+            "schema_version": 1,
+            "last_updated": now_iso or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "description": "Database nutrizionale incrementale per 100g/100ml di prodotto.",
+            "unit_equivalents_g": {},
+            "items": {},
+        }
+    items = db.setdefault("items", {})
+    added_or_updated: List[str] = []
+
+    for entry in nutrition_findings:
+        if not isinstance(entry, dict):
+            continue
+        label = str(entry.get("label") or entry.get("name") or "").strip()
+        per100 = entry.get("per_100g")
+        if not label or not isinstance(per100, dict):
+            continue
+        key = str(entry.get("key") or label).strip().lower()
+        try:
+            kcal = float(per100.get("kcal", 0))
+            prot = float(per100.get("proteins_g", 0))
+            carbs = float(per100.get("carbs_g", 0))
+            fats = float(per100.get("fats_g", 0))
+            fiber = float(per100.get("fiber_g", 0))
+        except (TypeError, ValueError):
+            continue
+        source = str(entry.get("source") or "estimated_from_category").strip()
+        aliases = [str(a).strip() for a in (entry.get("aliases") or [label]) if str(a).strip()]
+        existing = items.get(key)
+        if existing and existing.get("source") == "label_official" and source != "label_official":
+            # Do not overwrite official label data with an estimate
+            for alias in aliases:
+                if alias not in existing.setdefault("aliases", []):
+                    existing["aliases"].append(alias)
+            continue
+        items[key] = {
+            "label": label,
+            "source": source,
+            "per_100g": {
+                "kcal": int(round(kcal)) if kcal.is_integer() else round(kcal, 1),
+                "proteins_g": round(prot, 1),
+                "carbs_g": round(carbs, 1),
+                "fats_g": round(fats, 1),
+                "fiber_g": round(fiber, 1),
+            },
+            "aliases": aliases,
+        }
+        added_or_updated.append(label)
+
+    if added_or_updated:
+        db["last_updated"] = now_iso or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(db_path, "w", encoding="utf-8") as f:
+            json.dump(db, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+    return added_or_updated
 
 
 def sync_dispensa_from_photos(
@@ -568,16 +667,24 @@ def sync_dispensa_from_photos(
         vision_prompt = (
             "Analizza le nuove foto della dispensa/frigo/freezer allegate e confrontale con "
             "l'inventario attuale qui sotto (src/data/inventory.json). "
+            "REGOLA DI PRECEDENZA ASSOLUTA: le foto nuove rappresentano la realtà attuale e hanno sempre "
+            "precedenza rispetto ai dati scritti nello storico. Stima le quantità rimanenti visibili, "
+            "identifica marca/prodotto/formato precisi e segnalane lo stato. "
             "Distingui con precisione tra: "
             "1) 'already_present': prodotti nelle foto che corrispondono già a voci esistenti in inventory.json senza variazioni rilevanti; "
-            "2) 'updated_items': prodotti già presenti in inventory.json la cui quantità o freschezza è cambiata nelle foto (es. stato da_smaltire/in_esaurimento/disponibile); "
-            "3) 'added_items': prodotti visibili nelle foto che NON erano presenti in inventory.json e vanno aggiunti. "
+            "2) 'updated_items': prodotti già presenti in inventory.json la cui quantità o freschezza è cambiata nelle foto (es. da_smaltire, in_esaurimento, disponibile); "
+            "3) 'added_items': prodotti visibili nelle foto che NON erano presenti in inventory.json e vanno aggiunti; "
+            "4) 'removed_items': nomi esatti di prodotti di Frigorifero, Freezer o Dispensa presenti in inventory.json "
+            "che NON compaiono nelle foto delle rispettive aree (assenza nelle foto nuove = prodotto finito/assente); "
+            "5) 'nutrition_findings': eventuali tabelle nutrizionali per 100g/100ml leggibili sulle confezioni fotografate. "
             "Usa ESCLUSIVAMENTE questi section_id: 'frigorifero', 'freezer', 'dispensa', 'casa_detersivi', 'riservati'. "
             "Usa ESCLUSIVAMENTE questi status: 'disponibile', 'da_smaltire', 'in_esaurimento', 'riservato'. "
             "Restituisci SOLO JSON valido con schema: "
             "{\"already_present\": [\"...\"], "
             "\"updated_items\": [{\"existing_name\": \"...\", \"section_id\": \"...\", \"qty\": \"...\", \"status\": \"...\", \"notes\": \"...\"}], "
-            "\"added_items\": [{\"name\": \"...\", \"section_id\": \"...\", \"qty\": \"...\", \"status\": \"...\", \"notes\": \"...\"}]}.\n\n"
+            "\"added_items\": [{\"name\": \"...\", \"section_id\": \"...\", \"qty\": \"...\", \"status\": \"...\", \"notes\": \"...\"}], "
+            "\"removed_items\": [\"...\"], "
+            "\"nutrition_findings\": [{\"name\": \"...\", \"source\": \"label_official\", \"per_100g\": {\"kcal\": 0, \"proteins_g\": 0, \"carbs_g\": 0, \"fats_g\": 0, \"fiber_g\": 0}}]}.\n\n"
             f"INVENTARIO ATTUALE:\n{json.dumps(inventory, ensure_ascii=False)}"
         )
 
@@ -616,27 +723,44 @@ def sync_dispensa_from_photos(
             with open(inventory_path, "w", encoding="utf-8") as f:
                 json.dump(updated_inv, f, indent=2, ensure_ascii=False)
 
+            nutrition_findings = findings.get("nutrition_findings", []) or []
+            if nutrition_findings:
+                update_nutrition_db_from_findings(
+                    nutrition_findings,
+                    db_path=NUTRITION_DB_PATH,
+                    now_iso=now_iso,
+                )
+
             state = load_dispensa_sync_state(state_path)
             state["last_checked"] = now_iso
+            max_mtime = state.get("latest_photo_mtime")
             processed = state.setdefault("processed_photos", {})
             for photo in new_photos:
+                p_mtime = photo.get("file_mtime")
+                if p_mtime and (max_mtime is None or str(p_mtime) > str(max_mtime)):
+                    max_mtime = p_mtime
                 processed[photo["sha256"]] = {
                     "filename": photo["filename"],
                     "size_bytes": photo["size_bytes"],
+                    "file_mtime": p_mtime,
                     "processed_at": now_iso,
                     "added_items": added_items,
                     "updated_items": updated_items,
                 }
+            if max_mtime:
+                state["latest_photo_mtime"] = max_mtime
             save_dispensa_sync_state(state, state_path)
 
         logger.info(
-            f"Dispensa sync completed: +{len(added_items)} added, {len(updated_items)} updated."
+            f"Dispensa sync completed: +{len(added_items)} added, {len(updated_items)} updated, "
+            f"{len(findings.get('removed_items', []) or [])} removed."
         )
         return {
             "checked": True,
             "new_photos": len(new_photos),
             "added_items": added_items,
             "updated_items": updated_items,
+            "removed_items": list(findings.get("removed_items", []) or []),
             "error": None,
         }
     except Exception as err:
@@ -648,6 +772,107 @@ def sync_dispensa_from_photos(
             "updated_items": [],
             "error": str(err),
         }
+
+
+def reconcile_inventory_from_app_consumption(
+    inventory_path: Path = INVENTORY_PATH,
+    feedback_path: Path = MEAL_FEEDBACK_PATH,
+    plan_path: Path = CURRENT_WEEK_PATH,
+    api_key: Optional[str] = None,
+    dry_run: bool = False,
+) -> Dict[str, Any]:
+    """
+    When no new Dispensa photos are present, estimates remaining quantities by subtracting
+    weekly eaten meals, consumed ingredients and meal notes recorded after inventory.last_updated.
+    """
+    inventory = load_inventory(inventory_path)
+    feedback = _load_json_dict(feedback_path)
+    if not inventory or not feedback:
+        return {"reconciled": False, "updated_items": [], "removed_items": []}
+
+    inv_updated = str(inventory.get("last_updated") or "")
+    eaten = feedback.get("eaten_meals", {}) or {}
+    notes = feedback.get("meal_notes", {}) or {}
+    consumed = feedback.get("consumed_ingredients", {}) or {}
+
+    recent_eaten = [
+        v for v in eaten.values()
+        if isinstance(v, dict) and (not inv_updated or str(v.get("eaten_at") or "") > inv_updated)
+    ]
+    recent_notes = [
+        v for v in notes.values()
+        if isinstance(v, dict) and str(v.get("text") or "").strip()
+        and (not inv_updated or str(v.get("updated_at") or "") > inv_updated)
+    ]
+
+    if not recent_eaten and not recent_notes:
+        return {"reconciled": False, "updated_items": [], "removed_items": []}
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    findings: Dict[str, Any] = {"updated_items": [], "added_items": [], "removed_items": []}
+    effective_key = resolve_gemini_api_key(api_key)
+    plan_data = _load_json_dict(plan_path)
+
+    if effective_key:
+        try:
+            from google import genai
+            client = genai.Client(api_key=effective_key)
+            prompt = (
+                "Non ci sono foto nuove in Dispensa. Aggiorna l'inventario partendo dallo storico attuale "
+                "e sottraendo le quantità consumate stimate dai pasti mangiati, dagli ingredienti spuntati e dalle note "
+                "registrate sull'app dopo l'ultimo aggiornamento inventario.\n"
+                "Restituisci SOLO JSON valido con schema: "
+                "{\"updated_items\": [{\"existing_name\": \"...\", \"section_id\": \"...\", \"qty\": \"...\", \"status\": \"...\", \"notes\": \"...\"}], "
+                "\"removed_items\": [\"...\"]}.\n\n"
+                f"INVENTARIO ATTUALE:\n{json.dumps(inventory, ensure_ascii=False)}\n\n"
+                f"PASTI MANGIATI RECENTI:\n{json.dumps(recent_eaten, ensure_ascii=False)}\n\n"
+                f"INGREDIENTI CONSUMATI:\n{json.dumps(consumed, ensure_ascii=False)}\n\n"
+                f"NOTE UTENTE RECENTI:\n{json.dumps(recent_notes, ensure_ascii=False)}\n\n"
+                f"PIANO PASTI SETTIMANA:\n{json.dumps(plan_data.get('days', []), ensure_ascii=False)[:6000]}"
+            )
+            resp = _call_gemini_with_fallback(client, prompt, response_mime_type="application/json")
+            if resp and getattr(resp, "text", None):
+                parsed = _extract_json_payload(resp.text)
+                if isinstance(parsed, dict):
+                    findings["updated_items"] = parsed.get("updated_items", []) or []
+                    findings["removed_items"] = parsed.get("removed_items", []) or []
+        except Exception as err:
+            logger.warning(f"Gemini consumption reconciliation fallback to deterministic notes: {err}")
+
+    # Deterministic fallback: process explicit depletion words in recent notes
+    if not findings["updated_items"] and not findings["removed_items"]:
+        depletion_words = ("finito", "finita", "finiti", "finite", "esaurito", "esaurita", "non presenti")
+        all_items = [
+            (sec.get("id", "dispensa"), item.get("name", ""))
+            for sec in inventory.get("sections", []) or []
+            if sec.get("id") in {"frigorifero", "freezer", "dispensa"}
+            for item in sec.get("items", []) or []
+        ]
+        for note in recent_notes:
+            txt_low = str(note.get("text") or "").lower()
+            if any(w in txt_low for w in depletion_words):
+                for sec_id, item_name in all_items:
+                    tokens = [t for t in item_name.lower().split() if len(t) >= 4]
+                    if any(tok in txt_low for tok in tokens):
+                        findings["removed_items"].append({"name": item_name, "section_id": sec_id})
+
+    if not findings["updated_items"] and not findings["removed_items"]:
+        return {"reconciled": False, "updated_items": [], "removed_items": []}
+
+    updated_inv, _, updated_names = merge_photo_findings_into_inventory(
+        inventory=inventory,
+        findings=findings,
+        now_iso=now_iso,
+        source_label="Storico meno consumi settimanali app (nessuna nuova foto)",
+    )
+    if not dry_run:
+        with open(inventory_path, "w", encoding="utf-8") as f:
+            json.dump(updated_inv, f, indent=2, ensure_ascii=False)
+    return {
+        "reconciled": True,
+        "updated_items": updated_names,
+        "removed_items": list(findings.get("removed_items", [])),
+    }
 
 
 def format_inventory_by_priority(inventory: Dict[str, Any]) -> Dict[str, List[str]]:
@@ -703,8 +928,8 @@ def format_inventory_by_priority(inventory: Dict[str, Any]) -> Dict[str, List[st
 
 def resolve_gemini_api_key(api_key: Optional[str] = None) -> Optional[str]:
     """Resolves Gemini API Key from args, environment, local .env, or Organizzatore cartelle config."""
-    if api_key:
-        return api_key.strip()
+    if api_key is not None:
+        return api_key.strip() or None
     if os.environ.get("GEMINI_API_KEY"):
         return os.environ.get("GEMINI_API_KEY").strip()
 
@@ -1196,6 +1421,9 @@ def run_orchestration_cycle(
     # 1b. Sync latest remote feedback/notes & check Dispensa for new photos
     git_pull_latest(dry_run=dry_run)
     dispensa_report = sync_dispensa_from_photos(dry_run=dry_run)
+    consumption_report: Dict[str, Any] = {"reconciled": False, "updated_items": [], "removed_items": []}
+    if dispensa_report.get("new_photos", 0) == 0:
+        consumption_report = reconcile_inventory_from_app_consumption(dry_run=dry_run)
 
     # 2. Generate and validate weekly meal plan (pantry-first)
     plan = generate_weekly_plan(week_start, week_end, week_id)
@@ -1219,8 +1447,15 @@ def run_orchestration_cycle(
             note_parts.append(
                 f"Dispensa aggiornata da {dispensa_report['new_photos']} nuove foto "
                 f"(+{len(dispensa_report.get('added_items', []))} nuovi, "
-                f"{len(dispensa_report.get('updated_items', []))} aggiornati)"
+                f"{len(dispensa_report.get('updated_items', []))} aggiornati, "
+                f"-{len(dispensa_report.get('removed_items', []))} rimossi)"
             )
+    elif consumption_report.get("reconciled"):
+        note_parts.append(
+            f"Dispensa aggiornata da storico e consumi app "
+            f"({len(consumption_report.get('updated_items', []))} aggiornati, "
+            f"-{len(consumption_report.get('removed_items', []))} esauriti)"
+        )
 
     if not skip_cart:
         exit_code, cart_output = run_cart_population(dry_run=dry_run)

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-11-30T11:41:00Z",
-  "description": "Database nutrizionale incrementale per 100g/100ml di prodotto. Prodotti confezionati da etichetta ufficiale; freschi da tabelle CREA.",
+  "last_updated": "2026-12-04T14:35:00Z",
+  "description": "Database nutrizionale incrementale per 100g/100ml di prodotto. Prodotti confezionati da etichetta ufficiale (foto/web); freschi da tabelle CREA; prodotti artigianali/senza etichetta stimati da categoria.",
   "unit_equivalents_g": {
     "uova": 60,
     "uovo": 60,
@@ -18,7 +18,7 @@
       "label": "Orogel Virtù di Zuppa Leggerezza",
       "source": "label_official",
       "per_100g": { "kcal": 38, "proteins_g": 1.7, "carbs_g": 4.9, "fats_g": 0.9, "fiber_g": 1.5 },
-      "aliases": ["Orogel Virtù di Zuppa Leggerezza"]
+      "aliases": ["Orogel Virtù di Zuppa Leggerezza", "Orogel Il Benessere Virtù di Zuppa Leggerezza"]
     },
     "ferrarini prosciutto cotto alta qualita": {
       "label": "Ferrarini Prosciutto Cotto Alta Qualità",
@@ -30,31 +30,31 @@
       "label": "Esselunga 100% Arachidi Crema",
       "source": "label_official",
       "per_100g": { "kcal": 633, "proteins_g": 27.0, "carbs_g": 12.0, "fats_g": 52.0, "fiber_g": 4.5 },
-      "aliases": ["Esselunga 100% Arachidi crema 180 g"]
+      "aliases": ["Esselunga 100% Arachidi crema 180 g", "Esselunga 100% Arachidi Crema di arachidi tostate"]
     },
     "esselunga equilibrio fiocchi di avena": {
       "label": "Esselunga Equilibrio Fiocchi di Avena",
       "source": "label_official",
       "per_100g": { "kcal": 356, "proteins_g": 12.0, "carbs_g": 55.0, "fats_g": 6.7, "fiber_g": 13.0 },
-      "aliases": ["Esselunga Equilibrio Fiocchi di avena 300 g"]
+      "aliases": ["Esselunga Equilibrio Fiocchi di avena 300 g", "Esselunga Equilibrio Fiocchi di Avena"]
     },
     "esselunga mozzarella di bufala campana dop": {
       "label": "Esselunga Mozzarella di Bufala Campana DOP",
       "source": "label_official",
-      "per_100g": { "kcal": 261, "proteins_g": 13.0, "carbs_g": 0.6, "fats_g": 23.0, "fiber_g": 0.0 },
-      "aliases": ["Esselunga Mozzarella di bufala campana DOP 250 g"]
+      "per_100g": { "kcal": 261, "proteins_g": 13.0, "carbs_g": 0.8, "fats_g": 23.0, "fiber_g": 0.0 },
+      "aliases": ["Esselunga Mozzarella di bufala campana DOP 250 g", "Esselunga Mozzarella di Bufala Campana DOP"]
     },
     "cheerios integrali al miele": {
       "label": "Nestlé Cheerios Miele",
       "source": "label_official",
       "per_100g": { "kcal": 377, "proteins_g": 8.9, "carbs_g": 72.5, "fats_g": 3.7, "fiber_g": 9.1 },
-      "aliases": ["Cheerios integrali al miele"]
+      "aliases": ["Cheerios integrali al miele", "Nestlé Cheerios / Cereali integrali ad anelli"]
     },
     "yogurt intero bianco sterzing vipiteno": {
       "label": "Yogurt Intero Bianco Sterzing Vipiteno",
       "source": "label_official",
       "per_100g": { "kcal": 74, "proteins_g": 3.7, "carbs_g": 5.5, "fats_g": 4.2, "fiber_g": 0.0 },
-      "aliases": ["Yogurt intero bianco Sterzing Vipiteno", "Yogurt intero bianco"]
+      "aliases": ["Yogurt intero bianco Sterzing Vipiteno", "Yogurt intero bianco", "Sterzing Vipiteno Yogurt intero bianco"]
     },
     "yogurt greco bianco 0% esselunga": {
       "label": "Yogurt Greco Bianco 0% Esselunga",
@@ -69,10 +69,10 @@
       "aliases": ["Caseificio Pugliese Ricotta Fresca 220 g"]
     },
     "esselunga pane morbido ai 6 cereali": {
-      "label": "Esselunga Pane Morbido ai 6 Cereali",
+      "label": "Esselunga Pane Morbido / Pan Bauletto EVO & Cereali",
       "source": "label_official",
-      "per_100g": { "kcal": 265, "proteins_g": 9.5, "carbs_g": 43.0, "fats_g": 4.5, "fiber_g": 6.0 },
-      "aliases": ["Esselunga Pane morbido ai 6 cereali"]
+      "per_100g": { "kcal": 292, "proteins_g": 7.2, "carbs_g": 46.0, "fats_g": 3.6, "fiber_g": 4.8 },
+      "aliases": ["Esselunga Pane morbido ai 6 cereali", "Esselunga Pan Bauletto con olio EVO e cereali/semi"]
     },
     "gran bauletto integrale con noci": {
       "label": "Gran Bauletto Integrale con Noci",
@@ -81,52 +81,88 @@
       "aliases": ["Gran Bauletto integrale con noci"]
     },
     "muesli croccante al cioccolato": {
-      "label": "Muesli Croccante al Cioccolato",
+      "label": "Crownfield Muesli Croccante al Cioccolato (Lidl)",
       "source": "label_official",
-      "per_100g": { "kcal": 445, "proteins_g": 8.5, "carbs_g": 63.0, "fats_g": 16.0, "fiber_g": 6.5 },
-      "aliases": ["Muesli croccante al cioccolato"]
+      "per_100g": { "kcal": 472, "proteins_g": 8.9, "carbs_g": 60.5, "fats_g": 20.1, "fiber_g": 6.2 },
+      "aliases": ["Muesli croccante al cioccolato", "Crownfield Muesli Cioccolato (Lidl, 500 g)"]
     },
     "cioccolato fondente extra esselunga": {
-      "label": "Cioccolato Fondente Extra Esselunga",
+      "label": "Cioccolato Fondente Extra 53% Esselunga",
       "source": "label_official",
-      "per_100g": { "kcal": 546, "proteins_g": 6.5, "carbs_g": 46.0, "fats_g": 35.0, "fiber_g": 8.0 },
-      "aliases": ["Cioccolato fondente extra Esselunga", "Esselunga Cioccolato fondente extra 100 g"]
+      "per_100g": { "kcal": 542, "proteins_g": 6.7, "carbs_g": 51.0, "fats_g": 33.0, "fiber_g": 8.0 },
+      "aliases": ["Cioccolato fondente extra Esselunga", "Esselunga Cioccolato fondente extra 100 g", "Esselunga Cioccolato Fondente Extra 53%"]
     },
     "confettura ai frutti di bosco senza zuccheri": {
-      "label": "Confettura ai Frutti di Bosco Senza Zuccheri",
+      "label": "Rigoni di Asiago Natù Frutti di Bosco Senza Zuccheri Aggiunti",
       "source": "label_official",
-      "per_100g": { "kcal": 115, "proteins_g": 0.5, "carbs_g": 27.0, "fats_g": 0.2, "fiber_g": 2.0 },
-      "aliases": ["Confettura ai frutti di bosco senza zuccheri"]
+      "per_100g": { "kcal": 96, "proteins_g": 0.5, "carbs_g": 21.0, "fats_g": 0.5, "fiber_g": 2.7 },
+      "aliases": ["Confettura ai frutti di bosco senza zuccheri", "Rigoni di Asiago Natù Frutti di Bosco senza zuccheri aggiunti"]
     },
     "albicocche secche bio verso natura": {
-      "label": "Albicocche Secche Bio Verso Natura",
+      "label": "Albicocche Secche Bio Verso Natura Conad",
       "source": "label_official",
-      "per_100g": { "kcal": 241, "proteins_g": 3.4, "carbs_g": 55.0, "fats_g": 0.5, "fiber_g": 7.3 },
-      "aliases": ["Albicocche secche bio Verso Natura"]
+      "per_100g": { "kcal": 291, "proteins_g": 3.0, "carbs_g": 65.0, "fats_g": 0.5, "fiber_g": 7.4 },
+      "aliases": ["Albicocche secche bio Verso Natura", "Verso Natura Conad Albicocche secche bio senza nocciolo"]
     },
     "latte parzialmente scremato": {
-      "label": "Latte Parzialmente Scremato UHT",
+      "label": "Latte Parzialmente Scremato UHT Esselunga",
       "source": "crea_standard",
       "per_100g": { "kcal": 46, "proteins_g": 3.5, "carbs_g": 4.9, "fats_g": 1.6, "fiber_g": 0.0 },
-      "aliases": ["Latte parzialmente scremato", "Latte parzialmente scremato UHT Esselunga"]
+      "aliases": ["Latte parzialmente scremato", "Latte parzialmente scremato UHT Esselunga", "Esselunga Latte UHT parzialmente scremato"]
     },
     "olio evo": {
       "label": "Olio Extravergine d'Oliva",
       "source": "crea_standard",
       "per_100g": { "kcal": 884, "proteins_g": 0.0, "carbs_g": 0.0, "fats_g": 100.0, "fiber_g": 0.0 },
-      "aliases": ["Olio EVO Carapelli"]
+      "aliases": ["Olio EVO Carapelli", "Carapelli Olio EVO Oro Verde 100% Italiano", "Casa Coricelli Olio EVO 100% Italiano"]
+    },
+    "olio di semi di girasole": {
+      "label": "Olio di Semi di Girasole Vita D'or",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 884, "proteins_g": 0.0, "carbs_g": 0.0, "fats_g": 100.0, "fiber_g": 0.0 },
+      "aliases": ["Vita D'or Olio di semi di girasole per friggere"]
     },
     "penne rigate": {
-      "label": "Pasta di Semola (Penne rigate Esselunga)",
-      "source": "crea_standard",
-      "per_100g": { "kcal": 353, "proteins_g": 12.5, "carbs_g": 71.0, "fats_g": 1.5, "fiber_g": 3.0 },
-      "aliases": ["Penne rigate Esselunga"]
+      "label": "Pasta di Semola di Grano Duro (Barilla / Divella)",
+      "source": "label_official",
+      "per_100g": { "kcal": 359, "proteins_g": 13.0, "carbs_g": 71.0, "fats_g": 2.0, "fiber_g": 3.0 },
+      "aliases": ["Penne rigate Esselunga", "Barilla Tortiglioni N°83", "Barilla Spaghetti N°5", "Barilla Pasta corta (sacchetto blu aperto)", "Divella Fettuccine n°90"]
     },
     "riso carnaroli": {
-      "label": "Riso Carnaroli",
+      "label": "Riso Carnaroli / Arborio / Risotti",
       "source": "crea_standard",
       "per_100g": { "kcal": 356, "proteins_g": 7.0, "carbs_g": 79.0, "fats_g": 0.6, "fiber_g": 1.0 },
-      "aliases": ["Riso Carnaroli Conad"]
+      "aliases": ["Riso Carnaroli Conad", "Conad Riso Carnaroli", "Esselunga Riso Arborio per risotti", "Principe Riso per Risotti Gourmet"]
+    },
+    "riso parboiled": {
+      "label": "Carosio Riso Parboiled",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 338, "proteins_g": 7.4, "carbs_g": 81.3, "fats_g": 0.3, "fiber_g": 0.5 },
+      "aliases": ["Carosio Riso Parboiled"]
+    },
+    "couscous": {
+      "label": "Couscous di Semola di Grano Duro",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 356, "proteins_g": 12.0, "carbs_g": 72.0, "fats_g": 1.0, "fiber_g": 3.5 },
+      "aliases": ["Couscous con grano 100% italiano"]
+    },
+    "vitasia rice noodles": {
+      "label": "Vitasia Rice Noodles Thai Style (secchi)",
+      "source": "label_official",
+      "per_100g": { "kcal": 358, "proteins_g": 7.5, "carbs_g": 78.0, "fats_g": 1.3, "fiber_g": 1.8 },
+      "aliases": ["Vitasia Rice Noodles Thai Style"]
+    },
+    "vermicelli fen si": {
+      "label": "Vermicelli Fen-Si (Amido di Fagioli Mung, secchi)",
+      "source": "label_official",
+      "per_100g": { "kcal": 340, "proteins_g": 0.2, "carbs_g": 84.0, "fats_g": 0.1, "fiber_g": 1.5 },
+      "aliases": ["Vermicelli Fen-Si (fagioli mung)"]
+    },
+    "noodles a nidi secchi": {
+      "label": "Noodles a Nidi Secchi",
+      "source": "estimated_from_category",
+      "per_100g": { "kcal": 355, "proteins_g": 11.5, "carbs_g": 72.0, "fats_g": 1.8, "fiber_g": 2.8 },
+      "aliases": ["Noodles a nidi secchi"]
     },
     "grana padano": {
       "label": "Grana Padano DOP",
@@ -134,17 +170,23 @@
       "per_100g": { "kcal": 398, "proteins_g": 33.0, "carbs_g": 0.0, "fats_g": 29.0, "fiber_g": 0.0 },
       "aliases": ["Grana Padano"]
     },
+    "burro": {
+      "label": "Burro Creme del Latte",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 758, "proteins_g": 0.8, "carbs_g": 1.1, "fats_g": 83.4, "fiber_g": 0.0 },
+      "aliases": ["Burro Creme del Latte (Caseifici Emiliani)"]
+    },
     "petti di pollo": {
       "label": "Filetti di Pollo",
       "source": "crea_standard",
       "per_100g": { "kcal": 110, "proteins_g": 23.3, "carbs_g": 0.0, "fats_g": 1.5, "fiber_g": 0.0 },
-      "aliases": ["Esselunga Naturama mini filetti di pollo 350g"]
+      "aliases": ["Esselunga Naturama mini filetti di pollo 350g", "Esselunga Naturama Mini Filetti di Pollo"]
     },
     "scottona fettine": {
       "label": "Fettine di Scottona Magra",
       "source": "crea_standard",
       "per_100g": { "kcal": 128, "proteins_g": 21.5, "carbs_g": 0.0, "fats_g": 4.5, "fiber_g": 0.0 },
-      "aliases": ["Esselunga Naturama scottona fettine 300g"]
+      "aliases": ["Esselunga Naturama scottona fettine 300g", "Esselunga Fettine di Scottona"]
     },
     "filetto di branzino": {
       "label": "Filetto di Branzino",
@@ -156,13 +198,73 @@
       "label": "Filetto di Salmone Fresco",
       "source": "crea_standard",
       "per_100g": { "kcal": 208, "proteins_g": 20.4, "carbs_g": 0.0, "fats_g": 13.4, "fiber_g": 0.0 },
-      "aliases": ["Esselunga filetto di salmone 390g"]
+      "aliases": ["Esselunga filetto di salmone 390g", "Esselunga Filetto di Salmone allevato"]
+    },
+    "gamberi smart surgelati": {
+      "label": "Smart Gamberi Indopacifici Sgusciati Surgelati",
+      "source": "label_official",
+      "per_100g": { "kcal": 68, "proteins_g": 13.5, "carbs_g": 2.2, "fats_g": 0.6, "fiber_g": 0.0 },
+      "aliases": ["Smart Gamberi indopacifici sgusciati scottati surgelati"]
+    },
+    "vongole surgelate new food": {
+      "label": "New Food Vongole Surgelate con Guscio",
+      "source": "label_official",
+      "per_100g": { "kcal": 65, "proteins_g": 12.0, "carbs_g": 3.0, "fats_g": 0.6, "fiber_g": 0.0 },
+      "aliases": ["New Food Vongole surgelate con guscio"]
+    },
+    "tonno al naturale esselunga": {
+      "label": "Esselunga Tonno al Naturale (Yellowfin)",
+      "source": "label_official",
+      "per_100g": { "kcal": 100, "proteins_g": 23.0, "carbs_g": 0.0, "fats_g": 0.9, "fiber_g": 0.0 },
+      "aliases": ["Esselunga Tonno al Naturale"]
+    },
+    "tonno all olio di oliva esselunga": {
+      "label": "Esselunga Tonno all'Olio di Oliva",
+      "source": "label_official",
+      "per_100g": { "kcal": 350, "proteins_g": 17.5, "carbs_g": 0.0, "fats_g": 31.0, "fiber_g": 0.0 },
+      "aliases": ["Esselunga Tonno all'Olio di Oliva"]
+    },
+    "nixe filetti di acciughe": {
+      "label": "Nixe Filetti di Acciughe in Olio di Girasole",
+      "source": "label_official",
+      "per_100g": { "kcal": 217, "proteins_g": 24.0, "carbs_g": 0.2, "fats_g": 13.5, "fiber_g": 0.0 },
+      "aliases": ["Nixe Filetti di acciughe in olio di semi di girasole"]
     },
     "uova fresche": {
       "label": "Uova Fresche di Gallina",
       "source": "crea_standard",
       "per_100g": { "kcal": 143, "proteins_g": 12.6, "carbs_g": 0.7, "fats_g": 9.5, "fiber_g": 0.0 },
-      "aliases": ["Esselunga Uova fresche da allevamento all'aperto"]
+      "aliases": ["Esselunga Uova fresche da allevamento all'aperto", "Esselunga Uova fresche medie da allevamento all'aperto"]
+    },
+    "ceci lessati esselunga": {
+      "label": "Esselunga Ceci Lessati (sgocciolati)",
+      "source": "label_official",
+      "per_100g": { "kcal": 124, "proteins_g": 6.5, "carbs_g": 16.0, "fats_g": 2.5, "fiber_g": 5.8 },
+      "aliases": ["Esselunga Ceci lessati"]
+    },
+    "lenticchie lessate esselunga": {
+      "label": "Esselunga Lenticchie Lessate (sgocciolate)",
+      "source": "label_official",
+      "per_100g": { "kcal": 91, "proteins_g": 7.0, "carbs_g": 12.7, "fats_g": 0.3, "fiber_g": 4.9 },
+      "aliases": ["Esselunga Lenticchie lessate"]
+    },
+    "ceci secchi": {
+      "label": "Ceci Secchi",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 343, "proteins_g": 20.9, "carbs_g": 46.9, "fats_g": 6.3, "fiber_g": 13.6 },
+      "aliases": ["Ceci secchi sfusi"]
+    },
+    "lenticchie secche": {
+      "label": "Lenticchie Secche",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 332, "proteins_g": 23.5, "carbs_g": 52.0, "fats_g": 1.0, "fiber_g": 14.0 },
+      "aliases": ["Lenticchie secche sfuse"]
+    },
+    "fave secche": {
+      "label": "Fave Secche",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 331, "proteins_g": 21.3, "carbs_g": 52.8, "fats_g": 2.1, "fiber_g": 14.7 },
+      "aliases": ["Fave secche sfuse"]
     },
     "mandorle al naturale": {
       "label": "Mandorle Dolci Secche",
@@ -170,11 +272,53 @@
       "per_100g": { "kcal": 579, "proteins_g": 21.2, "carbs_g": 9.5, "fats_g": 50.6, "fiber_g": 12.5 },
       "aliases": ["Mandorle al naturale"]
     },
+    "anacardi": {
+      "label": "Anacardi al Naturale",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 598, "proteins_g": 15.0, "carbs_g": 33.0, "fats_g": 46.0, "fiber_g": 3.0 },
+      "aliases": ["Anacardi"]
+    },
+    "pistacchi tostati": {
+      "label": "Mocerino Pistacchi in Guscio Tostati (parte edibile)",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 572, "proteins_g": 21.0, "carbs_g": 28.0, "fats_g": 46.0, "fiber_g": 10.0 },
+      "aliases": ["Mocerino Pistacchi in guscio tostati"]
+    },
+    "semi di sesamo": {
+      "label": "Semi di Sesamo",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 573, "proteins_g": 17.7, "carbs_g": 23.4, "fats_g": 49.7, "fiber_g": 11.8 },
+      "aliases": ["Semi di sesamo bianchi"]
+    },
+    "semi di chia": {
+      "label": "Semi di Chia",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 486, "proteins_g": 16.5, "carbs_g": 42.1, "fats_g": 30.7, "fiber_g": 34.4 },
+      "aliases": ["Semi di chia"]
+    },
+    "mix semi zucca e girasole": {
+      "label": "Mix Semi di Zucca e Girasole",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 570, "proteins_g": 25.0, "carbs_g": 15.0, "fats_g": 49.0, "fiber_g": 7.0 },
+      "aliases": ["Mix di semi di zucca e girasole (vaschetta)"]
+    },
+    "tahina syrian gourmet": {
+      "label": "Syrian Gourmet Tahina (Crema di Sesamo)",
+      "source": "label_official",
+      "per_100g": { "kcal": 595, "proteins_g": 18.0, "carbs_g": 21.5, "fats_g": 53.0, "fiber_g": 6.0 },
+      "aliases": ["Syrian Gourmet Tahina (300 g)"]
+    },
     "patate gialle": {
       "label": "Patate Gialle",
       "source": "crea_standard",
       "per_100g": { "kcal": 77, "proteins_g": 2.0, "carbs_g": 17.5, "fats_g": 0.1, "fiber_g": 1.8 },
-      "aliases": ["Esselunga Bio patate gialle biologiche 1 kg"]
+      "aliases": ["Esselunga Bio patate gialle biologiche 1 kg", "Esselunga BIO Patate gialle in rete"]
+    },
+    "cipolle dorate": {
+      "label": "Cipolle Dorate",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 40, "proteins_g": 1.1, "carbs_g": 9.3, "fats_g": 0.1, "fiber_g": 1.7 },
+      "aliases": ["Esselunga Cipolle dorate"]
     },
     "broccoletti": {
       "label": "Broccoli / Broccoletti",
@@ -212,47 +356,167 @@
       "per_100g": { "kcal": 19, "proteins_g": 0.9, "carbs_g": 3.5, "fats_g": 0.2, "fiber_g": 1.2 },
       "aliases": ["Pomodorini a grappolo", "Esselunga Naturama Pomodoro datterino giallo"]
     },
+    "passata di pomodoro garofalo": {
+      "label": "Garofalo Passata di Pomodoro Potere al Pomodoro",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 29, "proteins_g": 1.4, "carbs_g": 4.8, "fats_g": 0.2, "fiber_g": 1.5 },
+      "aliases": ["Garofalo Passata di Pomodoro Potere al Pomodoro"]
+    },
+    "pomodori secchi salati koro": {
+      "label": "KoRo Mezzi Pomodori Secchi Salati",
+      "source": "label_official",
+      "per_100g": { "kcal": 287, "proteins_g": 12.0, "carbs_g": 49.0, "fats_g": 2.6, "fiber_g": 10.0 },
+      "aliases": ["KoRo Mezzi Pomodori Secchi Salati"]
+    },
+    "crauti in vaso": {
+      "label": "Crauti Bianchi / Cavolo Rosso in Vaso",
+      "source": "label_official",
+      "per_100g": { "kcal": 21, "proteins_g": 1.1, "carbs_g": 1.9, "fats_g": 0.2, "fiber_g": 3.8 },
+      "aliases": ["Crauti bianchi in vaso", "Cavolo rosso / crauti rossi in vaso"]
+    },
     "insalata": {
       "label": "Insalata / Verze",
       "source": "crea_standard",
       "per_100g": { "kcal": 20, "proteins_g": 1.5, "carbs_g": 2.5, "fats_g": 0.2, "fiber_g": 1.8 },
-      "aliases": ["Esselunga Insalata aromatica 150 g", "Esselunga Insalatina di verze 200 g", "Esselunga Naturama Insalatina 100 g"]
+      "aliases": ["Esselunga Insalata aromatica 150 g", "Esselunga Insalatina di verze 200 g", "Esselunga Insalatina di Verze (200 g)", "Esselunga Naturama Insalatina 100 g"]
     },
     "mele fuji": {
-      "label": "Mele Fuji",
+      "label": "Mele Fuji / Mele Rosse",
       "source": "crea_standard",
       "per_100g": { "kcal": 52, "proteins_g": 0.3, "carbs_g": 12.0, "fats_g": 0.2, "fiber_g": 2.4 },
-      "aliases": ["Esselunga Naturama Mele Fuji"]
+      "aliases": ["Esselunga Naturama Mele Fuji", "Mele rosse (vaschetta)"]
     },
     "clementine e mandarini": {
       "label": "Clementine / Mandarini",
       "source": "crea_standard",
       "per_100g": { "kcal": 53, "proteins_g": 0.8, "carbs_g": 11.5, "fats_g": 0.3, "fiber_g": 1.8 },
-      "aliases": ["Esselunga clementine confezionate", "Mandarini", "Mandarini freschi"]
+      "aliases": ["Esselunga clementine confezionate", "Mandarini", "Mandarini freschi", "Clementine / Mandarini Esselunga (in retina)"]
     },
     "kiwi sungold": {
       "label": "Kiwi Giallo Sungold",
       "source": "crea_standard",
       "per_100g": { "kcal": 63, "proteins_g": 1.0, "carbs_g": 13.8, "fats_g": 0.3, "fiber_g": 1.4 },
-      "aliases": ["Kiwi Sungold"]
+      "aliases": ["Kiwi Sungold", "Zespri Kiwi SunGold (polpa gialla)"]
     },
     "limone fresco": {
-      "label": "Succo di Limone",
+      "label": "Succo di Limone / Limone Fresco",
       "source": "crea_standard",
       "per_100g": { "kcal": 22, "proteins_g": 0.4, "carbs_g": 2.5, "fats_g": 0.2, "fiber_g": 0.3 },
-      "aliases": ["Limone fresco"]
+      "aliases": ["Limone fresco", "Limone fresco (metà)", "Limoni in rete"]
     },
     "capperi": {
       "label": "Capperi",
       "source": "crea_standard",
       "per_100g": { "kcal": 23, "proteins_g": 2.4, "carbs_g": 2.0, "fats_g": 0.9, "fiber_g": 3.2 },
-      "aliases": ["Capperi Coop"]
+      "aliases": ["Capperi Coop", "Capperi Coop in aceto di vino", "Coelsanus Frutti di Cappero"]
     },
     "piadine": {
       "label": "Piadine Classiche",
       "source": "crea_standard",
       "per_100g": { "kcal": 310, "proteins_g": 7.5, "carbs_g": 50.0, "fats_g": 8.5, "fiber_g": 2.5 },
       "aliases": ["Piadine della dispensa"]
+    },
+    "schiacciatine bernardelli": {
+      "label": "Bernardelli Schiacciatine con Strutto",
+      "source": "label_official",
+      "per_100g": { "kcal": 440, "proteins_g": 9.0, "carbs_g": 55.0, "fats_g": 19.9, "fiber_g": 1.8 },
+      "aliases": ["Bernardelli Schiacciatine con strutto"]
+    },
+    "baguette pane bianco": {
+      "label": "Baguette di Pane Bianco",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 275, "proteins_g": 8.5, "carbs_g": 53.5, "fats_g": 1.0, "fiber_g": 2.7 },
+      "aliases": ["Baguette congelata"]
+    },
+    "pangrattato": {
+      "label": "Pangrattato",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 365, "proteins_g": 10.5, "carbs_g": 78.0, "fats_g": 2.0, "fiber_g": 3.0 },
+      "aliases": ["Pangrattato"]
+    },
+    "farina polenta bramata": {
+      "label": "Molino Rigamonti Farina per Polenta Bramata",
+      "source": "label_official",
+      "per_100g": { "kcal": 349, "proteins_g": 8.2, "carbs_g": 74.5, "fats_g": 1.4, "fiber_g": 3.5 },
+      "aliases": ["Molino Rigamonti Farina per Polenta Bramata"]
+    },
+    "fior di cioccolato realforno": {
+      "label": "Realforno Fior di Cioccolato (Lidl)",
+      "source": "label_official",
+      "per_100g": { "kcal": 481, "proteins_g": 7.0, "carbs_g": 65.4, "fats_g": 20.5, "fiber_g": 3.5 },
+      "aliases": ["Realforno Fior di Cioccolato (Lidl, 700 g)", "Biscotti integrali con gocce di cioccolato (sfusi)"]
+    },
+    "amaretti sondey": {
+      "label": "Sondey Amaretti Classici (Lidl)",
+      "source": "label_official",
+      "per_100g": { "kcal": 433, "proteins_g": 7.0, "carbs_g": 77.5, "fats_g": 9.5, "fiber_g": 3.0 },
+      "aliases": ["Sondey Amaretti classici (Lidl)"]
+    },
+    "savoiardi": {
+      "label": "Biscotti Savoiardi",
+      "source": "crea_standard",
+      "per_100g": { "kcal": 380, "proteins_g": 10.0, "carbs_g": 71.0, "fats_g": 5.5, "fiber_g": 1.3 },
+      "aliases": ["Savoiardi"]
+    },
+    "pasta di mandorla modica giunta": {
+      "label": "Giunta Dolceria Pasta di Mandorla di Modica",
+      "source": "estimated_from_category",
+      "per_100g": { "kcal": 460, "proteins_g": 9.0, "carbs_g": 51.5, "fats_g": 26.5, "fiber_g": 5.0 },
+      "aliases": ["Giunta Dolceria Pasta di Mandorla di Modica"]
+    },
+    "eritritolo eridania": {
+      "label": "Eridania Eritritolo BIO",
+      "source": "label_official",
+      "per_100g": { "kcal": 0, "proteins_g": 0.0, "carbs_g": 100.0, "fats_g": 0.0, "fiber_g": 0.0 },
+      "aliases": ["Eridania Eritritolo BIO"]
+    },
+    "popcorn salati popz": {
+      "label": "Popz Popcorn Salati da Microonde",
+      "source": "label_official",
+      "per_100g": { "kcal": 468, "proteins_g": 7.9, "carbs_g": 44.5, "fats_g": 26.5, "fiber_g": 9.0 },
+      "aliases": ["Popz Popcorn salati da microonde"]
+    },
+    "maionese calve": {
+      "label": "Calvé Maionese Classica (per 100ml)",
+      "source": "label_official",
+      "per_100g": { "kcal": 614, "proteins_g": 0.8, "carbs_g": 0.5, "fats_g": 67.0, "fiber_g": 0.0 },
+      "aliases": ["Calvé Maionese Classica (825 ml)"]
+    },
+    "dressing erbette kania": {
+      "label": "Kania Dressing Erbette (Lidl)",
+      "source": "estimated_from_category",
+      "per_100g": { "kcal": 160, "proteins_g": 0.8, "carbs_g": 5.5, "fats_g": 14.5, "fiber_g": 0.2 },
+      "aliases": ["Kania Dressing Erbette"]
+    },
+    "salsa di soia kikkoman": {
+      "label": "Kikkoman Salsa di Soia",
+      "source": "label_official",
+      "per_100g": { "kcal": 77, "proteins_g": 10.0, "carbs_g": 3.2, "fats_g": 0.0, "fiber_g": 0.0 },
+      "aliases": ["Kikkoman Salsa di Soia"]
+    },
+    "cipolle fritte rostad lok": {
+      "label": "IKEA Rostad Lök Cipolle Fritte Croccanti",
+      "source": "label_official",
+      "per_100g": { "kcal": 573, "proteins_g": 6.0, "carbs_g": 38.0, "fats_g": 43.0, "fiber_g": 3.0 },
+      "aliases": ["IKEA Rostad Lök Cipolle fritte croccanti"]
+    },
+    "aceto di vino bianco smart": {
+      "label": "Smart Aceto di Vino Bianco",
+      "source": "label_official",
+      "per_100g": { "kcal": 19, "proteins_g": 0.0, "carbs_g": 0.0, "fats_g": 0.0, "fiber_g": 0.0 },
+      "aliases": ["Smart Aceto di vino bianco"]
+    },
+    "fuze tea zero pesca e rosa": {
+      "label": "Fuze Tea Tè Nero Pesca e Rosa Zero Zuccheri",
+      "source": "label_official",
+      "per_100g": { "kcal": 1, "proteins_g": 0.0, "carbs_g": 0.0, "fats_g": 0.0, "fiber_g": 0.0 },
+      "aliases": ["Fuze Tea Tè Nero Pesca e Rosa Zero Zuccheri"]
+    },
+    "esselunga cola zero": {
+      "label": "Esselunga Cola Zero",
+      "source": "label_official",
+      "per_100g": { "kcal": 0, "proteins_g": 0.0, "carbs_g": 0.0, "fats_g": 0.0, "fiber_g": 0.0 },
+      "aliases": ["Esselunga Cola Zero"]
     },
     "avanzo cereali e legumi": {
       "label": "Mix Cereali e Legumi Cotti",

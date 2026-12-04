@@ -24,6 +24,8 @@ from scripts.weekly_orchestrator import (
     scan_dispensa_photos,
     merge_photo_findings_into_inventory,
     sync_dispensa_from_photos,
+    update_nutrition_db_from_findings,
+    reconcile_inventory_from_app_consumption,
     format_inventory_by_priority,
     generate_weekly_plan,
     DEFAULT_VERCEL_URL
@@ -510,6 +512,120 @@ class TestPantryFirstPromptGeneration(unittest.TestCase):
             self.assertIn("Riso Basmati", prompt_sent)
             self.assertIn("Troppa acqua", prompt_sent)
             self.assertIn("merluzzo, farro", prompt_sent)
+
+
+class TestDispensaPrecedenceAndConsumptionFallback(unittest.TestCase):
+    """Tests latest_photo_mtime filtering, removed_items precedence, nutrition_db updates, and app consumption fallback."""
+
+    def test_scan_dispensa_ignores_photos_not_newer_than_latest_photo_mtime(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            disp_dir = Path(tmpdir) / "dispensa"
+            disp_dir.mkdir()
+            state_file = Path(tmpdir) / "dispensa_sync_state.json"
+
+            old_photo = disp_dir / "old_photo.jpg"
+            old_photo.write_bytes(b"old-unhashed-photo")
+            # Force state latest_photo_mtime into the future relative to old_photo
+            state_file.write_text(
+                json.dumps({
+                    "last_checked": "2099-01-01T00:00:00Z",
+                    "latest_photo_mtime": "2099-01-01T00:00:00Z",
+                    "processed_photos": {},
+                }),
+                encoding="utf-8",
+            )
+            self.assertEqual(scan_dispensa_photos(disp_dir, state_file), [])
+
+    def test_merge_photo_findings_removes_missing_food_items_but_protects_riservati(self):
+        inv = {
+            "sections": [
+                {"id": "frigorifero", "label": "Frigorifero", "items": [{"name": "Pomodorini", "qty": "400g", "status": "disponibile"}]},
+                {"id": "riservati", "label": "Riservati", "items": [{"name": "Salame regalo", "qty": "1 pz", "status": "riservato"}]},
+            ]
+        }
+        findings = {
+            "updated_items": [],
+            "added_items": [],
+            "removed_items": ["Pomodorini", "Salame regalo"],
+        }
+        merged, _, _ = merge_photo_findings_into_inventory(inv, findings, "2026-12-04T15:00:00Z", "test")
+        self.assertEqual(merged["sections"][0]["items"], [])
+        self.assertEqual(len(merged["sections"][1]["items"]), 1)
+
+    def test_update_nutrition_db_from_findings_preserves_official_over_estimate(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_file = Path(tmpdir) / "nutrition_db.json"
+            added = update_nutrition_db_from_findings(
+                [
+                    {
+                        "name": "Prodotto Test",
+                        "source": "label_official",
+                        "per_100g": {"kcal": 250, "proteins_g": 10, "carbs_g": 30, "fats_g": 9, "fiber_g": 2},
+                    }
+                ],
+                db_path=db_file,
+                now_iso="2026-12-04T15:00:00Z",
+            )
+            self.assertEqual(added, ["Prodotto Test"])
+            # Estimate should not overwrite existing official entry
+            added2 = update_nutrition_db_from_findings(
+                [
+                    {
+                        "name": "Prodotto Test",
+                        "source": "estimated_from_category",
+                        "per_100g": {"kcal": 999, "proteins_g": 1, "carbs_g": 1, "fats_g": 1, "fiber_g": 0},
+                    }
+                ],
+                db_path=db_file,
+                now_iso="2026-12-04T15:10:00Z",
+            )
+            self.assertEqual(added2, [])
+            saved = json.loads(db_file.read_text(encoding="utf-8"))
+            self.assertEqual(saved["items"]["prodotto test"]["per_100g"]["kcal"], 250)
+
+    def test_reconcile_inventory_from_app_consumption_deterministic_fallback(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            inv_file = tmp / "inventory.json"
+            inv_file.write_text(
+                json.dumps({
+                    "last_updated": "2026-12-04T10:00:00Z",
+                    "sections": [
+                        {"id": "frigorifero", "label": "Frigorifero", "items": [{"name": "Ricotta fresca", "qty": "220 g", "status": "da_smaltire"}]}
+                    ],
+                }),
+                encoding="utf-8",
+            )
+            fb_file = tmp / "meal-feedback.json"
+            fb_file.write_text(
+                json.dumps({
+                    "eaten_meals": {},
+                    "meal_notes": {
+                        "2026-12-04::venerdi-spuntino": {
+                            "meal_id": "venerdi-spuntino",
+                            "date": "2026-12-04",
+                            "title": "Ricotta",
+                            "text": "La ricotta è finita oggi",
+                            "updated_at": "2026-12-04T16:00:00Z",
+                        }
+                    },
+                }),
+                encoding="utf-8",
+            )
+            plan_file = tmp / "current-week.json"
+            plan_file.write_text(json.dumps({"days": []}), encoding="utf-8")
+
+            report = reconcile_inventory_from_app_consumption(
+                inventory_path=inv_file,
+                feedback_path=fb_file,
+                plan_path=plan_file,
+                api_key="",
+                dry_run=False,
+            )
+            self.assertTrue(report["reconciled"])
+            self.assertEqual(len(report["removed_items"]), 1)
+            updated_inv = json.loads(inv_file.read_text(encoding="utf-8"))
+            self.assertEqual(updated_inv["sections"][0]["items"], [])
 
 
 if __name__ == "__main__":
