@@ -89,8 +89,8 @@ export function InventoryModal({
         onClick={onClose}
       />
 
-      <div className="fixed inset-y-0 right-0 flex max-w-full pl-6 sm:pl-10">
-        <div className="w-screen max-w-2xl bg-white shadow-xl">
+      <div className="fixed inset-y-0 right-0 flex w-full max-w-full justify-end pl-4 sm:pl-10">
+        <div className="w-full max-w-2xl bg-white shadow-xl">
           <div className="flex h-full flex-col overflow-y-auto">
             {/* Header */}
             <div className="border-b border-[#E7E5E4] px-6 py-5">
@@ -203,24 +203,24 @@ export function InventoryModal({
                         return (
                           <li
                             key={idx}
-                            className="flex items-start justify-between gap-3 px-3.5 py-2.5"
+                            className="flex flex-col gap-1.5 px-3.5 py-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3"
                           >
                             <div className="min-w-0 flex-1">
-                              <div className="text-xs font-medium text-stone-800">
+                              <div className="break-words text-xs font-medium text-stone-800">
                                 {item.name}
                               </div>
                               {item.notes && (
-                                <div className="mt-0.5 text-[11px] text-stone-500">
+                                <div className="mt-0.5 break-words text-[11px] text-stone-500">
                                   {item.notes}
                                 </div>
                               )}
                             </div>
-                            <div className="flex shrink-0 items-center gap-2">
-                              <span className="text-[11px] font-medium text-stone-500">
+                            <div className="flex flex-wrap items-center justify-between gap-2 sm:max-w-[50%] sm:shrink-0 sm:justify-end">
+                              <span className="break-words text-[11px] font-medium text-stone-500 sm:text-right">
                                 {item.qty}
                               </span>
                               <span
-                                className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badge.className}`}
+                                className={`shrink-0 whitespace-nowrap rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badge.className}`}
                               >
                                 {badge.label}
                               </span>
