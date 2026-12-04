@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03T20:10:22.008Z",
+  "last_updated": "2026-12-04T13:45:21.866Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -167,6 +167,9 @@
     ],
     "giovedi-dopocena": [
       "Esselunga Cioccolato fondente extra 100 g"
+    ],
+    "venerdi-colazione": [
+      "Latte parzialmente scremato UHT Esselunga"
     ]
   },
   "disliked_combinations": [
