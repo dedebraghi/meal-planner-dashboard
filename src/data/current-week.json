@@ -1,7 +1,7 @@
 {
-  "week_id": "2026-W48",
-  "week_start": "2026-11-28",
-  "week_end": "2026-12-04",
+  "week_id": "2026-W49",
+  "week_start": "2026-12-05",
+  "week_end": "2026-12-11",
   "macro_target": {
     "kcal": 2063,
     "carbs_g": 251,
@@ -15,7 +15,7 @@
     "discount_eur": 0.0,
     "items_count": 29,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-    "last_updated": "2026-11-28T13:12:00Z",
+    "last_updated": "2026-12-05T07:01:04Z",
     "store": "LOCKER Esselunga Via Adriano Milano — Ordine #157749525",
     "order_number": "157749525",
     "pickup_slot": "Domenica 29/11/2026, ore 12:30 - 16:00",
@@ -197,12 +197,12 @@
     {
       "id": "sabato-2026-11-28",
       "day_name": "Sabato",
-      "date": "2026-11-28",
+      "date": "2026-12-05",
       "daily_macros": {
-        "kcal": 2065,
+        "kcal": 2037,
         "proteins_g": 84,
-        "carbs_g": 265,
-        "fats_g": 73
+        "carbs_g": 269,
+        "fats_g": 66
       },
       "meals": {
         "colazione": {
@@ -211,11 +211,11 @@
           "title": "Cheerios integrali al miele con latte parzialmente scremato",
           "subtitle": "Colazione veloce usando i cereali già aperti in dispensa",
           "category": "Colazione",
-          "kcal": 350,
+          "kcal": 280,
           "macros": {
-            "carbs_g": 54,
-            "proteins_g": 14,
-            "fats_g": 9
+            "proteins_g": 11,
+            "carbs_g": 46,
+            "fats_g": 5
           },
           "ingredients": [
             {
@@ -243,11 +243,11 @@
           "title": "Penne rigate Esselunga con spinaci freschi, pomodorini e Grana Padano",
           "subtitle": "Tutto già presente in casa da inventario (zero ingredienti da acquistare)",
           "category": "Formaggi",
-          "kcal": 585,
+          "kcal": 614,
           "macros": {
-            "carbs_g": 72,
-            "proteins_g": 27,
-            "fats_g": 21
+            "proteins_g": 29,
+            "carbs_g": 71,
+            "fats_g": 23
           },
           "ingredients": [
             {
@@ -291,11 +291,11 @@
           "title": "Yogurt bianco intero Sterzing con albicocche secche bio",
           "subtitle": "Spuntino rapido con yogurt e albicocche già in casa",
           "category": "Spuntino",
-          "kcal": 195,
+          "kcal": 198,
           "macros": {
-            "carbs_g": 26,
-            "proteins_g": 7,
-            "fats_g": 7
+            "proteins_g": 6,
+            "carbs_g": 28,
+            "fats_g": 6
           },
           "ingredients": [
             {
@@ -322,11 +322,11 @@
           "title": "Pizza Margherita Napoletana",
           "subtitle": "Pasto Libero settimanale autorizzato dalla Dott.ssa Caglioni",
           "category": "Pasto Libero",
-          "kcal": 780,
+          "kcal": 779,
           "macros": {
-            "carbs_g": 95,
-            "proteins_g": 32,
-            "fats_g": 28
+            "proteins_g": 34,
+            "carbs_g": 105,
+            "fats_g": 24
           },
           "ingredients": [
             {
@@ -349,10 +349,10 @@
           "title": "Mandarini freschi e mandorle",
           "subtitle": "Frutta di stagione già in casa più grassi buoni",
           "category": "Dopocena",
-          "kcal": 155,
+          "kcal": 166,
           "macros": {
-            "carbs_g": 18,
             "proteins_g": 4,
+            "carbs_g": 19,
             "fats_g": 8
           },
           "ingredients": [
@@ -379,12 +379,12 @@
     {
       "id": "domenica-2026-11-29",
       "day_name": "Domenica",
-      "date": "2026-11-29",
+      "date": "2026-12-06",
       "daily_macros": {
-        "kcal": 2060,
-        "proteins_g": 87,
-        "carbs_g": 266,
-        "fats_g": 67
+        "kcal": 2128,
+        "proteins_g": 83,
+        "carbs_g": 272,
+        "fats_g": 73
       },
       "meals": {
         "colazione": {
@@ -393,11 +393,11 @@
           "title": "Gran Bauletto integrale con noci tostato e latte",
           "subtitle": "Colazione calda con pane già aperto in dispensa e confettura senza zuccheri",
           "category": "Colazione",
-          "kcal": 355,
+          "kcal": 332,
           "macros": {
-            "carbs_g": 56,
-            "proteins_g": 13,
-            "fats_g": 8
+            "proteins_g": 15,
+            "carbs_g": 46,
+            "fats_g": 9
           },
           "ingredients": [
             {
@@ -430,11 +430,11 @@
           "title": "Penne rigate Esselunga con avanzo cereali e legumi, broccoli cotti e pomodorini",
           "subtitle": "Alternativa da piano al Pranzo Parrocchiale — tutto già presente in casa",
           "category": "Legumi",
-          "kcal": 595,
+          "kcal": 641,
           "macros": {
-            "carbs_g": 84,
-            "proteins_g": 24,
-            "fats_g": 16
+            "proteins_g": 25,
+            "carbs_g": 99,
+            "fats_g": 15
           },
           "ingredients": [
             {
@@ -478,11 +478,11 @@
           "title": "Yogurt greco 0% Esselunga con albicocche secche bio",
           "subtitle": "Spuntino proteico usando il vasetto già in frigorifero",
           "category": "Spuntino",
-          "kcal": 185,
+          "kcal": 168,
           "macros": {
-            "carbs_g": 26,
             "proteins_g": 16,
-            "fats_g": 1
+            "carbs_g": 25,
+            "fats_g": 0
           },
           "ingredients": [
             {
@@ -509,11 +509,11 @@
           "title": "Piadine con Esselunga Mozzarella di bufala campana DOP, finocchio e carote",
           "subtitle": "Alternativa da piano alla Cena di Compleanno di Ceci — bufala ritirata dal Locker (12:30-16:00)",
           "category": "Formaggi",
-          "kcal": 735,
+          "kcal": 826,
           "macros": {
-            "carbs_g": 76,
-            "proteins_g": 31,
-            "fats_g": 33
+            "proteins_g": 25,
+            "carbs_g": 77,
+            "fats_g": 44
           },
           "ingredients": [
             {
@@ -556,11 +556,11 @@
           "title": "Mandarini freschi e cioccolato fondente Esselunga",
           "subtitle": "Frutta già presente in frigo e cioccolato fondente della dispensa",
           "category": "Dopocena",
-          "kcal": 190,
+          "kcal": 161,
           "macros": {
-            "carbs_g": 24,
-            "proteins_g": 3,
-            "fats_g": 9
+            "proteins_g": 2,
+            "carbs_g": 25,
+            "fats_g": 5
           },
           "ingredients": [
             {
@@ -586,12 +586,12 @@
     {
       "id": "lunedi-2026-11-30",
       "day_name": "Lunedì",
-      "date": "2026-11-30",
+      "date": "2026-12-07",
       "daily_macros": {
-        "kcal": 2060,
-        "proteins_g": 107,
-        "carbs_g": 260,
-        "fats_g": 61
+        "kcal": 1853,
+        "proteins_g": 91,
+        "carbs_g": 217,
+        "fats_g": 59
       },
       "meals": {
         "colazione": {
@@ -600,11 +600,11 @@
           "title": "Muesli croccante al cioccolato con latte parzialmente scremato",
           "subtitle": "Colazione con cereali già aperti in dispensa",
           "category": "Colazione",
-          "kcal": 350,
+          "kcal": 328,
           "macros": {
-            "carbs_g": 52,
-            "proteins_g": 13,
-            "fats_g": 9
+            "proteins_g": 11,
+            "carbs_g": 40,
+            "fats_g": 13
           },
           "ingredients": [
             {
@@ -631,11 +631,11 @@
           "title": "Zuppa Orogel Virtù di Leggerezza con penne rigate Esselunga",
           "subtitle": "Verdure e cereali integrali surgelati con pasta al dente e olio EVO",
           "category": "Legumi",
-          "kcal": 620,
+          "kcal": 471,
           "macros": {
-            "carbs_g": 94,
-            "proteins_g": 24,
-            "fats_g": 15
+            "proteins_g": 15,
+            "carbs_g": 69,
+            "fats_g": 14
           },
           "ingredients": [
             {
@@ -668,11 +668,11 @@
           "title": "Torta cremosa allo yogurt al forno e mela Fuji Naturama",
           "subtitle": "Torta fatta in casa con yogurt da smaltire, uova e amido Amizea",
           "category": "Spuntino",
-          "kcal": 215,
+          "kcal": 243,
           "macros": {
-            "carbs_g": 28,
-            "proteins_g": 11,
-            "fats_g": 6
+            "proteins_g": 9,
+            "carbs_g": 34,
+            "fats_g": 7
           },
           "ingredients": [
             {
@@ -699,11 +699,11 @@
           "title": "Mini filetti di pollo Naturama alla piastra con zucchine, carote e pane ai 6 cereali",
           "subtitle": "Carne bianca senza antibiotici cotta al cuore",
           "category": "Carne Bianca",
-          "kcal": 680,
+          "kcal": 612,
           "macros": {
-            "carbs_g": 68,
-            "proteins_g": 48,
-            "fats_g": 22
+            "proteins_g": 45,
+            "carbs_g": 57,
+            "fats_g": 16
           },
           "ingredients": [
             {
@@ -746,10 +746,10 @@
           "title": "Clementine Esselunga e Grana Padano",
           "subtitle": "Spuntino serale con agrumi di stagione e calcio",
           "category": "Dopocena",
-          "kcal": 195,
+          "kcal": 199,
           "macros": {
-            "carbs_g": 18,
             "proteins_g": 11,
+            "carbs_g": 17,
             "fats_g": 9
           },
           "ingredients": [
@@ -776,11 +776,11 @@
     {
       "id": "martedi-2026-12-01",
       "day_name": "Martedì",
-      "date": "2026-12-01",
+      "date": "2026-12-08",
       "daily_macros": {
-        "kcal": 2065,
-        "carbs_g": 234,
-        "proteins_g": 90,
+        "kcal": 2074,
+        "proteins_g": 87,
+        "carbs_g": 228,
         "fats_g": 78
       },
       "meals": {
@@ -790,10 +790,10 @@
           "title": "Porridge di fiocchi d'avena Esselunga Equilibrio con latte e Kiwi Sungold",
           "subtitle": "Colazione calda ad alta fibra",
           "category": "Colazione",
-          "kcal": 360,
+          "kcal": 346,
           "macros": {
-            "carbs_g": 58,
             "proteins_g": 14,
+            "carbs_g": 54,
             "fats_g": 7
           },
           "ingredients": [
@@ -827,10 +827,10 @@
           "title": "Uova strapazzate ben cotte con insalata aromatica, datterini gialli e pane ai 6 cereali",
           "subtitle": "Pasto proteico rapido con uova Esselunga allevate all'aperto",
           "category": "Uova",
-          "kcal": 615,
+          "kcal": 606,
           "macros": {
-            "carbs_g": 64,
-            "proteins_g": 28,
+            "proteins_g": 26,
+            "carbs_g": 55,
             "fats_g": 26
           },
           "ingredients": [
@@ -874,11 +874,11 @@
           "title": "Yogurt bianco intero con mela Fuji Naturama e mandorle",
           "subtitle": "Smaltimento yogurt intero di casa con mela e frutta secca",
           "category": "Spuntino",
-          "kcal": 230,
+          "kcal": 276,
           "macros": {
-            "carbs_g": 24,
             "proteins_g": 9,
-            "fats_g": 11
+            "carbs_g": 28,
+            "fats_g": 14
           },
           "ingredients": [
             {
@@ -952,11 +952,11 @@
           "title": "Clementine Esselunga e cioccolato fondente extra",
           "subtitle": "Chiusura serale leggera",
           "category": "Dopocena",
-          "kcal": 175,
+          "kcal": 161,
           "macros": {
-            "carbs_g": 22,
-            "proteins_g": 3,
-            "fats_g": 8
+            "proteins_g": 2,
+            "carbs_g": 25,
+            "fats_g": 5
           },
           "ingredients": [
             {
@@ -982,11 +982,11 @@
     {
       "id": "mercoledi-2026-12-02",
       "day_name": "Mercoledì",
-      "date": "2026-12-02",
+      "date": "2026-12-09",
       "daily_macros": {
-        "kcal": 2060,
-        "proteins_g": 102,
-        "carbs_g": 228,
+        "kcal": 2003,
+        "proteins_g": 90,
+        "carbs_g": 198,
         "fats_g": 77
       },
       "meals": {
@@ -996,11 +996,11 @@
           "title": "Pane morbido ai 6 cereali tostato con crema di arachidi 100% Esselunga e latte",
           "subtitle": "Colazione proteica con crema 100% arachidi tostate",
           "category": "Colazione",
-          "kcal": 365,
+          "kcal": 406,
           "macros": {
+            "proteins_g": 16,
             "carbs_g": 46,
-            "proteins_g": 15,
-            "fats_g": 13
+            "fats_g": 14
           },
           "ingredients": [
             {
@@ -1032,11 +1032,11 @@
           "title": "Pane morbido ai 6 cereali con Prosciutto Cotto Ferrarini e Insalata aromatica",
           "subtitle": "Affettato cotto alta qualità sicuro in gravidanza con insalata lavata al bicarbonato",
           "category": "Affettati Magri",
-          "kcal": 560,
+          "kcal": 585,
           "macros": {
-            "carbs_g": 64,
-            "proteins_g": 35,
-            "fats_g": 16
+            "proteins_g": 30,
+            "carbs_g": 55,
+            "fats_g": 21
           },
           "ingredients": [
             {
@@ -1074,10 +1074,10 @@
           "title": "Torta cremosa allo yogurt al forno con confettura frutti di bosco",
           "subtitle": "Merenda bilanciata fatta in casa",
           "category": "Spuntino",
-          "kcal": 225,
+          "kcal": 191,
           "macros": {
-            "carbs_g": 30,
-            "proteins_g": 10,
+            "proteins_g": 9,
+            "carbs_g": 20,
             "fats_g": 7
           },
           "ingredients": [
@@ -1105,11 +1105,11 @@
           "title": "Uova al tegamino ben cotte con datterini gialli, capperi e pane ai 6 cereali",
           "subtitle": "Cena rapida con cottura completa del tuorlo",
           "category": "Uova",
-          "kcal": 690,
+          "kcal": 607,
           "macros": {
-            "carbs_g": 68,
-            "proteins_g": 30,
-            "fats_g": 31
+            "proteins_g": 24,
+            "carbs_g": 56,
+            "fats_g": 26
           },
           "ingredients": [
             {
@@ -1152,11 +1152,11 @@
           "title": "Kiwi Sungold e Grana Padano",
           "subtitle": "Spuntino serale semplice",
           "category": "Dopocena",
-          "kcal": 220,
+          "kcal": 214,
           "macros": {
-            "carbs_g": 20,
-            "proteins_g": 12,
-            "fats_g": 10
+            "proteins_g": 11,
+            "carbs_g": 21,
+            "fats_g": 9
           },
           "ingredients": [
             {
@@ -1182,12 +1182,12 @@
     {
       "id": "giovedi-2026-12-03",
       "day_name": "Giovedì",
-      "date": "2026-12-03",
+      "date": "2026-12-10",
       "daily_macros": {
-        "kcal": 2060,
-        "proteins_g": 99,
-        "carbs_g": 258,
-        "fats_g": 66
+        "kcal": 1770,
+        "proteins_g": 82,
+        "carbs_g": 227,
+        "fats_g": 57
       },
       "meals": {
         "colazione": {
@@ -1196,11 +1196,11 @@
           "title": "Cheerios integrali al miele con latte parzialmente scremato",
           "subtitle": "Colazione leggera da dispensa",
           "category": "Colazione",
-          "kcal": 350,
+          "kcal": 280,
           "macros": {
-            "carbs_g": 54,
-            "proteins_g": 14,
-            "fats_g": 9
+            "proteins_g": 11,
+            "carbs_g": 46,
+            "fats_g": 5
           },
           "ingredients": [
             {
@@ -1227,11 +1227,11 @@
           "title": "Zuppa Orogel Virtù di Leggerezza con riso Carnaroli e insalatina di verze",
           "subtitle": "Piatto unico con il secondo pacco Orogel e il riso Carnaroli già in dispensa",
           "category": "Legumi",
-          "kcal": 625,
+          "kcal": 470,
           "macros": {
-            "carbs_g": 92,
-            "proteins_g": 24,
-            "fats_g": 16
+            "proteins_g": 11,
+            "carbs_g": 74,
+            "fats_g": 13
           },
           "ingredients": [
             {
@@ -1269,11 +1269,11 @@
           "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold e mandorle",
           "subtitle": "Merenda proteica usando la ricotta fresca pastorizzata dello scontrino",
           "category": "Spuntino",
-          "kcal": 230,
+          "kcal": 325,
           "macros": {
-            "carbs_g": 20,
-            "proteins_g": 16,
-            "fats_g": 10
+            "proteins_g": 14,
+            "carbs_g": 26,
+            "fats_g": 19
           },
           "ingredients": [
             {
@@ -1305,11 +1305,11 @@
           "title": "Esselunga filetto di branzino al forno con patate gialle bio, capperi e Insalatina Naturama",
           "subtitle": "Pesce bianco leggero dello scontrino (senza merluzzo)",
           "category": "Pesce",
-          "kcal": 675,
+          "kcal": 536,
           "macros": {
-            "carbs_g": 68,
-            "proteins_g": 42,
-            "fats_g": 23
+            "proteins_g": 45,
+            "carbs_g": 55,
+            "fats_g": 15
           },
           "ingredients": [
             {
@@ -1352,11 +1352,11 @@
           "title": "Mela Fuji Naturama e cioccolato fondente extra Esselunga",
           "subtitle": "Chiusura serale leggera",
           "category": "Dopocena",
-          "kcal": 180,
+          "kcal": 159,
           "macros": {
-            "carbs_g": 24,
-            "proteins_g": 3,
-            "fats_g": 8
+            "proteins_g": 1,
+            "carbs_g": 26,
+            "fats_g": 5
           },
           "ingredients": [
             {
@@ -1382,12 +1382,12 @@
     {
       "id": "venerdi-2026-12-04",
       "day_name": "Venerdì",
-      "date": "2026-12-04",
+      "date": "2026-12-11",
       "daily_macros": {
-        "kcal": 2065,
-        "proteins_g": 126,
-        "carbs_g": 222,
-        "fats_g": 69
+        "kcal": 1929,
+        "proteins_g": 122,
+        "carbs_g": 211,
+        "fats_g": 65
       },
       "meals": {
         "colazione": {
@@ -1396,11 +1396,11 @@
           "title": "Torta cremosa allo yogurt al forno e latte parzialmente scremato",
           "subtitle": "Colazione morbida ad alto contenuto proteico",
           "category": "Colazione",
-          "kcal": 355,
+          "kcal": 328,
           "macros": {
-            "carbs_g": 42,
-            "proteins_g": 18,
-            "fats_g": 12
+            "proteins_g": 19,
+            "carbs_g": 33,
+            "fats_g": 13
           },
           "ingredients": [
             {
@@ -1427,11 +1427,11 @@
           "title": "Mini filetti di pollo Naturama al limone con riso Carnaroli e insalatina di verze",
           "subtitle": "Seconda porzione settimanale di carne bianca con riso della dispensa",
           "category": "Carne Bianca",
-          "kcal": 675,
+          "kcal": 596,
           "macros": {
+            "proteins_g": 43,
             "carbs_g": 74,
-            "proteins_g": 47,
-            "fats_g": 18
+            "fats_g": 13
           },
           "ingredients": [
             {
@@ -1474,11 +1474,11 @@
           "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold",
           "subtitle": "Merenda leggera per finire la ricotta fresca",
           "category": "Spuntino",
-          "kcal": 170,
+          "kcal": 255,
           "macros": {
-            "carbs_g": 22,
-            "proteins_g": 14,
-            "fats_g": 3
+            "proteins_g": 11,
+            "carbs_g": 25,
+            "fats_g": 13
           },
           "ingredients": [
             {
@@ -1505,11 +1505,11 @@
           "title": "Fettine di scottona Naturama alla piastra con broccoletti bio e patate gialle bio",
           "subtitle": "Unico pasto settimanale di carne rossa ben cotta",
           "category": "Carne Rossa",
-          "kcal": 675,
+          "kcal": 543,
           "macros": {
-            "carbs_g": 62,
-            "proteins_g": 36,
-            "fats_g": 29
+            "proteins_g": 38,
+            "carbs_g": 59,
+            "fats_g": 17
           },
           "ingredients": [
             {
@@ -1547,11 +1547,11 @@
           "title": "Albicocche secche bio e Grana Padano",
           "subtitle": "Chiusura settimanale con scorte della dispensa",
           "category": "Dopocena",
-          "kcal": 190,
+          "kcal": 207,
           "macros": {
-            "carbs_g": 22,
             "proteins_g": 11,
-            "fats_g": 7
+            "carbs_g": 20,
+            "fats_g": 9
           },
           "ingredients": [
             {
