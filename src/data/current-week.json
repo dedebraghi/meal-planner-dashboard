@@ -10,79 +10,46 @@
     "fiber_g": 42
   },
   "cart_summary": {
-    "total_estimated_eur": 111.38,
-    "gross_total_eur": 111.38,
+    "total_estimated_eur": 49.58,
+    "gross_total_eur": 49.58,
     "discount_eur": 0.0,
-    "items_count": 29,
+    "items_count": 17,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-    "last_updated": "2026-12-05T07:01:04Z",
-    "store": "LOCKER Esselunga Via Adriano Milano — Ordine #157749525",
-    "order_number": "157749525",
-    "pickup_slot": "Domenica 29/11/2026, ore 12:30 - 16:00",
-    "payment_method": "Pagamento Online",
+    "last_updated": "2026-12-05T10:30:00Z",
+    "store": "Esselunga (Spesa Differenziale Pantry-First)",
     "grouped_items": [
       {
-        "category": "Carne, Pesce e Uova",
+        "category": "Carne, Pesce e Affettati",
         "items": [
           {
             "name": "Esselunga filetto di branzino 200g",
-            "qty": "2 × 200g",
-            "estimated_eur": 8.36
-          },
-          {
-            "name": "Esselunga filetto di salmone 390g",
-            "qty": "1 pz (390g)",
-            "estimated_eur": 8.15
-          },
-          {
-            "name": "Esselunga Naturama scottona fettine 300g",
-            "qty": "1 pz (300g)",
-            "estimated_eur": 8.07
-          },
-          {
-            "name": "Esselunga Naturama mini filetti di pollo allevato senza uso di antibiotici 350g",
-            "qty": "2 × 350g",
-            "estimated_eur": 9.28
-          },
-          {
-            "name": "Esselunga 6 Uova fresche medie da allevamento all'aperto",
-            "qty": "2 × 6 uova",
-            "estimated_eur": 3.98
-          },
-          {
-            "name": "Esselunga Tonno all'olio di oliva 4 x 140 g",
-            "qty": "1 pz (4x140g)",
-            "estimated_eur": 7.19
-          },
-          {
-            "name": "Esselunga Tonno al naturale 3 x 80 g",
-            "qty": "1 pz (3x80g)",
-            "estimated_eur": 2.59
-          },
-          {
-            "name": "Smart Gamberi indopacifici sgusciati, scottati e surgelati 400 g",
-            "qty": "1 pz (400g)",
-            "estimated_eur": 3.99
-          }
-        ]
-      },
-      {
-        "category": "Latticini e Affettati",
-        "items": [
-          {
-            "name": "Caseificio Pugliese Ricotta Fresca 220 g",
-            "qty": "1 pz (220g)",
-            "estimated_eur": 1.53
-          },
-          {
-            "name": "Esselunga Mozzarella di bufala campana DOP 250 g",
-            "qty": "2 × 250g",
-            "estimated_eur": 5.98
+            "qty": "1 pz (200g)",
+            "estimated_eur": 4.18
           },
           {
             "name": "Ferrarini il Ferrarini Prosciutto Cotto Alta Qualità 100 g",
             "qty": "2 × 100g",
             "estimated_eur": 6.98
+          }
+        ]
+      },
+      {
+        "category": "Latticini e Uova",
+        "items": [
+          {
+            "name": "Esselunga 6 Uova fresche medie da allevamento all'aperto",
+            "qty": "1 pz (6 uova)",
+            "estimated_eur": 1.99
+          },
+          {
+            "name": "Sterzing Vipiteno Yogurt intero Bianco 500 g",
+            "qty": "2 × 500g",
+            "estimated_eur": 2.98
+          },
+          {
+            "name": "Esselunga Latte parz. scremato UHT lunga conservazione 1000 ml",
+            "qty": "1 pz (1 L)",
+            "estimated_eur": 1.09
           }
         ]
       },
@@ -96,12 +63,22 @@
           },
           {
             "name": "Esselunga Bio broccoletti biologici 500 g",
-            "qty": "1 pz (500g)",
-            "estimated_eur": 3.98
+            "qty": "2 × 500g",
+            "estimated_eur": 7.96
           },
           {
-            "name": "Esselunga Naturama Insalatina 100 g",
-            "qty": "1 pz (100g)",
+            "name": "Spinaci Naturama 500 g",
+            "qty": "1 pz (500g)",
+            "estimated_eur": 1.98
+          },
+          {
+            "name": "Finocchi (al kg)",
+            "qty": "1 pz (~900g)",
+            "estimated_eur": 1.38
+          },
+          {
+            "name": "Esselunga Naturama carotine confezionate 450 g",
+            "qty": "1 pz (450g)",
             "estimated_eur": 0.98
           },
           {
@@ -110,14 +87,9 @@
             "estimated_eur": 1.18
           },
           {
-            "name": "Esselunga Insalatina di verze 200 g",
-            "qty": "1 pz (200g)",
-            "estimated_eur": 0.98
-          },
-          {
-            "name": "Esselunga clementine confezionate 1 kg",
-            "qty": "1 pz (1 kg)",
-            "estimated_eur": 1.98
+            "name": "Esselunga Naturama Pomodoro datterino giallo 250 g",
+            "qty": "1 pz (250g)",
+            "estimated_eur": 2.38
           },
           {
             "name": "Esselunga Naturama Mele Fuji confezionate 1200g",
@@ -125,19 +97,19 @@
             "estimated_eur": 2.98
           },
           {
-            "name": "Kiwi Sungold confezionati 500 g",
-            "qty": "2 × 500g",
-            "estimated_eur": 9.56
+            "name": "Esselunga clementine confezionate 1 kg",
+            "qty": "1 pz (1 kg)",
+            "estimated_eur": 1.98
           },
           {
-            "name": "Esselunga Naturama Pomodoro datterino giallo 250 g",
-            "qty": "1 pz (250g)",
-            "estimated_eur": 2.38
+            "name": "Kiwi Sungold confezionati 500 g",
+            "qty": "1 pz (500g)",
+            "estimated_eur": 4.78
           }
         ]
       },
       {
-        "category": "Dispensa, Forno e Surgelati",
+        "category": "Dispensa e Frutta Secca",
         "items": [
           {
             "name": "Esselunga Pane morbido ai 6 cereali 400 g",
@@ -145,49 +117,9 @@
             "estimated_eur": 1.29
           },
           {
-            "name": "Esselunga Equilibrio Fiocchi di avena 300 g",
-            "qty": "1 pz (300g)",
-            "estimated_eur": 1.59
-          },
-          {
-            "name": "Esselunga 100% Arachidi crema di arachidi tostate 180 g",
-            "qty": "1 pz (180g)",
-            "estimated_eur": 2.79
-          },
-          {
-            "name": "Esselunga Cioccolato fondente extra 100 g",
-            "qty": "1 pz (100g)",
-            "estimated_eur": 1.49
-          },
-          {
-            "name": "Orogel Il Benessere Virtù di Zuppa Leggerezza Verdure con Cereali Integrali Surgelati 500 g",
-            "qty": "2 × 500g",
-            "estimated_eur": 2.98
-          }
-        ]
-      },
-      {
-        "category": "Bevande e Casa",
-        "items": [
-          {
-            "name": "Smart Aceto di vino bianco 1 L",
-            "qty": "1 pz (1 L)",
-            "estimated_eur": 0.75
-          },
-          {
-            "name": "Smart Bicarbonato di sodio purissimo 500 g",
-            "qty": "1 pz (500g)",
-            "estimated_eur": 0.79
-          },
-          {
-            "name": "Esselunga Cola zero 1 L",
-            "qty": "6 × 1 L",
-            "estimated_eur": 3.84
-          },
-          {
-            "name": "FUZE TEA, Tè Nero Pesca e Rosa Zero Zuccheri PET 400 ml",
-            "qty": "4 × 400 ml",
-            "estimated_eur": 2.76
+            "name": "Esselunga Mandorle sgusciate al naturale 150 g",
+            "qty": "1 pz (150g)",
+            "estimated_eur": 2.49
           }
         ]
       }
@@ -195,43 +127,48 @@
   },
   "days": [
     {
-      "id": "sabato-2026-11-28",
+      "id": "sabato-2026-12-05",
       "day_name": "Sabato",
       "date": "2026-12-05",
       "daily_macros": {
-        "kcal": 2037,
-        "proteins_g": 84,
+        "kcal": 2070,
+        "proteins_g": 78,
         "carbs_g": 269,
-        "fats_g": 66
+        "fats_g": 74
       },
       "meals": {
         "colazione": {
           "id": "sabato-colazione",
           "meal_type": "colazione",
-          "title": "Cheerios integrali al miele con latte parzialmente scremato",
-          "subtitle": "Colazione veloce usando i cereali già aperti in dispensa",
+          "title": "Muesli croccante al cioccolato con latte e clementine",
+          "subtitle": "Colazione veloce usando 100% ingredienti già in casa",
           "category": "Colazione",
-          "kcal": 280,
+          "kcal": 321,
           "macros": {
             "proteins_g": 11,
-            "carbs_g": 46,
-            "fats_g": 5
+            "carbs_g": 45,
+            "fats_g": 11
           },
           "ingredients": [
             {
-              "name": "Cheerios integrali al miele",
-              "qty": "50g",
+              "name": "Muesli croccante al cioccolato",
+              "qty": "35g",
               "category": "dispensa"
             },
             {
               "name": "Latte parzialmente scremato",
               "qty": "200ml",
               "category": "latticini"
+            },
+            {
+              "name": "Clementine e mandarini",
+              "qty": "120g",
+              "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Versare 200ml di latte parzialmente scremato caldo o freddo in una tazza.",
-            "Aggiungere 50g di Cheerios integrali e accompagnare con caffè o tè senza zucchero."
+            "Versare 200ml di latte parzialmente scremato in una tazza.",
+            "Unire 35g di muesli croccante al cioccolato e accompagnare con clementine fresche."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -240,34 +177,39 @@
         "pranzo": {
           "id": "sabato-pranzo",
           "meal_type": "pranzo",
-          "title": "Penne rigate Esselunga con spinaci freschi, pomodorini e Grana Padano",
-          "subtitle": "Tutto già presente in casa da inventario (zero ingredienti da acquistare)",
+          "title": "Pasta corta Barilla con Ricotta fresca, Passata Garofalo e finocchi",
+          "subtitle": "Pranzo a costo zero usando 4 scorte da smaltire già in casa",
           "category": "Formaggi",
-          "kcal": 614,
+          "kcal": 609,
           "macros": {
-            "proteins_g": 29,
-            "carbs_g": 71,
-            "fats_g": 23
+            "proteins_g": 25,
+            "carbs_g": 65,
+            "fats_g": 26
           },
           "ingredients": [
             {
-              "name": "Penne rigate Esselunga",
-              "qty": "90g",
+              "name": "Barilla Pasta corta (sacchetto blu aperto)",
+              "qty": "68g",
               "category": "dispensa"
             },
             {
-              "name": "Spinaci freschi",
-              "qty": "150g",
-              "category": "frutta_verdura"
+              "name": "Caseificio Pugliese Ricotta Fresca",
+              "qty": "100g",
+              "category": "latticini"
             },
             {
-              "name": "Pomodorini a grappolo",
-              "qty": "150g",
+              "name": "Passata di pomodoro Garofalo",
+              "qty": "120g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Finocchio fresco",
+              "qty": "180g",
               "category": "frutta_verdura"
             },
             {
               "name": "Grana Padano",
-              "qty": "35g",
+              "qty": "10g",
               "category": "latticini"
             },
             {
@@ -277,42 +219,48 @@
             }
           ],
           "recipe_steps": [
-            "Cuocere le penne rigate Esselunga al dente in acqua salata.",
-            "Saltare in padella gli spinaci freschi e i pomodorini a metà con metà olio EVO.",
-            "Scolare la pasta, mantecare fuori dal fuoco con Grana Padano grattugiato e il restante olio a crudo."
+            "Cuocere i finocchi a fettine in padella con un filo d'olio e la passata di pomodoro Garofalo per 10 minuti.",
+            "Cuocere la pasta corta Barilla al dente, scolare conservando poca acqua di cottura.",
+            "Mantecare fuori dal fuoco con la Ricotta fresca Caseificio Pugliese, Grana Padano e olio EVO a crudo."
           ],
-          "prep_time_min": 6,
+          "prep_time_min": 8,
           "cook_time_min": 12,
           "image_url": "/recipes/sabato_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "sabato-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt bianco intero Sterzing con albicocche secche bio",
-          "subtitle": "Spuntino rapido con yogurt e albicocche già in casa",
+          "title": "Yogurt intero Sterzing con muesli al cioccolato e mela rossa",
+          "subtitle": "Merenda con yogurt aperto e mele da smaltire",
           "category": "Spuntino",
-          "kcal": 198,
+          "kcal": 231,
           "macros": {
             "proteins_g": 6,
-            "carbs_g": 28,
-            "fats_g": 6
+            "carbs_g": 32,
+            "fats_g": 9
           },
           "ingredients": [
             {
               "name": "Yogurt intero bianco Sterzing Vipiteno",
-              "qty": "150g",
+              "qty": "125g",
               "category": "latticini"
             },
             {
-              "name": "Albicocche secche bio Verso Natura",
-              "qty": "30g",
+              "name": "Muesli croccante al cioccolato",
+              "qty": "15g",
               "category": "dispensa"
+            },
+            {
+              "name": "Mele Fuji",
+              "qty": "130g",
+              "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Tagliare a pezzetti 30g di albicocche secche bio e unirle a 150g di yogurt intero Sterzing."
+            "Versare 125g di yogurt intero Sterzing in una ciotola con 15g di muesli croccante al cioccolato.",
+            "Accompagnare con una mela fresca ben lavata."
           ],
-          "prep_time_min": 2,
+          "prep_time_min": 3,
           "cook_time_min": 0,
           "image_url": "/recipes/placeholder-dish.svg"
         },
@@ -336,7 +284,7 @@
             }
           ],
           "recipe_steps": [
-            "Scegliere una pizza Margherita o ortolana ben cotta e digeribile."
+            "Gustare una pizza Margherita ben cotta."
           ],
           "prep_time_min": 0,
           "cook_time_min": 15,
@@ -346,29 +294,29 @@
         "dopocena": {
           "id": "sabato-dopocena",
           "meal_type": "dopocena",
-          "title": "Mandarini freschi e mandorle",
-          "subtitle": "Frutta di stagione già in casa più grassi buoni",
+          "title": "Kiwi SunGold e cioccolato fondente extra Esselunga",
+          "subtitle": "Frutta da smaltire gustata a parte con cioccolato fondente",
           "category": "Dopocena",
-          "kcal": 166,
+          "kcal": 130,
           "macros": {
-            "proteins_g": 4,
-            "carbs_g": 19,
-            "fats_g": 8
+            "proteins_g": 2,
+            "carbs_g": 22,
+            "fats_g": 4
           },
           "ingredients": [
             {
-              "name": "Mandarini",
-              "qty": "150g",
+              "name": "Kiwi Sungold",
+              "qty": "120g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Mandorle al naturale",
-              "qty": "15g",
+              "name": "Cioccolato fondente extra Esselunga",
+              "qty": "10g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Sbucciare i mandarini freschi e accompagnare con 15g di mandorle della dispensa."
+            "Sbucciare i kiwi SunGold già in frigo e gustare con 10g di cioccolato fondente extra 53%."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -377,36 +325,683 @@
       }
     },
     {
-      "id": "domenica-2026-11-29",
+      "id": "domenica-2026-12-06",
       "day_name": "Domenica",
       "date": "2026-12-06",
       "daily_macros": {
-        "kcal": 2128,
-        "proteins_g": 83,
-        "carbs_g": 272,
-        "fats_g": 73
+        "kcal": 2066,
+        "proteins_g": 86,
+        "carbs_g": 208,
+        "fats_g": 93
       },
       "meals": {
         "colazione": {
           "id": "domenica-colazione",
           "meal_type": "colazione",
-          "title": "Gran Bauletto integrale con noci tostato e latte",
-          "subtitle": "Colazione calda con pane già aperto in dispensa e confettura senza zuccheri",
+          "title": "Pan Bauletto tostato con crema di arachidi 100%, confettura e latte",
+          "subtitle": "Porzione comoda da spalmare (25g crema su 2 fette)",
           "category": "Colazione",
-          "kcal": 332,
+          "kcal": 488,
           "macros": {
-            "proteins_g": 15,
-            "carbs_g": 46,
-            "fats_g": 9
+            "proteins_g": 19,
+            "carbs_g": 52,
+            "fats_g": 19
           },
           "ingredients": [
             {
-              "name": "Gran Bauletto integrale con noci",
+              "name": "Esselunga Pan Bauletto con olio EVO e cereali/semi",
               "qty": "75g",
               "category": "dispensa"
             },
             {
+              "name": "Esselunga 100% Arachidi crema",
+              "qty": "25g",
+              "category": "dispensa"
+            },
+            {
               "name": "Confettura ai frutti di bosco senza zuccheri",
+              "qty": "20g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Latte parzialmente scremato",
+              "qty": "200ml",
+              "category": "latticini"
+            }
+          ],
+          "recipe_steps": [
+            "Tostare due fette di Pan Bauletto ai cereali.",
+            "Spalmare 25g di crema 100% arachidi e aggiungere 20g di confettura Rigoni Natù senza zuccheri, accompagnando con 200ml di latte."
+          ],
+          "prep_time_min": 4,
+          "cook_time_min": 2,
+          "image_url": "/recipes/placeholder-dish.svg"
+        },
+        "pranzo": {
+          "id": "domenica-pranzo",
+          "meal_type": "pranzo",
+          "title": "Filetto di salmone al forno al limone con patate gialle e finocchi",
+          "subtitle": "Smaltimento prioritario del salmone dal freezer",
+          "category": "Pesce Fresco",
+          "kcal": 548,
+          "macros": {
+            "proteins_g": 33,
+            "carbs_g": 39,
+            "fats_g": 27
+          },
+          "ingredients": [
+            {
+              "name": "Filetto di salmone",
+              "qty": "135g",
+              "category": "pesce"
+            },
+            {
+              "name": "Patate gialle",
+              "qty": "180g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Finocchio fresco",
+              "qty": "180g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Limone fresco",
+              "qty": "10g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Olio EVO Carapelli",
+              "qty": "8g",
+              "category": "condimenti"
+            }
+          ],
+          "recipe_steps": [
+            "Scongelare il filetto di salmone in frigorifero e disporlo in teglia con patate gialle e finocchi a spicchi.",
+            "Irrorare con succo di limone e olio EVO, cuocere a 190°C per 22-25 minuti fino a cottura completa al cuore."
+          ],
+          "prep_time_min": 10,
+          "cook_time_min": 25,
+          "image_url": "/recipes/domenica_pranzo.webp"
+        },
+        "spuntino_pomeriggio": {
+          "id": "domenica-spuntino",
+          "meal_type": "spuntino_pomeriggio",
+          "title": "Yogurt intero Sterzing con pistacchi tostati e mela rossa",
+          "subtitle": "Merenda bilanciata usando yogurt aperto e pistacchi in dispensa",
+          "category": "Spuntino",
+          "kcal": 264,
+          "macros": {
+            "proteins_g": 9,
+            "carbs_g": 28,
+            "fats_g": 13
+          },
+          "ingredients": [
+            {
+              "name": "Yogurt intero bianco Sterzing Vipiteno",
+              "qty": "150g",
+              "category": "latticini"
+            },
+            {
+              "name": "Pistacchi tostati",
+              "qty": "15g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Mele Fuji",
+              "qty": "130g",
+              "category": "frutta_verdura"
+            }
+          ],
+          "recipe_steps": [
+            "Servire 150g di yogurt intero Sterzing con 15g di pistacchi tostati sgusciati e una mela fresca."
+          ],
+          "prep_time_min": 3,
+          "cook_time_min": 0,
+          "image_url": "/recipes/placeholder-dish.svg"
+        },
+        "cena": {
+          "id": "domenica-cena",
+          "meal_type": "cena",
+          "title": "Risotto Arborio con Mozzarella di Bufala DOP, passata e spinaci",
+          "subtitle": "Smaltimento Mozzarella di Bufala (scad. 09/12), passata e Riso Arborio",
+          "category": "Formaggi",
+          "kcal": 648,
+          "macros": {
+            "proteins_g": 23,
+            "carbs_g": 70,
+            "fats_g": 30
+          },
+          "ingredients": [
+            {
+              "name": "Esselunga Riso Arborio per risotti",
+              "qty": "75g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Esselunga Mozzarella di Bufala Campana DOP",
+              "qty": "90g",
+              "category": "latticini"
+            },
+            {
+              "name": "Passata di pomodoro Garofalo",
+              "qty": "100g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Spinaci freschi",
+              "qty": "150g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Cipolle dorate",
+              "qty": "30g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Olio EVO Carapelli",
+              "qty": "8g",
+              "category": "condimenti"
+            }
+          ],
+          "recipe_steps": [
+            "Appassire poca cipolla tritata e tostare il riso Arborio, unendo la passata Garofalo e acqua calda a mestoli.",
+            "A fine cottura incorporare gli spinaci freschi lavati e mantecare fuori dal fuoco con Mozzarella di Bufala DOP a cubetti e olio EVO."
+          ],
+          "prep_time_min": 8,
+          "cook_time_min": 18,
+          "image_url": "/recipes/domenica_cena.webp"
+        },
+        "dopocena": {
+          "id": "domenica-dopocena",
+          "meal_type": "dopocena",
+          "title": "Clementine fresche e cioccolato fondente extra Esselunga",
+          "subtitle": "Frutta invernale italiana e quadratino fondente",
+          "category": "Dopocena",
+          "kcal": 118,
+          "macros": {
+            "proteins_g": 2,
+            "carbs_g": 19,
+            "fats_g": 4
+          },
+          "ingredients": [
+            {
+              "name": "Clementine e mandarini",
+              "qty": "120g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Cioccolato fondente extra Esselunga",
+              "qty": "10g",
+              "category": "dispensa"
+            }
+          ],
+          "recipe_steps": [
+            "Sbucciare le clementine fresche e accompagnare con 10g di cioccolato fondente extra."
+          ],
+          "prep_time_min": 2,
+          "cook_time_min": 0,
+          "image_url": "/recipes/placeholder-dish.svg"
+        }
+      }
+    },
+    {
+      "id": "lunedi-2026-12-07",
+      "day_name": "Lunedì",
+      "date": "2026-12-07",
+      "daily_macros": {
+        "kcal": 2064,
+        "proteins_g": 117,
+        "carbs_g": 202,
+        "fats_g": 78
+      },
+      "meals": {
+        "colazione": {
+          "id": "lunedi-colazione",
+          "meal_type": "colazione",
+          "title": "Porridge d'avena con latte e cioccolato fondente extra",
+          "subtitle": "Versione dolce senza frutta acida come da nota",
+          "category": "Colazione",
+          "kcal": 405,
+          "macros": {
+            "proteins_g": 16,
+            "carbs_g": 53,
+            "fats_g": 13
+          },
+          "ingredients": [
+            {
+              "name": "Esselunga Equilibrio Fiocchi di Avena",
+              "qty": "65g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Latte parzialmente scremato",
+              "qty": "200ml",
+              "category": "latticini"
+            },
+            {
+              "name": "Cioccolato fondente extra Esselunga",
+              "qty": "15g",
+              "category": "dispensa"
+            }
+          ],
+          "recipe_steps": [
+            "Cuocere 65g di fiocchi d'avena Esselunga Equilibrio in 200ml di latte per 4-5 minuti mescolando.",
+            "Aggiungere 15g di cioccolato fondente extra a scaglie a fuoco spento per farlo sciogliere."
+          ],
+          "prep_time_min": 2,
+          "cook_time_min": 5,
+          "image_url": "/recipes/placeholder-dish.svg"
+        },
+        "pranzo": {
+          "id": "lunedi-pranzo",
+          "meal_type": "pranzo",
+          "title": "Mini filetti di pollo alla piastra con patate gialle e broccoletti",
+          "subtitle": "Prima porzione di carne bianca dal freezer già in casa",
+          "category": "Carne Bianca",
+          "kcal": 664,
+          "macros": {
+            "proteins_g": 55,
+            "carbs_g": 70,
+            "fats_g": 15
+          },
+          "ingredients": [
+            {
+              "name": "Petti di pollo",
+              "qty": "180g",
+              "category": "carne"
+            },
+            {
+              "name": "Patate gialle",
+              "qty": "250g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Broccoletti",
+              "qty": "200g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Esselunga Pan Bauletto con olio EVO e cereali/semi",
+              "qty": "40g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Olio EVO Carapelli",
+              "qty": "10g",
+              "category": "condimenti"
+            }
+          ],
+          "recipe_steps": [
+            "Cuocere i broccoletti al vapore e arrostire le patate gialle a cubetti con rosmarino.",
+            "Grigliare i mini filetti di pollo Naturama ben cotti al cuore, servire con pane ai cereali e olio EVO a crudo."
+          ],
+          "prep_time_min": 10,
+          "cook_time_min": 20,
+          "image_url": "/recipes/lunedi_pranzo.webp"
+        },
+        "spuntino_pomeriggio": {
+          "id": "lunedi-spuntino",
+          "meal_type": "spuntino_pomeriggio",
+          "title": "Yogurt intero Sterzing con mandorle e mela Fuji",
+          "subtitle": "Merenda equilibrata con frutta di stagione italiana",
+          "category": "Spuntino",
+          "kcal": 252,
+          "macros": {
+            "proteins_g": 8,
+            "carbs_g": 25,
+            "fats_g": 13
+          },
+          "ingredients": [
+            {
+              "name": "Yogurt intero bianco Sterzing Vipiteno",
+              "qty": "125g",
+              "category": "latticini"
+            },
+            {
+              "name": "Mandorle al naturale",
+              "qty": "15g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Mele Fuji",
+              "qty": "140g",
+              "category": "frutta_verdura"
+            }
+          ],
+          "recipe_steps": [
+            "Gustare 125g di yogurt intero Sterzing con 15g di mandorle al naturale e una mela Fuji."
+          ],
+          "prep_time_min": 2,
+          "cook_time_min": 0,
+          "image_url": "/recipes/placeholder-dish.svg"
+        },
+        "cena": {
+          "id": "lunedi-cena",
+          "meal_type": "cena",
+          "title": "Zuppa Orogel Virtù di Leggerezza con uova sode, crostini e Grana",
+          "subtitle": "Zuppa proteica senza pasta né riso come da nota",
+          "category": "Uova",
+          "kcal": 581,
+          "macros": {
+            "proteins_g": 30,
+            "carbs_g": 36,
+            "fats_g": 31
+          },
+          "ingredients": [
+            {
+              "name": "Orogel Virtù di Zuppa Leggerezza",
+              "qty": "250g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Uova fresche",
+              "qty": "2 uova",
+              "category": "latticini"
+            },
+            {
+              "name": "Esselunga Pan Bauletto con olio EVO e cereali/semi",
+              "qty": "50g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Grana Padano",
+              "qty": "20g",
+              "category": "latticini"
+            },
+            {
+              "name": "Olio EVO Carapelli",
+              "qty": "10g",
+              "category": "condimenti"
+            }
+          ],
+          "recipe_steps": [
+            "Cuocere mezza busta di Zuppa Orogel Virtù di Leggerezza per 10 minuti senza aggiungere pasta o riso.",
+            "Bollire 2 uova per 9 minuti (tuorlo ben sodo sicuro in gravidanza), tostare il pane e servire insieme con Grana Padano e olio EVO."
+          ],
+          "prep_time_min": 5,
+          "cook_time_min": 12,
+          "image_url": "/recipes/lunedi_cena.webp"
+        },
+        "dopocena": {
+          "id": "lunedi-dopocena",
+          "meal_type": "dopocena",
+          "title": "Kiwi SunGold e Grana Padano",
+          "subtitle": "Kiwi mangiato da solo con quota proteica serale",
+          "category": "Dopocena",
+          "kcal": 162,
+          "macros": {
+            "proteins_g": 8,
+            "carbs_g": 18,
+            "fats_g": 6
+          },
+          "ingredients": [
+            {
+              "name": "Kiwi Sungold",
+              "qty": "130g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Grana Padano",
+              "qty": "20g",
+              "category": "latticini"
+            }
+          ],
+          "recipe_steps": [
+            "Sbucciare i kiwi SunGold e accompagnare con 20g di Grana Padano."
+          ],
+          "prep_time_min": 2,
+          "cook_time_min": 0,
+          "image_url": "/recipes/placeholder-dish.svg"
+        }
+      }
+    },
+    {
+      "id": "martedi-2026-12-08",
+      "day_name": "Martedì",
+      "date": "2026-12-08",
+      "daily_macros": {
+        "kcal": 2068,
+        "proteins_g": 85,
+        "carbs_g": 285,
+        "fats_g": 61
+      },
+      "meals": {
+        "colazione": {
+          "id": "martedi-colazione",
+          "meal_type": "colazione",
+          "title": "Cheerios integrali al miele con latte e mela Fuji",
+          "subtitle": "Esaurimento scorta Cheerios in dispensa",
+          "category": "Colazione",
+          "kcal": 391,
+          "macros": {
+            "proteins_g": 13,
+            "carbs_g": 70,
+            "fats_g": 6
+          },
+          "ingredients": [
+            {
+              "name": "Cheerios integrali al miele",
+              "qty": "60g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Latte parzialmente scremato",
+              "qty": "200ml",
+              "category": "latticini"
+            },
+            {
+              "name": "Mele Fuji",
+              "qty": "140g",
+              "category": "frutta_verdura"
+            }
+          ],
+          "recipe_steps": [
+            "Versare 200ml di latte con 60g di Cheerios integrali al miele e accompagnare con una mela Fuji."
+          ],
+          "prep_time_min": 3,
+          "cook_time_min": 0,
+          "image_url": "/recipes/placeholder-dish.svg"
+        },
+        "pranzo": {
+          "id": "martedi-pranzo",
+          "meal_type": "pranzo",
+          "title": "Tortiglioni Barilla con ceci lessati, spinaci e Grana Padano",
+          "subtitle": "Primo piatto legumi al 100% con scorte della dispensa",
+          "category": "Legumi",
+          "kcal": 729,
+          "macros": {
+            "proteins_g": 33,
+            "carbs_g": 95,
+            "fats_g": 21
+          },
+          "ingredients": [
+            {
+              "name": "Barilla Tortiglioni N°83",
+              "qty": "90g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Ceci lessati Esselunga",
+              "qty": "180g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Spinaci freschi",
+              "qty": "150g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Grana Padano",
+              "qty": "15g",
+              "category": "latticini"
+            },
+            {
+              "name": "Olio EVO Carapelli",
+              "qty": "10g",
+              "category": "condimenti"
+            }
+          ],
+          "recipe_steps": [
+            "Saltare in padella gli spinaci freschi con i ceci lessati ben sciacquati e metà olio EVO.",
+            "Cuocere i Tortiglioni Barilla al dente, saltarli nel condimento e completare fuori dal fuoco con Grana Padano e olio a crudo."
+          ],
+          "prep_time_min": 5,
+          "cook_time_min": 12,
+          "image_url": "/recipes/martedi_pranzo.webp"
+        },
+        "spuntino_pomeriggio": {
+          "id": "martedi-spuntino",
+          "meal_type": "spuntino_pomeriggio",
+          "title": "Yogurt intero Sterzing con muesli al cioccolato e clementine",
+          "subtitle": "Spuntino cremoso con frutta invernale italiana",
+          "category": "Spuntino",
+          "kcal": 243,
+          "macros": {
+            "proteins_g": 7,
+            "carbs_g": 33,
+            "fats_g": 9
+          },
+          "ingredients": [
+            {
+              "name": "Yogurt intero bianco Sterzing Vipiteno",
+              "qty": "125g",
+              "category": "latticini"
+            },
+            {
+              "name": "Muesli croccante al cioccolato",
+              "qty": "15g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Clementine e mandarini",
+              "qty": "150g",
+              "category": "frutta_verdura"
+            }
+          ],
+          "recipe_steps": [
+            "Unire 125g di yogurt intero Sterzing a 15g di muesli croccante al cioccolato e gustare con le clementine."
+          ],
+          "prep_time_min": 3,
+          "cook_time_min": 0,
+          "image_url": "/recipes/placeholder-dish.svg"
+        },
+        "cena": {
+          "id": "martedi-cena",
+          "meal_type": "cena",
+          "title": "Vermicelli Fen-Si saltati con Gamberi Smart, carote e salsa di soia",
+          "subtitle": "Ricetta asiatica bilanciata con scorte in casa",
+          "category": "Pesce Fresco",
+          "kcal": 564,
+          "macros": {
+            "proteins_g": 28,
+            "carbs_g": 80,
+            "fats_g": 14
+          },
+          "ingredients": [
+            {
+              "name": "Vermicelli Fen-Si (fagioli mung)",
+              "qty": "75g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Gamberi Smart surgelati",
+              "qty": "180g",
+              "category": "pesce"
+            },
+            {
+              "name": "Carote fresche",
+              "qty": "150g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Salsa di soia Kikkoman",
+              "qty": "10g",
+              "category": "condimenti"
+            },
+            {
+              "name": "Semi di sesamo",
+              "qty": "5g",
+              "category": "condimenti"
+            },
+            {
+              "name": "Olio EVO Carapelli",
+              "qty": "10g",
+              "category": "condimenti"
+            }
+          ],
+          "recipe_steps": [
+            "Ammollare i vermicelli Fen-Si in acqua calda per 5 minuti e scolare.",
+            "Saltare in padella le carote a julienne con i gamberi Smart fino a completa cottura, unire i vermicelli, salsa di soia Kikkoman e semi di sesamo."
+          ],
+          "prep_time_min": 8,
+          "cook_time_min": 10,
+          "image_url": "/recipes/martedi_cena.webp"
+        },
+        "dopocena": {
+          "id": "martedi-dopocena",
+          "meal_type": "dopocena",
+          "title": "Mandorle al naturale e cioccolato fondente extra Esselunga",
+          "subtitle": "Quota grassi buoni e nota dolce serale",
+          "category": "Dopocena",
+          "kcal": 141,
+          "macros": {
+            "proteins_g": 4,
+            "carbs_g": 7,
+            "fats_g": 11
+          },
+          "ingredients": [
+            {
+              "name": "Mandorle al naturale",
+              "qty": "15g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Cioccolato fondente extra Esselunga",
+              "qty": "10g",
+              "category": "dispensa"
+            }
+          ],
+          "recipe_steps": [
+            "Accompagnare 15g di mandorle al naturale con 10g di cioccolato fondente extra."
+          ],
+          "prep_time_min": 1,
+          "cook_time_min": 0,
+          "image_url": "/recipes/placeholder-dish.svg"
+        }
+      }
+    },
+    {
+      "id": "mercoledi-2026-12-09",
+      "day_name": "Mercoledì",
+      "date": "2026-12-09",
+      "daily_macros": {
+        "kcal": 2057,
+        "proteins_g": 100,
+        "carbs_g": 194,
+        "fats_g": 83
+      },
+      "meals": {
+        "colazione": {
+          "id": "mercoledi-colazione",
+          "meal_type": "colazione",
+          "title": "Pane ai 6 cereali tostato con crema di arachidi 100% e latte",
+          "subtitle": "Dose corretta 25g di crema spalmabile su 2 fette",
+          "category": "Colazione",
+          "kcal": 469,
+          "macros": {
+            "proteins_g": 19,
+            "carbs_g": 47,
+            "fats_g": 19
+          },
+          "ingredients": [
+            {
+              "name": "Esselunga Pane morbido ai 6 cereali",
+              "qty": "75g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Esselunga 100% Arachidi crema",
               "qty": "25g",
               "category": "dispensa"
             },
@@ -417,44 +1012,44 @@
             }
           ],
           "recipe_steps": [
-            "Tostare le fette di Gran Bauletto integrale e spalmare la confettura ai frutti di bosco.",
-            "Accompagnare con 200ml di latte parzialmente scremato."
+            "Tostare 2 fette di pane morbido ai 6 cereali.",
+            "Spalmare in modo generoso 25g di crema 100% arachidi e servire con 200ml di latte."
           ],
-          "prep_time_min": 4,
+          "prep_time_min": 3,
           "cook_time_min": 2,
           "image_url": "/recipes/placeholder-dish.svg"
         },
         "pranzo": {
-          "id": "domenica-pranzo",
+          "id": "mercoledi-pranzo",
           "meal_type": "pranzo",
-          "title": "Penne rigate Esselunga con avanzo cereali e legumi, broccoli cotti e pomodorini",
-          "subtitle": "Alternativa da piano al Pranzo Parrocchiale — tutto già presente in casa",
-          "category": "Legumi",
-          "kcal": 641,
+          "title": "Pane morbido ai 6 cereali con Prosciutto Cotto Ferrarini e insalata aromatica",
+          "subtitle": "Affettato cotto sicuro in gravidanza, metà busta insalata (75g)",
+          "category": "Affettati Magri",
+          "kcal": 520,
           "macros": {
-            "proteins_g": 25,
-            "carbs_g": 99,
-            "fats_g": 15
+            "proteins_g": 28,
+            "carbs_g": 46,
+            "fats_g": 20
           },
           "ingredients": [
             {
-              "name": "Penne rigate Esselunga",
-              "qty": "80g",
+              "name": "Ferrarini Prosciutto Cotto Alta Qualità 100 g",
+              "qty": "100g",
+              "category": "carne"
+            },
+            {
+              "name": "Esselunga Pane morbido ai 6 cereali",
+              "qty": "85g",
               "category": "dispensa"
             },
             {
-              "name": "Avanzo cereali e legumi del frigo",
-              "qty": "150g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Broccoli cotti",
-              "qty": "150g",
+              "name": "Insalata",
+              "qty": "75g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Pomodorini a grappolo",
-              "qty": "100g",
+              "name": "Pomodorini",
+              "qty": "125g",
               "category": "frutta_verdura"
             },
             {
@@ -464,67 +1059,66 @@
             }
           ],
           "recipe_steps": [
-            "Cuocere le penne rigate Esselunga al dente.",
-            "Scaldare in padella i broccoli cotti, i pomodorini e l'avanzo di legumi del frigo con un goccio d'acqua di cottura.",
-            "Unire la pasta e condire con olio EVO a crudo."
+            "Lavare accuratamente l'insalata aromatica (metà busta, 75g) e i datterini gialli con bicarbonato.",
+            "Farcire il pane ai 6 cereali con il Prosciutto Cotto Ferrarini e condire l'insalata con olio EVO."
           ],
-          "prep_time_min": 5,
-          "cook_time_min": 12,
-          "image_url": "/recipes/domenica_pranzo.webp"
+          "prep_time_min": 6,
+          "cook_time_min": 0,
+          "image_url": "/recipes/mercoledi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
-          "id": "domenica-spuntino",
+          "id": "mercoledi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt greco 0% Esselunga con albicocche secche bio",
-          "subtitle": "Spuntino proteico usando il vasetto già in frigorifero",
+          "title": "Yogurt intero Sterzing con mandorle e kiwi SunGold a parte",
+          "subtitle": "Frutta gustata separatamente dallo yogurt",
           "category": "Spuntino",
-          "kcal": 168,
+          "kcal": 321,
           "macros": {
-            "proteins_g": 16,
-            "carbs_g": 25,
-            "fats_g": 0
+            "proteins_g": 11,
+            "carbs_g": 31,
+            "fats_g": 17
           },
           "ingredients": [
             {
-              "name": "Yogurt greco bianco 0% Esselunga",
+              "name": "Yogurt intero bianco Sterzing Vipiteno",
               "qty": "150g",
               "category": "latticini"
             },
             {
-              "name": "Albicocche secche bio Verso Natura",
-              "qty": "30g",
+              "name": "Mandorle al naturale",
+              "qty": "20g",
               "category": "dispensa"
+            },
+            {
+              "name": "Kiwi Sungold",
+              "qty": "150g",
+              "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Mescolare 150g di yogurt greco Esselunga con 30g di albicocche secche bio a dadini."
+            "Gustare 150g di yogurt intero Sterzing con 20g di mandorle e i kiwi SunGold a parte."
           ],
-          "prep_time_min": 2,
+          "prep_time_min": 3,
           "cook_time_min": 0,
           "image_url": "/recipes/placeholder-dish.svg"
         },
         "cena": {
-          "id": "domenica-cena",
+          "id": "mercoledi-cena",
           "meal_type": "cena",
-          "title": "Piadine con Esselunga Mozzarella di bufala campana DOP, finocchio e carote",
-          "subtitle": "Alternativa da piano alla Cena di Compleanno di Ceci — bufala ritirata dal Locker (12:30-16:00)",
-          "category": "Formaggi",
-          "kcal": 826,
+          "title": "Fettine di Scottona alla piastra con finocchi, insalata aromatica e pane",
+          "subtitle": "Carne rossa dal freezer più seconda metà della busta insalata (75g)",
+          "category": "Carne Rossa",
+          "kcal": 588,
           "macros": {
-            "proteins_g": 25,
-            "carbs_g": 77,
-            "fats_g": 44
+            "proteins_g": 41,
+            "carbs_g": 44,
+            "fats_g": 22
           },
           "ingredients": [
             {
-              "name": "Piadine della dispensa",
-              "qty": "2 pz (~120g)",
-              "category": "dispensa"
-            },
-            {
-              "name": "Esselunga Mozzarella di bufala campana DOP 250 g",
-              "qty": "100g",
-              "category": "latticini"
+              "name": "Scottona fettine",
+              "qty": "150g",
+              "category": "carne"
             },
             {
               "name": "Finocchio fresco",
@@ -532,39 +1126,44 @@
               "category": "frutta_verdura"
             },
             {
-              "name": "Carote fresche",
-              "qty": "120g",
+              "name": "Insalata",
+              "qty": "75g",
               "category": "frutta_verdura"
             },
             {
+              "name": "Esselunga Pane morbido ai 6 cereali",
+              "qty": "75g",
+              "category": "dispensa"
+            },
+            {
               "name": "Olio EVO Carapelli",
-              "qty": "10g",
+              "qty": "12g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Scaldare le piadine in padella e farcire con Esselunga Mozzarella di bufala DOP ben sgocciolata.",
-            "Servire con finocchio e carote lavate con bicarbonato, condite con olio EVO e succo di limone."
+            "Cuocere le fettine di Scottona ben cotte su piastra calda per 3-4 minuti per lato.",
+            "Servire con finocchi e la seconda metà di insalata aromatica (75g), condendo con olio EVO e accompagnando con pane ai 6 cereali."
           ],
           "prep_time_min": 6,
-          "cook_time_min": 4,
-          "image_url": "/recipes/domenica_cena.webp"
+          "cook_time_min": 8,
+          "image_url": "/recipes/mercoledi_cena.webp"
         },
         "dopocena": {
-          "id": "domenica-dopocena",
+          "id": "mercoledi-dopocena",
           "meal_type": "dopocena",
-          "title": "Mandarini freschi e cioccolato fondente Esselunga",
-          "subtitle": "Frutta già presente in frigo e cioccolato fondente della dispensa",
+          "title": "Mela Fuji e cioccolato fondente extra Esselunga",
+          "subtitle": "Spuntino serale semplice e bilanciato",
           "category": "Dopocena",
-          "kcal": 161,
+          "kcal": 159,
           "macros": {
-            "proteins_g": 2,
-            "carbs_g": 25,
+            "proteins_g": 1,
+            "carbs_g": 26,
             "fats_g": 5
           },
           "ingredients": [
             {
-              "name": "Mandarini freschi",
+              "name": "Mele Fuji",
               "qty": "150g",
               "category": "frutta_verdura"
             },
@@ -575,7 +1174,7 @@
             }
           ],
           "recipe_steps": [
-            "Sbucciare i mandarini e gustare con 15g di cioccolato fondente."
+            "Lavare la mela Fuji e accompagnarla con 15g di cioccolato fondente extra Esselunga."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -584,716 +1183,141 @@
       }
     },
     {
-      "id": "lunedi-2026-11-30",
-      "day_name": "Lunedì",
-      "date": "2026-12-07",
+      "id": "giovedi-2026-12-10",
+      "day_name": "Giovedì",
+      "date": "2026-12-10",
       "daily_macros": {
-        "kcal": 1853,
-        "proteins_g": 91,
-        "carbs_g": 217,
-        "fats_g": 59
+        "kcal": 2053,
+        "proteins_g": 108,
+        "carbs_g": 245,
+        "fats_g": 67
       },
       "meals": {
         "colazione": {
-          "id": "lunedi-colazione",
+          "id": "giovedi-colazione",
           "meal_type": "colazione",
-          "title": "Muesli croccante al cioccolato con latte parzialmente scremato",
-          "subtitle": "Colazione con cereali già aperti in dispensa",
+          "title": "Porridge d'avena con latte e confettura ai frutti di bosco",
+          "subtitle": "Porridge dolce senza frutta acida fresca dentro",
           "category": "Colazione",
-          "kcal": 328,
+          "kcal": 380,
           "macros": {
-            "proteins_g": 11,
-            "carbs_g": 40,
+            "proteins_g": 17,
+            "carbs_g": 47,
             "fats_g": 13
           },
           "ingredients": [
             {
-              "name": "Muesli croccante al cioccolato",
+              "name": "Esselunga Equilibrio Fiocchi di Avena",
               "qty": "50g",
               "category": "dispensa"
             },
             {
-              "name": "Latte parzialmente scremato UHT Esselunga",
-              "qty": "200ml",
-              "category": "latticini"
-            }
-          ],
-          "recipe_steps": [
-            "Versare 50g di muesli croccante in una tazza con 200ml di latte parzialmente scremato."
-          ],
-          "prep_time_min": 2,
-          "cook_time_min": 0,
-          "image_url": "/recipes/placeholder-dish.svg"
-        },
-        "pranzo": {
-          "id": "lunedi-pranzo",
-          "meal_type": "pranzo",
-          "title": "Zuppa Orogel Virtù di Leggerezza con penne rigate Esselunga",
-          "subtitle": "Verdure e cereali integrali surgelati con pasta al dente e olio EVO",
-          "category": "Legumi",
-          "kcal": 471,
-          "macros": {
-            "proteins_g": 15,
-            "carbs_g": 69,
-            "fats_g": 14
-          },
-          "ingredients": [
-            {
-              "name": "Orogel Virtù di Zuppa Leggerezza",
-              "qty": "250g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Penne rigate Esselunga",
-              "qty": "80g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Olio EVO Carapelli",
-              "qty": "10g",
-              "category": "condimenti"
-            }
-          ],
-          "recipe_steps": [
-            "Cuocere la zuppa Orogel Virtù di Leggerezza secondo istruzioni e unire le penne rigate al dente negli ultimi minuti.",
-            "Completare con 10g di olio EVO a crudo e succo di limone."
-          ],
-          "prep_time_min": 4,
-          "cook_time_min": 14,
-          "image_url": "/recipes/lunedi_pranzo.webp"
-        },
-        "spuntino_pomeriggio": {
-          "id": "lunedi-spuntino",
-          "meal_type": "spuntino_pomeriggio",
-          "title": "Torta cremosa allo yogurt al forno e mela Fuji Naturama",
-          "subtitle": "Torta fatta in casa con yogurt da smaltire, uova e amido Amizea",
-          "category": "Spuntino",
-          "kcal": 243,
-          "macros": {
-            "proteins_g": 9,
-            "carbs_g": 34,
-            "fats_g": 7
-          },
-          "ingredients": [
-            {
-              "name": "Torta cremosa allo yogurt (yogurt intero, uova, Amizea, limone)",
-              "qty": "1 fetta (~140g)",
+              "name": "Latte parzialmente scremato",
+              "qty": "250ml",
               "category": "latticini"
             },
             {
-              "name": "Esselunga Naturama Mele Fuji",
-              "qty": "150g",
-              "category": "frutta_verdura"
-            }
-          ],
-          "recipe_steps": [
-            "Cuocere la torta allo yogurt (750-800g yogurt intero, 3 uova, 65g Amizea, scorza di limone, dolcificando con Eritritolo naturale Eridania già in dispensa per zero zuccheri aggiunti) a 170°C per 50-55 min e gustare una fetta con mela Fuji lavata."
-          ],
-          "prep_time_min": 10,
-          "cook_time_min": 55,
-          "image_url": "/recipes/placeholder-dish.svg"
-        },
-        "cena": {
-          "id": "lunedi-cena",
-          "meal_type": "cena",
-          "title": "Mini filetti di pollo Naturama alla piastra con zucchine, carote e pane ai 6 cereali",
-          "subtitle": "Carne bianca senza antibiotici cotta al cuore",
-          "category": "Carne Bianca",
-          "kcal": 612,
-          "macros": {
-            "proteins_g": 45,
-            "carbs_g": 57,
-            "fats_g": 16
-          },
-          "ingredients": [
-            {
-              "name": "Esselunga Naturama mini filetti di pollo 350g",
-              "qty": "150g",
-              "category": "carne_pesce"
-            },
-            {
-              "name": "Zucchine fresche",
-              "qty": "150g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Carote fresche",
-              "qty": "100g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Esselunga Pane morbido ai 6 cereali",
-              "qty": "100g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Olio EVO Carapelli",
-              "qty": "10g",
-              "category": "condimenti"
-            }
-          ],
-          "recipe_steps": [
-            "Grigliare i mini filetti di pollo Naturama fino a cottura completa al cuore.",
-            "Saltare zucchine e carote a bastoncini e accompagnare con pane morbido ai 6 cereali tostato e olio EVO a crudo."
-          ],
-          "prep_time_min": 8,
-          "cook_time_min": 12,
-          "image_url": "/recipes/lunedi_cena.webp"
-        },
-        "dopocena": {
-          "id": "lunedi-dopocena",
-          "meal_type": "dopocena",
-          "title": "Clementine Esselunga e Grana Padano",
-          "subtitle": "Spuntino serale con agrumi di stagione e calcio",
-          "category": "Dopocena",
-          "kcal": 199,
-          "macros": {
-            "proteins_g": 11,
-            "carbs_g": 17,
-            "fats_g": 9
-          },
-          "ingredients": [
-            {
-              "name": "Esselunga clementine confezionate",
-              "qty": "150g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Grana Padano",
+              "name": "Confettura ai frutti di bosco senza zuccheri",
               "qty": "30g",
-              "category": "latticini"
-            }
-          ],
-          "recipe_steps": [
-            "Abbinare 150g di clementine con 30g di Grana Padano della scorta in frigo."
-          ],
-          "prep_time_min": 2,
-          "cook_time_min": 0,
-          "image_url": "/recipes/placeholder-dish.svg"
-        }
-      }
-    },
-    {
-      "id": "martedi-2026-12-01",
-      "day_name": "Martedì",
-      "date": "2026-12-08",
-      "daily_macros": {
-        "kcal": 2074,
-        "proteins_g": 87,
-        "carbs_g": 228,
-        "fats_g": 78
-      },
-      "meals": {
-        "colazione": {
-          "id": "martedi-colazione",
-          "meal_type": "colazione",
-          "title": "Porridge di fiocchi d'avena Esselunga Equilibrio con latte e Kiwi Sungold",
-          "subtitle": "Colazione calda ad alta fibra",
-          "category": "Colazione",
-          "kcal": 346,
-          "macros": {
-            "proteins_g": 14,
-            "carbs_g": 54,
-            "fats_g": 7
-          },
-          "ingredients": [
-            {
-              "name": "Esselunga Equilibrio Fiocchi di avena 300 g",
-              "qty": "50g",
               "category": "dispensa"
             },
             {
-              "name": "Latte parzialmente scremato UHT Esselunga",
-              "qty": "200ml",
-              "category": "latticini"
-            },
-            {
-              "name": "Kiwi Sungold",
-              "qty": "120g",
-              "category": "frutta_verdura"
+              "name": "Mandorle al naturale",
+              "qty": "10g",
+              "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Cuocere 50g di fiocchi d'avena Esselunga Equilibrio in 200ml di latte per 4-5 minuti.",
-            "Completare con Kiwi Sungold a fettine."
+            "Cuocere 50g di fiocchi d'avena nel latte per 4-5 minuti.",
+            "Completare con 30g di confettura Natù ai frutti di bosco e 10g di mandorle tritate."
           ],
           "prep_time_min": 2,
           "cook_time_min": 5,
           "image_url": "/recipes/placeholder-dish.svg"
         },
         "pranzo": {
-          "id": "martedi-pranzo",
+          "id": "giovedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Uova strapazzate ben cotte con insalata aromatica, datterini gialli e pane ai 6 cereali",
-          "subtitle": "Pasto proteico rapido con uova Esselunga allevate all'aperto",
-          "category": "Uova",
-          "kcal": 606,
+          "title": "Riso Carnaroli con lenticchie lessate, cipolle dorate e spinaci",
+          "subtitle": "Seconda quota di legumi usando Riso Carnaroli e lenticchie di casa",
+          "category": "Legumi",
+          "kcal": 665,
           "macros": {
-            "proteins_g": 26,
-            "carbs_g": 55,
-            "fats_g": 26
+            "proteins_g": 28,
+            "carbs_g": 92,
+            "fats_g": 18
           },
           "ingredients": [
             {
-              "name": "Esselunga Uova fresche da allevamento all'aperto",
-              "qty": "2 uova",
-              "category": "latticini"
-            },
-            {
-              "name": "Esselunga Insalata aromatica 150 g",
-              "qty": "150g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Esselunga Naturama Pomodoro datterino giallo",
-              "qty": "125g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Esselunga Pane morbido ai 6 cereali",
-              "qty": "100g",
+              "name": "Conad Riso Carnaroli",
+              "qty": "80g",
               "category": "dispensa"
             },
             {
-              "name": "Olio EVO Carapelli",
-              "qty": "10g",
-              "category": "condimenti"
-            }
-          ],
-          "recipe_steps": [
-            "Cuocere 2 uova strapazzate con mezzo olio EVO fino a completa rappresa.",
-            "Servire con insalata aromatica, pomodorini datterini gialli conditi col restante olio EVO e pane ai 6 cereali tostato."
-          ],
-          "prep_time_min": 6,
-          "cook_time_min": 10,
-          "image_url": "/recipes/martedi_pranzo.webp"
-        },
-        "spuntino_pomeriggio": {
-          "id": "martedi-spuntino",
-          "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt bianco intero con mela Fuji Naturama e mandorle",
-          "subtitle": "Smaltimento yogurt intero di casa con mela e frutta secca",
-          "category": "Spuntino",
-          "kcal": 276,
-          "macros": {
-            "proteins_g": 9,
-            "carbs_g": 28,
-            "fats_g": 14
-          },
-          "ingredients": [
-            {
-              "name": "Yogurt intero bianco",
-              "qty": "150g",
-              "category": "latticini"
-            },
-            {
-              "name": "Esselunga Naturama Mele Fuji",
-              "qty": "150g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Mandorle al naturale",
-              "qty": "15g",
-              "category": "dispensa"
-            }
-          ],
-          "recipe_steps": [
-            "Unire 150g di yogurt intero a mela Fuji lavata a dadini e 15g di mandorle."
-          ],
-          "prep_time_min": 3,
-          "cook_time_min": 0,
-          "image_url": "/recipes/placeholder-dish.svg"
-        },
-        "cena": {
-          "id": "martedi-cena",
-          "meal_type": "cena",
-          "title": "La Cina (Fuori casa): #192 Salmon Poke",
-          "subtitle": "Cena con Peppe e Dega — Riso, salmone, avocado, edamame, wakame e ponzu (14 €)",
-          "category": "Pesce",
-          "kcal": 685,
-          "macros": {
-            "carbs_g": 66,
-            "proteins_g": 36,
-            "fats_g": 26
-          },
-          "ingredients": [
-            {
-              "name": "Riso Gohan",
+              "name": "Lenticchie lessate Esselunga",
               "qty": "180g",
               "category": "dispensa"
             },
             {
-              "name": "Salmone fresco",
-              "qty": "130g",
-              "category": "carne_pesce"
-            },
-            {
-              "name": "Avocado",
-              "qty": "50g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Edamame e alghe wakame",
-              "qty": "80g",
-              "category": "frutta_verdura"
-            }
-          ],
-          "recipe_steps": [
-            "Ordinare alla carta il piatto #192 Salmon Poke (evitando formula All You Can Eat e salse maionese/fritti).",
-            "Accompagnare con acqua naturale o tè caldo al gelsomino."
-          ],
-          "prep_time_min": 0,
-          "cook_time_min": 0,
-          "image_url": "/recipes/martedi_cena.webp"
-        },
-        "dopocena": {
-          "id": "martedi-dopocena",
-          "meal_type": "dopocena",
-          "title": "Clementine Esselunga e cioccolato fondente extra",
-          "subtitle": "Chiusura serale leggera",
-          "category": "Dopocena",
-          "kcal": 161,
-          "macros": {
-            "proteins_g": 2,
-            "carbs_g": 25,
-            "fats_g": 5
-          },
-          "ingredients": [
-            {
-              "name": "Esselunga clementine confezionate",
+              "name": "Spinaci freschi",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Esselunga Cioccolato fondente extra 100 g",
-              "qty": "15g",
-              "category": "dispensa"
-            }
-          ],
-          "recipe_steps": [
-            "Consumare 150g di clementine con 15g di cioccolato fondente extra Esselunga."
-          ],
-          "prep_time_min": 2,
-          "cook_time_min": 0,
-          "image_url": "/recipes/placeholder-dish.svg"
-        }
-      }
-    },
-    {
-      "id": "mercoledi-2026-12-02",
-      "day_name": "Mercoledì",
-      "date": "2026-12-09",
-      "daily_macros": {
-        "kcal": 2003,
-        "proteins_g": 90,
-        "carbs_g": 198,
-        "fats_g": 77
-      },
-      "meals": {
-        "colazione": {
-          "id": "mercoledi-colazione",
-          "meal_type": "colazione",
-          "title": "Pane morbido ai 6 cereali tostato con crema di arachidi 100% Esselunga e latte",
-          "subtitle": "Colazione proteica con crema 100% arachidi tostate",
-          "category": "Colazione",
-          "kcal": 406,
-          "macros": {
-            "proteins_g": 16,
-            "carbs_g": 46,
-            "fats_g": 14
-          },
-          "ingredients": [
-            {
-              "name": "Esselunga Pane morbido ai 6 cereali",
-              "qty": "75g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Esselunga 100% Arachidi crema 180 g",
-              "qty": "15g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Latte parzialmente scremato UHT Esselunga",
-              "qty": "200ml",
-              "category": "latticini"
-            }
-          ],
-          "recipe_steps": [
-            "Tostare il pane ai 6 cereali, spalmare 15g di crema di arachidi 100% Esselunga e accompagnare con 200ml di latte."
-          ],
-          "prep_time_min": 3,
-          "cook_time_min": 2,
-          "image_url": "/recipes/placeholder-dish.svg"
-        },
-        "pranzo": {
-          "id": "mercoledi-pranzo",
-          "meal_type": "pranzo",
-          "title": "Pane morbido ai 6 cereali con Prosciutto Cotto Ferrarini e Insalata aromatica",
-          "subtitle": "Affettato cotto alta qualità sicuro in gravidanza con insalata lavata al bicarbonato",
-          "category": "Affettati Magri",
-          "kcal": 585,
-          "macros": {
-            "proteins_g": 30,
-            "carbs_g": 55,
-            "fats_g": 21
-          },
-          "ingredients": [
-            {
-              "name": "Ferrarini Prosciutto Cotto Alta Qualità 100 g",
-              "qty": "100g",
-              "category": "carne_pesce"
-            },
-            {
-              "name": "Esselunga Pane morbido ai 6 cereali",
-              "qty": "110g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Esselunga Insalata aromatica 150 g",
-              "qty": "150g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Olio EVO Carapelli",
-              "qty": "10g",
-              "category": "condimenti"
-            }
-          ],
-          "recipe_steps": [
-            "Lavare accuratamente l'insalata aromatica con bicarbonato Smart e acqua corrente.",
-            "Servire con 100g di prosciutto cotto alta qualità Ferrarini, pane ai 6 cereali tostato e olio EVO."
-          ],
-          "prep_time_min": 5,
-          "cook_time_min": 0,
-          "image_url": "/recipes/mercoledi_pranzo.webp"
-        },
-        "spuntino_pomeriggio": {
-          "id": "mercoledi-spuntino",
-          "meal_type": "spuntino_pomeriggio",
-          "title": "Torta cremosa allo yogurt al forno con confettura frutti di bosco",
-          "subtitle": "Merenda bilanciata fatta in casa",
-          "category": "Spuntino",
-          "kcal": 191,
-          "macros": {
-            "proteins_g": 9,
-            "carbs_g": 20,
-            "fats_g": 7
-          },
-          "ingredients": [
-            {
-              "name": "Torta cremosa allo yogurt",
-              "qty": "1 fetta (~150g)",
-              "category": "latticini"
-            },
-            {
-              "name": "Confettura ai frutti di bosco senza zuccheri",
-              "qty": "15g",
-              "category": "dispensa"
-            }
-          ],
-          "recipe_steps": [
-            "Servire una fetta di torta allo yogurt con un cucchiaino di confettura ai frutti di bosco."
-          ],
-          "prep_time_min": 2,
-          "cook_time_min": 0,
-          "image_url": "/recipes/placeholder-dish.svg"
-        },
-        "cena": {
-          "id": "mercoledi-cena",
-          "meal_type": "cena",
-          "title": "Uova al tegamino ben cotte con datterini gialli, capperi e pane ai 6 cereali",
-          "subtitle": "Cena rapida con cottura completa del tuorlo",
-          "category": "Uova",
-          "kcal": 607,
-          "macros": {
-            "proteins_g": 24,
-            "carbs_g": 56,
-            "fats_g": 26
-          },
-          "ingredients": [
-            {
-              "name": "Esselunga Uova fresche da allevamento all'aperto",
-              "qty": "2 uova",
-              "category": "latticini"
-            },
-            {
-              "name": "Esselunga Naturama Pomodoro datterino giallo",
-              "qty": "125g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Capperi Coop",
-              "qty": "10g",
-              "category": "condimenti"
-            },
-            {
-              "name": "Esselunga Pane morbido ai 6 cereali",
-              "qty": "110g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Olio EVO Carapelli",
-              "qty": "10g",
-              "category": "condimenti"
-            }
-          ],
-          "recipe_steps": [
-            "Cuocere i datterini gialli in padella con mezzo olio EVO e capperi dissalati.",
-            "Rompere 2 uova e cuocere con coperchio finché albume e tuorlo sono completamente sodi; servire con pane ai 6 cereali."
-          ],
-          "prep_time_min": 5,
-          "cook_time_min": 12,
-          "image_url": "/recipes/mercoledi_cena.webp"
-        },
-        "dopocena": {
-          "id": "mercoledi-dopocena",
-          "meal_type": "dopocena",
-          "title": "Kiwi Sungold e Grana Padano",
-          "subtitle": "Spuntino serale semplice",
-          "category": "Dopocena",
-          "kcal": 214,
-          "macros": {
-            "proteins_g": 11,
-            "carbs_g": 21,
-            "fats_g": 9
-          },
-          "ingredients": [
-            {
-              "name": "Kiwi Sungold",
-              "qty": "150g",
+              "name": "Cipolle dorate",
+              "qty": "40g",
               "category": "frutta_verdura"
             },
             {
               "name": "Grana Padano",
-              "qty": "30g",
+              "qty": "15g",
               "category": "latticini"
-            }
-          ],
-          "recipe_steps": [
-            "Sbucciare i Kiwi Sungold e gustare con 30g di Grana Padano."
-          ],
-          "prep_time_min": 2,
-          "cook_time_min": 0,
-          "image_url": "/recipes/placeholder-dish.svg"
-        }
-      }
-    },
-    {
-      "id": "giovedi-2026-12-03",
-      "day_name": "Giovedì",
-      "date": "2026-12-10",
-      "daily_macros": {
-        "kcal": 1770,
-        "proteins_g": 82,
-        "carbs_g": 227,
-        "fats_g": 57
-      },
-      "meals": {
-        "colazione": {
-          "id": "giovedi-colazione",
-          "meal_type": "colazione",
-          "title": "Cheerios integrali al miele con latte parzialmente scremato",
-          "subtitle": "Colazione leggera da dispensa",
-          "category": "Colazione",
-          "kcal": 280,
-          "macros": {
-            "proteins_g": 11,
-            "carbs_g": 46,
-            "fats_g": 5
-          },
-          "ingredients": [
-            {
-              "name": "Cheerios integrali al miele",
-              "qty": "50g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Latte parzialmente scremato UHT Esselunga",
-              "qty": "200ml",
-              "category": "latticini"
-            }
-          ],
-          "recipe_steps": [
-            "Versare 50g di Cheerios in una tazza con 200ml di latte parzialmente scremato."
-          ],
-          "prep_time_min": 2,
-          "cook_time_min": 0,
-          "image_url": "/recipes/placeholder-dish.svg"
-        },
-        "pranzo": {
-          "id": "giovedi-pranzo",
-          "meal_type": "pranzo",
-          "title": "Zuppa Orogel Virtù di Leggerezza con riso Carnaroli e insalatina di verze",
-          "subtitle": "Piatto unico con il secondo pacco Orogel e il riso Carnaroli già in dispensa",
-          "category": "Legumi",
-          "kcal": 470,
-          "macros": {
-            "proteins_g": 11,
-            "carbs_g": 74,
-            "fats_g": 13
-          },
-          "ingredients": [
-            {
-              "name": "Orogel Virtù di Zuppa Leggerezza",
-              "qty": "250g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Riso Carnaroli Conad",
-              "qty": "75g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Esselunga Insalatina di verze 200 g",
-              "qty": "100g",
-              "category": "frutta_verdura"
             },
             {
               "name": "Olio EVO Carapelli",
-              "qty": "10g",
+              "qty": "12g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Cuocere il riso Carnaroli insieme alla zuppa Orogel Virtù di Leggerezza con brodo vegetale leggero.",
-            "Accompagnare con insalatina di verze ben lavata e condita con olio EVO e succo di limone."
+            "Rosolare la cipolla dorata tritata in padella, unire le lenticchie lessate scolate e gli spinaci freschi.",
+            "Cuocere il Riso Carnaroli e mantecare il tutto con Grana Padano e olio EVO a crudo."
           ],
           "prep_time_min": 6,
-          "cook_time_min": 18,
+          "cook_time_min": 16,
           "image_url": "/recipes/giovedi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "giovedi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold e mandorle",
-          "subtitle": "Merenda proteica usando la ricotta fresca pastorizzata dello scontrino",
+          "title": "Yogurt intero Sterzing con muesli al cioccolato e clementine",
+          "subtitle": "Spuntino dolce e saziante di metà pomeriggio",
           "category": "Spuntino",
-          "kcal": 325,
+          "kcal": 308,
           "macros": {
-            "proteins_g": 14,
-            "carbs_g": 26,
-            "fats_g": 19
+            "proteins_g": 9,
+            "carbs_g": 41,
+            "fats_g": 12
           },
           "ingredients": [
             {
-              "name": "Caseificio Pugliese Ricotta Fresca 220 g",
-              "qty": "110g",
+              "name": "Yogurt intero bianco Sterzing Vipiteno",
+              "qty": "150g",
               "category": "latticini"
             },
             {
-              "name": "Kiwi Sungold",
-              "qty": "150g",
-              "category": "frutta_verdura"
+              "name": "Muesli croccante al cioccolato",
+              "qty": "25g",
+              "category": "dispensa"
             },
             {
-              "name": "Mandorle al naturale",
-              "qty": "12g",
-              "category": "dispensa"
+              "name": "Clementine e mandarini",
+              "qty": "150g",
+              "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Lavorare la ricotta fresca con cucchiaio e completare con Kiwi Sungold a dadini e mandorle."
+            "Mescolare 150g di yogurt intero Sterzing con 25g di muesli al cioccolato e servire con le clementine."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -1302,76 +1326,81 @@
         "cena": {
           "id": "giovedi-cena",
           "meal_type": "cena",
-          "title": "Esselunga filetto di branzino al forno con patate gialle bio, capperi e Insalatina Naturama",
-          "subtitle": "Pesce bianco leggero dello scontrino (senza merluzzo)",
-          "category": "Pesce",
-          "kcal": 536,
+          "title": "Filetto di branzino al forno con patate gialle, capperi e broccoletti",
+          "subtitle": "Pesce bianco fresco (senza merluzzo) con contorno di stagione",
+          "category": "Pesce Fresco",
+          "kcal": 542,
           "macros": {
-            "proteins_g": 45,
-            "carbs_g": 55,
-            "fats_g": 15
+            "proteins_g": 47,
+            "carbs_g": 47,
+            "fats_g": 18
           },
           "ingredients": [
             {
-              "name": "Esselunga filetto di branzino 200g",
+              "name": "Filetto di branzino",
               "qty": "200g",
-              "category": "carne_pesce"
+              "category": "pesce"
             },
             {
-              "name": "Esselunga Bio patate gialle biologiche 1 kg",
-              "qty": "300g",
+              "name": "Patate gialle",
+              "qty": "220g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Esselunga Naturama Insalatina 100 g",
-              "qty": "100g",
+              "name": "Broccoletti",
+              "qty": "200g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Capperi Coop",
+              "name": "Capperi",
               "qty": "10g",
               "category": "condimenti"
             },
             {
-              "name": "Olio EVO Carapelli",
+              "name": "Limone fresco",
               "qty": "10g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Olio EVO Carapelli",
+              "qty": "12g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Cuocere i filetti di branzino in forno a 190°C per 22-25 minuti con patate a fette sottili e capperi.",
-            "Servire con Insalatina Naturama lavata al bicarbonato e olio EVO a crudo."
+            "Disporre i filetti di branzino in teglia con patate gialle a fette sottili e capperi dissalati.",
+            "Cuocere a 190°C per 20 minuti e servire con i broccoletti al vapore conditi con limone e olio EVO."
           ],
-          "prep_time_min": 8,
-          "cook_time_min": 25,
+          "prep_time_min": 10,
+          "cook_time_min": 20,
           "image_url": "/recipes/giovedi_cena.webp"
         },
         "dopocena": {
           "id": "giovedi-dopocena",
           "meal_type": "dopocena",
-          "title": "Mela Fuji Naturama e cioccolato fondente extra Esselunga",
-          "subtitle": "Chiusura serale leggera",
+          "title": "Mela Fuji e Grana Padano",
+          "subtitle": "Frutta croccante e stagionato leggero prima di dormire",
           "category": "Dopocena",
-          "kcal": 159,
+          "kcal": 158,
           "macros": {
-            "proteins_g": 1,
-            "carbs_g": 26,
-            "fats_g": 5
+            "proteins_g": 7,
+            "carbs_g": 18,
+            "fats_g": 6
           },
           "ingredients": [
             {
-              "name": "Esselunga Naturama Mele Fuji",
+              "name": "Mele Fuji",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Esselunga Cioccolato fondente extra 100 g",
-              "qty": "15g",
-              "category": "dispensa"
+              "name": "Grana Padano",
+              "qty": "20g",
+              "category": "latticini"
             }
           ],
           "recipe_steps": [
-            "Tagliare la mela Fuji lavata a spicchi e gustare con 15g di cioccolato fondente."
+            "Gustare una mela Fuji ben lavata insieme a 20g di Grana Padano."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -1380,42 +1409,47 @@
       }
     },
     {
-      "id": "venerdi-2026-12-04",
+      "id": "venerdi-2026-12-11",
       "day_name": "Venerdì",
       "date": "2026-12-11",
       "daily_macros": {
-        "kcal": 1929,
-        "proteins_g": 122,
-        "carbs_g": 211,
-        "fats_g": 65
+        "kcal": 2071,
+        "proteins_g": 100,
+        "carbs_g": 226,
+        "fats_g": 75
       },
       "meals": {
         "colazione": {
           "id": "venerdi-colazione",
           "meal_type": "colazione",
-          "title": "Torta cremosa allo yogurt al forno e latte parzialmente scremato",
-          "subtitle": "Colazione morbida ad alto contenuto proteico",
+          "title": "Muesli croccante al cioccolato con latte e kiwi SunGold a parte",
+          "subtitle": "Colazione energetica di fine settimana",
           "category": "Colazione",
-          "kcal": 328,
+          "kcal": 393,
           "macros": {
-            "proteins_g": 19,
-            "carbs_g": 33,
+            "proteins_g": 12,
+            "carbs_g": 56,
             "fats_g": 13
           },
           "ingredients": [
             {
-              "name": "Torta cremosa allo yogurt",
-              "qty": "200g",
+              "name": "Muesli croccante al cioccolato",
+              "qty": "45g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Latte parzialmente scremato",
+              "qty": "200ml",
               "category": "latticini"
             },
             {
-              "name": "Latte parzialmente scremato UHT Esselunga",
-              "qty": "200ml",
-              "category": "latticini"
+              "name": "Kiwi Sungold",
+              "qty": "140g",
+              "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Servire una fetta abbondante di torta allo yogurt con 200ml di latte caldo."
+            "Versare 45g di muesli croccante al cioccolato in 200ml di latte e mangiare il kiwi SunGold a parte."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -1424,35 +1458,40 @@
         "pranzo": {
           "id": "venerdi-pranzo",
           "meal_type": "pranzo",
-          "title": "Mini filetti di pollo Naturama al limone con riso Carnaroli e insalatina di verze",
-          "subtitle": "Seconda porzione settimanale di carne bianca con riso della dispensa",
-          "category": "Carne Bianca",
-          "kcal": 596,
+          "title": "Uova strapazzate ben cotte con broccoletti, carote e pane ai 6 cereali",
+          "subtitle": "Seconda quota settimanale di uova cotte completamente",
+          "category": "Uova",
+          "kcal": 684,
           "macros": {
-            "proteins_g": 43,
-            "carbs_g": 74,
-            "fats_g": 13
+            "proteins_g": 32,
+            "carbs_g": 58,
+            "fats_g": 30
           },
           "ingredients": [
             {
-              "name": "Esselunga Naturama mini filetti di pollo 350g",
-              "qty": "150g",
-              "category": "carne_pesce"
+              "name": "Uova fresche",
+              "qty": "2 uova",
+              "category": "latticini"
             },
             {
-              "name": "Riso Carnaroli Conad",
-              "qty": "90g",
+              "name": "Broccoletti",
+              "qty": "160g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Carote fresche",
+              "qty": "150g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Esselunga Pane morbido ai 6 cereali",
+              "qty": "85g",
               "category": "dispensa"
             },
             {
-              "name": "Esselunga Insalatina di verze 200 g",
-              "qty": "100g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Limone fresco",
-              "qty": "succo q.b.",
-              "category": "frutta_verdura"
+              "name": "Grana Padano",
+              "qty": "15g",
+              "category": "latticini"
             },
             {
               "name": "Olio EVO Carapelli",
@@ -1461,70 +1500,85 @@
             }
           ],
           "recipe_steps": [
-            "Cuocere i mini filetti di pollo in padella con limone fino a completa cottura al cuore.",
-            "Servire con riso Carnaroli lessato e insalatina di verze lavata e condita con olio EVO."
+            "Cuocere al vapore o saltare in padella broccoletti e carote a rondelle.",
+            "Strapazzare 2 uova fino a cottura completa e omogenea (sicura in gravidanza), servire con pane ai 6 cereali, Grana Padano e olio EVO."
           ],
-          "prep_time_min": 8,
-          "cook_time_min": 15,
+          "prep_time_min": 6,
+          "cook_time_min": 12,
           "image_url": "/recipes/venerdi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "venerdi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold",
-          "subtitle": "Merenda leggera per finire la ricotta fresca",
+          "title": "Yogurt intero Sterzing con mandorle e mela Fuji",
+          "subtitle": "Merenda proteica con frutta di stagione",
           "category": "Spuntino",
-          "kcal": 255,
+          "kcal": 271,
           "macros": {
-            "proteins_g": 11,
-            "carbs_g": 25,
-            "fats_g": 13
+            "proteins_g": 9,
+            "carbs_g": 26,
+            "fats_g": 14
           },
           "ingredients": [
             {
-              "name": "Caseificio Pugliese Ricotta Fresca 220 g",
-              "qty": "110g",
+              "name": "Yogurt intero bianco Sterzing Vipiteno",
+              "qty": "150g",
               "category": "latticini"
             },
             {
-              "name": "Kiwi Sungold",
-              "qty": "150g",
+              "name": "Mandorle al naturale",
+              "qty": "15g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Mele Fuji",
+              "qty": "140g",
               "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Servire 110g di ricotta fresca con Kiwi Sungold a fettine."
+            "Unire 15g di mandorle a 150g di yogurt intero Sterzing e accompagnare con una mela Fuji."
           ],
-          "prep_time_min": 3,
+          "prep_time_min": 2,
           "cook_time_min": 0,
           "image_url": "/recipes/placeholder-dish.svg"
         },
         "cena": {
           "id": "venerdi-cena",
           "meal_type": "cena",
-          "title": "Fettine di scottona Naturama alla piastra con broccoletti bio e patate gialle bio",
-          "subtitle": "Unico pasto settimanale di carne rossa ben cotta",
-          "category": "Carne Rossa",
-          "kcal": 543,
+          "title": "Mini filetti di pollo al limone e senape Maille con riso Carnaroli e finocchi",
+          "subtitle": "Seconda porzione di carne bianca dal freezer e senape di casa",
+          "category": "Carne Bianca",
+          "kcal": 605,
           "macros": {
-            "proteins_g": 38,
-            "carbs_g": 59,
-            "fats_g": 17
+            "proteins_g": 45,
+            "carbs_g": 67,
+            "fats_g": 14
           },
           "ingredients": [
             {
-              "name": "Esselunga Naturama scottona fettine 300g",
-              "qty": "120g",
-              "category": "carne_pesce"
+              "name": "Petti di pollo",
+              "qty": "160g",
+              "category": "carne"
             },
             {
-              "name": "Esselunga Bio broccoletti biologici 500 g",
-              "qty": "250g",
+              "name": "Conad Riso Carnaroli",
+              "qty": "75g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Finocchio fresco",
+              "qty": "180g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Esselunga Bio patate gialle biologiche 1 kg",
-              "qty": "280g",
+              "name": "Maille Senape all'Antica",
+              "qty": "10g",
+              "category": "condimenti"
+            },
+            {
+              "name": "Limone fresco",
+              "qty": "10g",
               "category": "frutta_verdura"
             },
             {
@@ -1534,39 +1588,39 @@
             }
           ],
           "recipe_steps": [
-            "Arrostire le patate a cubetti in forno con rosmarino e metà olio EVO.",
-            "Cuocere a vapore o in padella i broccoletti e grigliare ben cotte le fettine di scottona Naturama."
+            "Cuocere i mini filetti di pollo in padella con succo di limone e senape all'antica Maille fino a cottura completa.",
+            "Servire con Riso Carnaroli bollito e finocchi tagliati sottili conditi con olio EVO a crudo."
           ],
           "prep_time_min": 8,
-          "cook_time_min": 22,
+          "cook_time_min": 16,
           "image_url": "/recipes/venerdi_cena.webp"
         },
         "dopocena": {
           "id": "venerdi-dopocena",
           "meal_type": "dopocena",
-          "title": "Albicocche secche bio e Grana Padano",
-          "subtitle": "Chiusura settimanale con scorte della dispensa",
+          "title": "Clementine fresche e cioccolato fondente extra Esselunga",
+          "subtitle": "Chiusura settimanale leggera",
           "category": "Dopocena",
-          "kcal": 207,
+          "kcal": 118,
           "macros": {
-            "proteins_g": 11,
-            "carbs_g": 20,
-            "fats_g": 9
+            "proteins_g": 2,
+            "carbs_g": 19,
+            "fats_g": 4
           },
           "ingredients": [
             {
-              "name": "Albicocche secche bio Verso Natura",
-              "qty": "30g",
-              "category": "dispensa"
+              "name": "Clementine e mandarini",
+              "qty": "120g",
+              "category": "frutta_verdura"
             },
             {
-              "name": "Grana Padano",
-              "qty": "30g",
-              "category": "latticini"
+              "name": "Cioccolato fondente extra Esselunga",
+              "qty": "10g",
+              "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Abbinare 30g di albicocche secche bio con 30g di Grana Padano."
+            "Gustare le clementine fresche con 10g di cioccolato fondente extra Esselunga."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,

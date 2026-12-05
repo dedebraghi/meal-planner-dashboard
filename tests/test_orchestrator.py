@@ -652,6 +652,66 @@ class TestDispensaPrecedenceAndConsumptionFallback(unittest.TestCase):
             updated_inv = json.loads(inv_file.read_text(encoding="utf-8"))
             self.assertEqual(updated_inv["sections"][0]["items"], [])
 
+    @patch("scripts.weekly_orchestrator.time.sleep")
+    def test_call_gemini_with_fallback_retries_transient_and_falls_back(self, mock_sleep):
+        from scripts.weekly_orchestrator import _call_gemini_with_fallback, DEFAULT_GEMINI_MODELS
+
+        self.assertIn("gemini-3.7-flash", DEFAULT_GEMINI_MODELS)
+        self.assertIn("gemini-3.6-flash", DEFAULT_GEMINI_MODELS)
+
+        mock_client = MagicMock()
+        ok_resp = MagicMock()
+        ok_resp.text = "{}"
+        mock_client.models.generate_content.side_effect = [
+            RuntimeError("503 UNAVAILABLE"),
+            RuntimeError("503 UNAVAILABLE"),
+            ok_resp,
+        ]
+
+        res = _call_gemini_with_fallback(mock_client, "test", max_retries_per_model=2)
+        self.assertIs(res, ok_resp)
+        self.assertEqual(mock_client.models.generate_content.call_count, 3)
+        mock_sleep.assert_called_once_with(2)
+
+    @patch("scripts.weekly_orchestrator._call_antigravity_cli_fallback")
+    @patch("google.genai.Client", create=True)
+    def test_generate_weekly_plan_uses_antigravity_cli_fallback_when_api_fails(
+        self, mock_client_cls, mock_cli
+    ):
+        mock_client = MagicMock()
+        mock_client.models.generate_content.side_effect = RuntimeError("503 UNAVAILABLE")
+        mock_client_cls.return_value = mock_client
+
+        valid_payload = json.loads(json.dumps(SAMPLE_VALID_WEEK))
+        valid_payload["days"][0]["meals"]["pranzo"]["title"] = "CLI Fallback Dish"
+        mock_cli.return_value = json.dumps(valid_payload)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            inv = tmp / "inv.json"
+            inv.write_text(json.dumps({"sections": []}), encoding="utf-8")
+            pref = tmp / "pref.json"
+            pref.write_text(json.dumps({"profiles": {}}), encoding="utf-8")
+            prices = tmp / "prices.json"
+            prices.write_text(json.dumps({"products": {}}), encoding="utf-8")
+            fb = tmp / "fb.json"
+            fb.write_text(json.dumps({"eaten_meals": {}, "disliked_combinations": [], "meal_notes": {}}), encoding="utf-8")
+
+            with patch("scripts.weekly_orchestrator.time.sleep"):
+                plan = generate_weekly_plan(
+                    datetime(2026, 12, 5),
+                    datetime(2026, 12, 11),
+                    "2026-W49",
+                    api_key="dummy-key",
+                    inventory_path=inv,
+                    preferences_path=pref,
+                    prices_path=prices,
+                    feedback_path=fb,
+                    allow_cli_fallback=True,
+                )
+            mock_cli.assert_called_once()
+            self.assertEqual(plan["days"][0]["meals"]["pranzo"]["title"], "CLI Fallback Dish")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,8 @@ Coordinates the complete end-to-end Saturday automation cycle:
 import os
 import sys
 import json
+import time
+import shutil
 import hashlib
 import logging
 import argparse
@@ -57,7 +59,12 @@ DISPENSA_SYNC_STATE_PATH = DATA_DIR / "dispensa_sync_state.json"
 DEFAULT_DISPENSA_DIR = Path(r"G:\Il mio Drive\Assistente Personale\File utili per Jarvis\Dispensa")
 SUPPORTED_PHOTO_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
 VALID_INVENTORY_STATUSES = {"disponibile", "da_smaltire", "in_esaurimento", "riservato"}
-DEFAULT_GEMINI_MODELS = ("gemini-4-hydrogen", "gemini-3.8-flash")
+DEFAULT_GEMINI_MODELS = (
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+)
 CART_FILLER_SCRIPT = SCRIPTS_DIR / "esselunga_cart_filler.py"
 IMAGE_GENERATOR_SCRIPT = SCRIPTS_DIR / "generate_dish_images.py"
 DEFAULT_ALERT_SCRIPT = Path(r"C:\Users\david\Desktop\Progetti\telegram-antigravity-bridge\send_alert.py")
@@ -229,12 +236,18 @@ def _extract_json_payload(raw_text: str) -> Any:
     return json.loads(cleaned)
 
 
+def _is_transient_gemini_error(err: Exception) -> bool:
+    msg = str(err).upper()
+    return any(tok in msg for tok in ("503", "429", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "HIGH DEMAND", "TIMEOUT"))
+
+
 def _call_gemini_with_fallback(
     client: Any,
     contents: Any,
     response_mime_type: Optional[str] = None,
+    max_retries_per_model: int = 2,
 ) -> Any:
-    """Calls Gemini generate_content iterating over DEFAULT_GEMINI_MODELS until one succeeds."""
+    """Calls Gemini generate_content iterating over DEFAULT_GEMINI_MODELS with transient retry."""
     last_err: Optional[Exception] = None
     gen_config = None
     if response_mime_type:
@@ -247,18 +260,80 @@ def _call_gemini_with_fallback(
             gen_config = None
 
     for model_name in DEFAULT_GEMINI_MODELS:
-        try:
-            kwargs: Dict[str, Any] = {"model": model_name, "contents": contents}
-            if gen_config is not None:
-                kwargs["config"] = gen_config
-            return client.models.generate_content(**kwargs)
-        except Exception as err:
-            last_err = err
-            logger.warning(f"Gemini model '{model_name}' failed: {err}")
+        for attempt in range(1, max_retries_per_model + 1):
+            try:
+                kwargs: Dict[str, Any] = {"model": model_name, "contents": contents}
+                if gen_config is not None:
+                    kwargs["config"] = gen_config
+                return client.models.generate_content(**kwargs)
+            except Exception as err:
+                last_err = err
+                if attempt < max_retries_per_model and _is_transient_gemini_error(err):
+                    wait_s = 2 * attempt
+                    logger.warning(
+                        f"Gemini model '{model_name}' transient error (attempt {attempt}/{max_retries_per_model}): {err}. Retrying in {wait_s}s..."
+                    )
+                    time.sleep(wait_s)
+                    continue
+                logger.warning(f"Gemini model '{model_name}' failed: {err}")
+                break
 
     if last_err is not None:
         raise last_err
     raise RuntimeError("No Gemini models configured.")
+
+
+def _call_antigravity_cli_fallback(
+    prompt: str,
+    logs_dir: Path = LOGS_DIR,
+    timeout: int = 240,
+) -> Optional[str]:
+    """Invokes local Antigravity CLI (agy -p) as a fallback when Gemini API models fail."""
+    agy_bin = shutil.which("agy")
+    if not agy_bin:
+        default_agy = Path(r"C:\Users\david\AppData\Local\agy\bin\agy.exe")
+        if default_agy.exists():
+            agy_bin = str(default_agy)
+    if not agy_bin:
+        logger.warning("Antigravity CLI (agy) not found; skipping CLI fallback.")
+        return None
+
+    logs_dir.mkdir(parents=True, exist_ok=True)
+    prompt_file = logs_dir / "antigravity_fallback_prompt.txt"
+    try:
+        prompt_file.write_text(prompt, encoding="utf-8")
+        logger.info("Invoking local Antigravity CLI (agy) fallback for weekly meal plan generation...")
+        res = subprocess.run(
+            [
+                agy_bin,
+                "--disable-slash-commands",
+                "--output-format",
+                "text",
+                "-p",
+                f"Read the file {prompt_file} and return ONLY the raw valid JSON requested, with no markdown fences or extra commentary.",
+            ],
+            cwd=str(PROJECT_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+        if res.returncode == 0 and res.stdout and res.stdout.strip():
+            logger.info("Antigravity CLI fallback returned a response.")
+            return res.stdout.strip()
+        logger.warning(
+            f"Antigravity CLI fallback exited with code {res.returncode}: {(res.stderr or res.stdout or '').strip()[:300]}"
+        )
+        return None
+    except Exception as cli_err:
+        logger.warning(f"Antigravity CLI fallback failed: {cli_err}")
+        return None
+    finally:
+        try:
+            if prompt_file.exists():
+                prompt_file.unlink()
+        except Exception:
+            pass
 
 
 def git_pull_latest(repo_dir: Path = PROJECT_ROOT, dry_run: bool = False) -> bool:
@@ -985,13 +1060,14 @@ def generate_weekly_plan(
     preferences_path: Path = PREFERENCES_PATH,
     prices_path: Path = CATALOG_PRICES_PATH,
     feedback_path: Path = MEAL_FEEDBACK_PATH,
+    allow_cli_fallback: bool = False,
 ) -> Dict[str, Any]:
     """
     Generates genuine weekly meal plan with 35 meals, 2063 kcal target, 14 protein slots,
     and Pizza Margherita free meal on Saturday dinner.
     Follows pantry-first priority (da_smaltire -> disponibile -> differential shopping)
-    using Gemini API ('gemini-4-hydrogen' with 'gemini-3.8-flash' fallback).
-    Falls back to verified Dr. Caglioni seasonal plan when API is unavailable or offline.
+    using Gemini API (with retry & fallback across Gemini 4/3.8/3.7/3.6) and local Antigravity CLI fallback.
+    Falls back to verified Dr. Caglioni seasonal plan when all AI providers are unavailable.
     """
     logger.info(f"Generating weekly meal plan for week {week_id} ({week_start.strftime('%Y-%m-%d')} to {week_end.strftime('%Y-%m-%d')})...")
 
@@ -1003,8 +1079,145 @@ def generate_weekly_plan(
     # Check for Gemini API Key
     effective_api_key = resolve_gemini_api_key(api_key)
 
+    def _is_valid_generated_plan(parsed: Any) -> bool:
+        return (
+            isinstance(parsed, dict)
+            and isinstance(parsed.get("days"), list)
+            and len(parsed["days"]) == 7
+            and all(
+                isinstance(d, dict) and isinstance(d.get("meals"), dict) and len(d["meals"]) == 5
+                for d in parsed["days"]
+            )
+        )
+
     gemini_plan = None
-    if effective_api_key:
+    prompt: Optional[str] = None
+    if effective_api_key or allow_cli_fallback:
+        inventory = load_inventory(inventory_path)
+        priority_buckets = format_inventory_by_priority(inventory)
+        preferences = load_preferences(preferences_path)
+        catalog_prices = load_catalog_prices(prices_path)
+        consumed_summary = load_recent_consumed_summary(feedback_path)
+        active_disliked = load_active_disliked_combinations(
+            feedback_path=feedback_path,
+            reference_date=week_start,
+        )
+
+        disliked_clause = ""
+        if active_disliked:
+            combo_descriptions = "; ".join(
+                f"{c.get('label', c.get('id'))} (esclusa fino al {c.get('retest_after')})"
+                for c in active_disliked
+            )
+            disliked_clause = (
+                f" COMBINAZIONI DA EVITARE (non escludere i singoli ingredienti separati, evita solo di abbinarli nello stesso piatto fino alla data indicata): {combo_descriptions}."
+            )
+
+        recent_notes = load_recent_meal_notes(feedback_path=feedback_path)
+        notes_clause = ""
+        if recent_notes:
+            notes_clause = (
+                " NOTE UTENTE SUI PASTI PRECEDENTI (usale per gestire dispensa, gusti, porzioni e sostituzioni): "
+                + "; ".join(
+                    f"[{n.get('date', '')} - {n.get('title', n.get('meal_id', ''))}]: {n.get('text', '').strip()}"
+                    for n in recent_notes
+                )
+                + "."
+            )
+
+        da_smaltire_txt = "; ".join(priority_buckets["da_smaltire"]) or "nessuno"
+        disponibile_txt = "; ".join(priority_buckets["disponibile"]) or "nessuno"
+        in_esaurimento_txt = "; ".join(priority_buckets["in_esaurimento"]) or "nessuno"
+        riservati_txt = "; ".join(priority_buckets["riservati"]) or "nessuno"
+
+        eaten_titles = [
+            f"{e.get('date', '')} {e.get('title', '')}".strip()
+            for e in consumed_summary.get("eaten_meals", [])[-14:]
+        ]
+        consumed_txt = "; ".join(eaten_titles) or "nessun dato registrato"
+
+        products_map = catalog_prices.get("products", {})
+        price_samples = []
+        if isinstance(products_map, dict):
+            for prod_name, meta in list(products_map.items())[:40]:
+                if isinstance(meta, dict) and meta.get("last_price_eur") is not None:
+                    price_samples.append(f"{prod_name}: €{meta['last_price_eur']}")
+        prices_txt = "; ".join(price_samples) or "listino non disponibile"
+
+        davide_dislikes = ", ".join(
+            preferences.get("profiles", {}).get("davide", {}).get("dislikes", [])
+        ) or "merluzzo, nasello, fiocchi di latte, farro"
+        cecilia_forbidden = "; ".join(
+            preferences.get("profiles", {}).get("cecilia", {})
+            .get("pregnancy_safety_rules", {})
+            .get("forbidden", [])
+        ) or "affettati crudi, pesce crudo/affumicato, formaggi non pastorizzati, uova/carni poco cotte"
+
+        schema_example = {
+            "week_id": week_id,
+            "week_start": week_start.strftime("%Y-%m-%d"),
+            "week_end": week_end.strftime("%Y-%m-%d"),
+            "macro_target": DR_CAGLIONI_TARGET,
+            "cart_summary": {
+                "total_estimated_eur": 0.0,
+                "items_count": 0,
+                "cart_url": DEFAULT_ESSELUNGA_CART_URL,
+                "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "store": "Esselunga",
+                "grouped_items": [
+                    {
+                        "category": "Frutta e Verdura",
+                        "items": [{"name": "Nome esatto prodotto Esselunga", "qty": "500 g", "estimated_eur": 2.5}],
+                    }
+                ],
+            },
+            "days": [
+                {
+                    "id": f"sabato-{week_start.strftime('%Y-%m-%d')}",
+                    "day_name": "Sabato",
+                    "date": week_start.strftime("%Y-%m-%d"),
+                    "daily_macros": {"kcal": 2063, "carbs_g": 251, "proteins_g": 112, "fats_g": 68},
+                    "meals": {
+                        "colazione": {
+                            "id": "sabato-colazione",
+                            "meal_type": "colazione",
+                            "title": "...",
+                            "category": "Colazione",
+                            "kcal": 400,
+                            "macros": {"carbs_g": 55, "proteins_g": 15, "fats_g": 10},
+                            "ingredients": [{"name": "...", "qty": "150 g", "category": "dispensa"}],
+                            "recipe_steps": ["..."],
+                            "image_url": "/recipes/sabato_colazione.webp",
+                        }
+                    },
+                }
+            ],
+        }
+
+        prompt = (
+            f"Genera il piano nutrizionale e ricette settimanali per la settimana {week_id} "
+            f"dal {week_start.strftime('%d/%m/%Y')} al {week_end.strftime('%d/%m/%Y')} "
+            "secondo la prescrizione del Dr. Caglioni: 2063 kcal/die, 112g proteine, 251g carboidrati, 68g grassi, 42g fibre. "
+            "Rotazione proteica esatta su 14 pasti principali: 3 carne, 3 pesce, 2 uova, 2 legumi, 2 formaggi, 1 vegetale/tofu, 1 pasto libero (Pizza Margherita sabato sera). "
+            "OGNI pranzo e cena (eccetto il pasto libero) deve includere una fonte proteica chiara e bilanciata.\n\n"
+            "ORDINE OBBLIGATORIO DI PIANIFICAZIONE (DISPENSA & SCADENZE PRIMA DI TUTTO, SPESA SOLO IN ULTIMA SPIAGGIA):\n"
+            f"1) DA SMALTIRE & SCADENZE IMMINENTI (priorità #1 assoluta, da consumare tra Sabato e Lunedì prima di qualsiasi acquisto; NON inserire nelle ricette voci marcate con scadenza superata/TMC 2025 o 'verificare/scartare'): {da_smaltire_txt}.\n"
+            f"2) GIÀ DISPONIBILE IN CASA (priorità #2: costruisci l'intero menù spremendo queste scorte e rispettando rigorosamente le quantità reali rimaste, senza mai superare i grammi presenti in casa; Sabato colazione e Sabato pranzo DEVONO usare al 100% ingredienti già in casa): {disponibile_txt}.\n"
+            f"3) INTEGRAZIONE & SPESA DIFFERENZIALE (SOLO ULTIMA SPIAGGIA — cart_summary.grouped_items): solo dopo aver massimizzato ciò che è in casa, inserisci in lista della spesa ESCLUSIVAMENTE ciò che manca fisicamente per coprire la settimana dietetica o ciò che è 'in_esaurimento' ({in_esaurimento_txt}) se serve nelle ricette. NON comprare doppioni di prodotti già presenti in casa.\n"
+            f"4) RISERVATI (non usare mai nelle ricette): {riservati_txt}.\n\n"
+            f"CONSUMI REALI SETTIMANA APPENA PASSATA: {consumed_txt}.\n"
+            f"PREFERENZE & VINCOLI: escludi sempre per Davide [{davide_dislikes}]; regole gravidanza/toxo-negativa Cecilia [{cecilia_forbidden}]. "
+            "Usa frutta e verdura rigorosamente di stagione in Italia e più locali possibile (es. mele del Trentino, agrumi e kiwi italiani, verdure invernali italiane). "
+            "Usa esclusivamente nomi di prodotti precisi e univoci (mai opzioni generiche tipo A o B). "
+            "Mantieni gli image_url coerenti con /recipes/<giorno>_<slot>.webp (es. sabato_pranzo.webp, domenica_cena.webp).\n"
+            f"PREZZI NOTI ESSELUNGA (per nomi esatti e stime realistiche in cart_summary): {prices_txt}."
+            f"{disliked_clause}{notes_clause}\n\n"
+            "Restituisci esclusivamente JSON valido con esattamente 7 giorni (Sabato..Venerdì) e 5 pasti per giorno "
+            "(colazione, pranzo, spuntino_pomeriggio, cena, dopocena), seguendo questo schema:\n"
+            f"{json.dumps(schema_example, ensure_ascii=False)}"
+        )
+
+    if effective_api_key and prompt:
         try:
             logger.info(
                 f"Attempting Gemini AI pantry-first recipe generation via google.genai "
@@ -1013,130 +1226,6 @@ def generate_weekly_plan(
             from google import genai
             client = genai.Client(api_key=effective_api_key)
 
-            inventory = load_inventory(inventory_path)
-            priority_buckets = format_inventory_by_priority(inventory)
-            preferences = load_preferences(preferences_path)
-            catalog_prices = load_catalog_prices(prices_path)
-            consumed_summary = load_recent_consumed_summary(feedback_path)
-            active_disliked = load_active_disliked_combinations(
-                feedback_path=feedback_path,
-                reference_date=week_start,
-            )
-
-            disliked_clause = ""
-            if active_disliked:
-                combo_descriptions = "; ".join(
-                    f"{c.get('label', c.get('id'))} (esclusa fino al {c.get('retest_after')})"
-                    for c in active_disliked
-                )
-                disliked_clause = (
-                    f" COMBINAZIONI DA EVITARE (non escludere i singoli ingredienti separati, evita solo di abbinarli nello stesso piatto fino alla data indicata): {combo_descriptions}."
-                )
-
-            recent_notes = load_recent_meal_notes(feedback_path=feedback_path)
-            notes_clause = ""
-            if recent_notes:
-                notes_clause = (
-                    " NOTE UTENTE SUI PASTI PRECEDENTI (usale per gestire dispensa, gusti, porzioni e sostituzioni): "
-                    + "; ".join(
-                        f"[{n.get('date', '')} - {n.get('title', n.get('meal_id', ''))}]: {n.get('text', '').strip()}"
-                        for n in recent_notes
-                    )
-                    + "."
-                )
-
-            da_smaltire_txt = "; ".join(priority_buckets["da_smaltire"]) or "nessuno"
-            disponibile_txt = "; ".join(priority_buckets["disponibile"]) or "nessuno"
-            in_esaurimento_txt = "; ".join(priority_buckets["in_esaurimento"]) or "nessuno"
-            riservati_txt = "; ".join(priority_buckets["riservati"]) or "nessuno"
-
-            eaten_titles = [
-                f"{e.get('date', '')} {e.get('title', '')}".strip()
-                for e in consumed_summary.get("eaten_meals", [])[-14:]
-            ]
-            consumed_txt = "; ".join(eaten_titles) or "nessun dato registrato"
-
-            products_map = catalog_prices.get("products", {})
-            price_samples = []
-            if isinstance(products_map, dict):
-                for prod_name, meta in list(products_map.items())[:40]:
-                    if isinstance(meta, dict) and meta.get("last_price_eur") is not None:
-                        price_samples.append(f"{prod_name}: €{meta['last_price_eur']}")
-            prices_txt = "; ".join(price_samples) or "listino non disponibile"
-
-            davide_dislikes = ", ".join(
-                preferences.get("profiles", {}).get("davide", {}).get("dislikes", [])
-            ) or "merluzzo, nasello, fiocchi di latte, farro"
-            cecilia_forbidden = "; ".join(
-                preferences.get("profiles", {}).get("cecilia", {})
-                .get("pregnancy_safety_rules", {})
-                .get("forbidden", [])
-            ) or "affettati crudi, pesce crudo/affumicato, formaggi non pastorizzati, uova/carni poco cotte"
-
-            schema_example = {
-                "week_id": week_id,
-                "week_start": week_start.strftime("%Y-%m-%d"),
-                "week_end": week_end.strftime("%Y-%m-%d"),
-                "macro_target": DR_CAGLIONI_TARGET,
-                "cart_summary": {
-                    "total_estimated_eur": 0.0,
-                    "items_count": 0,
-                    "cart_url": DEFAULT_ESSELUNGA_CART_URL,
-                    "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "store": "Esselunga",
-                    "grouped_items": [
-                        {
-                            "category": "Frutta e Verdura",
-                            "items": [{"name": "Nome esatto prodotto Esselunga", "qty": "500 g", "estimated_eur": 2.5}],
-                        }
-                    ],
-                },
-                "days": [
-                    {
-                        "id": f"sabato-{week_start.strftime('%Y-%m-%d')}",
-                        "day_name": "Sabato",
-                        "date": week_start.strftime("%Y-%m-%d"),
-                        "daily_macros": {"kcal": 2063, "carbs_g": 251, "proteins_g": 112, "fats_g": 68},
-                        "meals": {
-                            "colazione": {
-                                "id": "sabato-colazione",
-                                "meal_type": "colazione",
-                                "title": "...",
-                                "category": "Colazione",
-                                "kcal": 400,
-                                "macros": {"carbs_g": 55, "proteins_g": 15, "fats_g": 10},
-                                "ingredients": [{"name": "...", "qty": "150 g", "category": "dispensa"}],
-                                "recipe_steps": ["..."],
-                                "image_url": "/recipes/sabato_colazione.webp",
-                            }
-                        },
-                    }
-                ],
-            }
-
-            prompt = (
-                f"Genera il piano nutrizionale e ricette settimanali per la settimana {week_id} "
-                f"dal {week_start.strftime('%d/%m/%Y')} al {week_end.strftime('%d/%m/%Y')} "
-                "secondo la prescrizione del Dr. Caglioni: 2063 kcal/die, 112g proteine, 251g carboidrati, 68g grassi, 42g fibre. "
-                "Rotazione proteica esatta su 14 pasti principali: 3 carne, 3 pesce, 2 uova, 2 legumi, 2 formaggi, 1 vegetale/tofu, 1 pasto libero (Pizza Margherita sabato sera). "
-                "OGNI pranzo e cena (eccetto il pasto libero) deve includere una fonte proteica chiara e bilanciata.\n\n"
-                "ORDINE OBBLIGATORIO DI PIANIFICAZIONE (DISPENSA & SCADENZE PRIMA DI TUTTO, SPESA SOLO IN ULTIMA SPIAGGIA):\n"
-                f"1) DA SMALTIRE & SCADENZE IMMINENTI (priorità #1 assoluta, da consumare tra Sabato e Lunedì prima di qualsiasi acquisto; NON inserire nelle ricette voci marcate con scadenza superata/TMC 2025 o 'verificare/scartare'): {da_smaltire_txt}.\n"
-                f"2) GIÀ DISPONIBILE IN CASA (priorità #2: costruisci l'intero menù spremendo queste scorte e rispettando rigorosamente le quantità reali rimaste, senza mai superare i grammi presenti in casa; Sabato colazione e Sabato pranzo DEVONO usare al 100% ingredienti già in casa): {disponibile_txt}.\n"
-                f"3) INTEGRAZIONE & SPESA DIFFERENZIALE (SOLO ULTIMA SPIAGGIA — cart_summary.grouped_items): solo dopo aver massimizzato ciò che è in casa, inserisci in lista della spesa ESCLUSIVAMENTE ciò che manca fisicamente per coprire la settimana dietetica o ciò che è 'in_esaurimento' ({in_esaurimento_txt}) se serve nelle ricette. NON comprare doppioni di prodotti già presenti in casa.\n"
-                f"4) RISERVATI (non usare mai nelle ricette): {riservati_txt}.\n\n"
-                f"CONSUMI REALI SETTIMANA APPENA PASSATA: {consumed_txt}.\n"
-                f"PREFERENZE & VINCOLI: escludi sempre per Davide [{davide_dislikes}]; regole gravidanza/toxo-negativa Cecilia [{cecilia_forbidden}]. "
-                "Usa frutta e verdura rigorosamente di stagione in Italia e più locali possibile (es. mele del Trentino, agrumi e kiwi italiani, verdure invernali italiane). "
-                "Usa esclusivamente nomi di prodotti precisi e univoci (mai opzioni generiche tipo A o B). "
-                "Mantieni gli image_url coerenti con /recipes/<giorno>_<slot>.webp (es. sabato_pranzo.webp, domenica_cena.webp).\n"
-                f"PREZZI NOTI ESSELUNGA (per nomi esatti e stime realistiche in cart_summary): {prices_txt}."
-                f"{disliked_clause}{notes_clause}\n\n"
-                "Restituisci esclusivamente JSON valido con esattamente 7 giorni (Sabato..Venerdì) e 5 pasti per giorno "
-                "(colazione, pranzo, spuntino_pomeriggio, cena, dopocena), seguendo questo schema:\n"
-                f"{json.dumps(schema_example, ensure_ascii=False)}"
-            )
-
             response = _call_gemini_with_fallback(
                 client,
                 prompt,
@@ -1144,19 +1233,25 @@ def generate_weekly_plan(
             )
             if response and response.text:
                 parsed = _extract_json_payload(response.text)
-                if (
-                    isinstance(parsed, dict)
-                    and isinstance(parsed.get("days"), list)
-                    and len(parsed["days"]) == 7
-                    and all(
-                        isinstance(d, dict) and isinstance(d.get("meals"), dict) and len(d["meals"]) == 5
-                        for d in parsed["days"]
-                    )
-                ):
+                if _is_valid_generated_plan(parsed):
                     gemini_plan = parsed
                     logger.info("Gemini API generated valid 7-day pantry-first meal plan successfully.")
         except Exception as gemini_err:
-            logger.warning(f"Gemini API generation note: {gemini_err}. Proceeding with clinical seasonal plan.")
+            logger.warning(f"Gemini API generation note: {gemini_err}.")
+
+    if gemini_plan is None and allow_cli_fallback and prompt:
+        cli_text = _call_antigravity_cli_fallback(prompt)
+        if cli_text:
+            try:
+                parsed_cli = _extract_json_payload(cli_text)
+                if _is_valid_generated_plan(parsed_cli):
+                    gemini_plan = parsed_cli
+                    logger.info("Antigravity CLI fallback generated valid 7-day pantry-first meal plan successfully.")
+            except Exception as cli_parse_err:
+                logger.warning(f"Antigravity CLI fallback JSON parse failed: {cli_parse_err}")
+
+    if gemini_plan is None:
+        logger.warning("Proceeding with clinical seasonal baseline plan.")
 
     plan_to_use = gemini_plan if gemini_plan else baseline_plan
 
@@ -1506,7 +1601,12 @@ def run_orchestration_cycle(
         consumption_report = reconcile_inventory_from_app_consumption(dry_run=dry_run)
 
     # 2. Generate and validate weekly meal plan (pantry-first)
-    plan = generate_weekly_plan(week_start, week_end, week_id)
+    plan = generate_weekly_plan(
+        week_start,
+        week_end,
+        week_id,
+        allow_cli_fallback=not dry_run,
+    )
 
     # 3. Ensure recipe WebP dish images
     ensure_recipe_images(plan)
