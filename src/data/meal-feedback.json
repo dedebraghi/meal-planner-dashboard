@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-05T19:07:16.265Z",
+  "last_updated": "2026-12-05T19:07:33.643Z",
   "eaten_meals": {
     "martedi-colazione": {
       "meal_id": "martedi-colazione",
@@ -189,13 +189,30 @@
       "first_rejected_at": "2026-12-04T13:45:35.470Z",
       "last_rejected_at": "2026-12-04T13:45:35.470Z",
       "retest_after": "2027-12-04"
+    },
+    {
+      "id": "finocchi+parmigiano+pasta",
+      "label": "Finocchi + Parmigiano + Pasta",
+      "concepts": [
+        "finocchi",
+        "parmigiano",
+        "pasta"
+      ],
+      "example_title": "Pasta corta Barilla con Ricotta fresca, Passata Garofalo e finocchi",
+      "example_meal_id": "sabato-pranzo",
+      "rejection_count": 1,
+      "cooldown_years": 1,
+      "first_rejected_at": "2026-12-05T19:07:33.643Z",
+      "last_rejected_at": "2026-12-05T19:07:33.643Z",
+      "retest_after": "2027-12-05"
     }
   ],
   "disliked_meal_ids": {
     "martedi-colazione": "avena+kiwi+latte",
     "giovedi-pranzo": "riso+zuppa",
     "giovedi-spuntino": "frutta secca+kiwi+ricotta",
-    "venerdi-spuntino": "kiwi+ricotta"
+    "venerdi-spuntino": "kiwi+ricotta",
+    "sabato-pranzo": "finocchi+parmigiano+pasta"
   },
   "meal_notes": {
     "2026-12-01::martedi-pranzo": {
