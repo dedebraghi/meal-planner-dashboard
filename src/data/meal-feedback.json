@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-05T10:35:34.243Z",
+  "last_updated": "2026-12-05T10:36:24.538Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -170,6 +170,9 @@
     ],
     "venerdi-colazione": [
       "Latte parzialmente scremato UHT Esselunga"
+    ],
+    "sabato-colazione": [
+      "Latte parzialmente scremato"
     ]
   },
   "disliked_combinations": [
