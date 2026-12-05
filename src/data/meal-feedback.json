@@ -1,13 +1,6 @@
 {
-  "last_updated": "2026-12-05T10:44:05.782Z",
+  "last_updated": "2026-12-05T10:44:07.282Z",
   "eaten_meals": {
-    "lunedi-spuntino": {
-      "meal_id": "lunedi-spuntino",
-      "date": "2026-11-30",
-      "meal_type": "spuntino_pomeriggio",
-      "title": "Torta cremosa allo yogurt al forno e mela Fuji Naturama",
-      "eaten_at": "2026-11-30T16:04:13.729Z"
-    },
     "lunedi-dopocena": {
       "meal_id": "lunedi-dopocena",
       "date": "2026-11-30",
@@ -75,10 +68,6 @@
   "consumed_ingredients": {
     "lunedi-pranzo": [
       "Orogel Virtù di Zuppa Leggerezza"
-    ],
-    "lunedi-spuntino": [
-      "Torta cremosa allo yogurt (yogurt intero, uova, Amizea, limone)",
-      "Esselunga Naturama Mele Fuji"
     ],
     "lunedi-dopocena": [
       "Esselunga clementine confezionate",
