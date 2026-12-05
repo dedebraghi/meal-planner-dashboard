@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-05T19:07:33.643Z",
+  "last_updated": "2026-12-05T19:07:40.936Z",
   "eaten_meals": {
     "martedi-colazione": {
       "meal_id": "martedi-colazione",
@@ -56,6 +56,13 @@
       "meal_type": "cena",
       "title": "Esselunga filetto di branzino al forno con patate gialle bio, capperi e Insalatina Naturama",
       "eaten_at": "2026-12-03T20:09:28.405Z"
+    },
+    "sabato-cena": {
+      "meal_id": "sabato-cena",
+      "date": "2026-12-05",
+      "meal_type": "cena",
+      "title": "Pizza Margherita Napoletana",
+      "eaten_at": "2026-12-05T19:07:40.936Z"
     }
   },
   "consumed_ingredients": {
@@ -125,6 +132,9 @@
     ],
     "sabato-colazione": [
       "Latte parzialmente scremato"
+    ],
+    "sabato-cena": [
+      "Pizza Margherita tradizionale"
     ]
   },
   "disliked_combinations": [
