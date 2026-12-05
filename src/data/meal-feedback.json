@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-05T10:36:24.538Z",
+  "last_updated": "2026-12-05T10:36:53.637Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -357,6 +357,14 @@
       "title": "Ricotta fresca Caseificio Pugliese con Kiwi Sungold",
       "text": "No ricotta fuori dai pasti a meno che non sia con lo zucchero o il cacao",
       "updated_at": "2026-12-04T13:45:51.285Z"
+    },
+    "2026-12-05::sabato-colazione": {
+      "meal_id": "sabato-colazione",
+      "date": "2026-12-05",
+      "meal_type": "colazione",
+      "title": "Muesli croccante al cioccolato con latte e clementine",
+      "text": "Ho mangiato i Cheerios invece che gli altri che hai indicato per sbaglio",
+      "updated_at": "2026-12-05T10:36:53.637Z"
     }
   }
 }
