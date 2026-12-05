@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-05T10:43:54.935Z",
+  "last_updated": "2026-12-05T10:44:03.032Z",
   "eaten_meals": {
     "lunedi-colazione": {
       "meal_id": "lunedi-colazione",
@@ -21,13 +21,6 @@
       "meal_type": "dopocena",
       "title": "Clementine Esselunga e Grana Padano",
       "eaten_at": "2026-11-30T17:49:37.843Z"
-    },
-    "lunedi-cena": {
-      "meal_id": "lunedi-cena",
-      "date": "2026-11-30",
-      "meal_type": "cena",
-      "title": "Mini filetti di pollo Naturama alla piastra con zucchine, carote e pane ai 6 cereali",
-      "eaten_at": "2026-11-30T18:29:39.881Z"
     },
     "martedi-colazione": {
       "meal_id": "martedi-colazione",
@@ -101,13 +94,6 @@
     "lunedi-dopocena": [
       "Esselunga clementine confezionate",
       "Grana Padano"
-    ],
-    "lunedi-cena": [
-      "Esselunga Naturama mini filetti di pollo 350g",
-      "Zucchine fresche",
-      "Carote fresche",
-      "Esselunga Pane morbido ai 6 cereali",
-      "Olio EVO Carapelli"
     ],
     "martedi-colazione": [
       "Esselunga Equilibrio Fiocchi di avena 300 g",
