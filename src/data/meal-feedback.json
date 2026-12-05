@@ -1,13 +1,6 @@
 {
-  "last_updated": "2026-12-05T10:44:03.032Z",
+  "last_updated": "2026-12-05T10:44:05.782Z",
   "eaten_meals": {
-    "lunedi-colazione": {
-      "meal_id": "lunedi-colazione",
-      "date": "2026-11-30",
-      "meal_type": "colazione",
-      "title": "Muesli croccante al cioccolato con latte parzialmente scremato",
-      "eaten_at": "2026-11-30T12:41:31.920Z"
-    },
     "lunedi-spuntino": {
       "meal_id": "lunedi-spuntino",
       "date": "2026-11-30",
@@ -82,10 +75,6 @@
   "consumed_ingredients": {
     "lunedi-pranzo": [
       "Orogel Virtù di Zuppa Leggerezza"
-    ],
-    "lunedi-colazione": [
-      "Latte parzialmente scremato UHT Esselunga",
-      "Muesli croccante al cioccolato"
     ],
     "lunedi-spuntino": [
       "Torta cremosa allo yogurt (yogurt intero, uova, Amizea, limone)",
