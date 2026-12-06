@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-06T12:55:44.201Z",
+  "last_updated": "2026-12-06T12:55:45.332Z",
   "eaten_meals": {
     "martedi-colazione": {
       "meal_id": "martedi-colazione",
@@ -140,7 +140,8 @@
       "Latte parzialmente scremato"
     ],
     "domenica-pranzo": [
-      "Filetto di salmone"
+      "Filetto di salmone",
+      "Finocchio fresco"
     ]
   },
   "disliked_combinations": [
