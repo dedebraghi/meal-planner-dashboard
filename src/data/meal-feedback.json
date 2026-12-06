@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-06T12:55:15.179Z",
+  "last_updated": "2026-12-06T12:55:38.492Z",
   "eaten_meals": {
     "martedi-colazione": {
       "meal_id": "martedi-colazione",
@@ -339,6 +339,14 @@
       "title": "Pasta corta Barilla con Ricotta fresca, Passata Garofalo e finocchi",
       "text": "Abbiamo fatto fuori il pane a cassetta aperto con la confezione verde (credo fosse ai cereali) e poi mangiato la mozzarella di bufala",
       "updated_at": "2026-12-05T19:07:16.265Z"
+    },
+    "2026-12-06::domenica-colazione": {
+      "meal_id": "domenica-colazione",
+      "date": "2026-12-06",
+      "meal_type": "colazione",
+      "title": "Pan Bauletto tostato con crema di arachidi 100%, confettura e latte",
+      "text": "Pan bauletto finito e non abbiamo i soldi per fare la spesa qui indicata, questa settimana mi sa che balza la spesa",
+      "updated_at": "2026-12-06T12:55:38.492Z"
     }
   }
 }
