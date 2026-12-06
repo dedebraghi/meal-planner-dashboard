@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-06T12:55:13.985Z",
+  "last_updated": "2026-12-06T12:55:15.179Z",
   "eaten_meals": {
     "martedi-colazione": {
       "meal_id": "martedi-colazione",
@@ -135,6 +135,9 @@
     ],
     "sabato-cena": [
       "Pizza Margherita tradizionale"
+    ],
+    "domenica-colazione": [
+      "Latte parzialmente scremato"
     ]
   },
   "disliked_combinations": [
