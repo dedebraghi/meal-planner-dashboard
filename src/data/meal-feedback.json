@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-06T12:55:45.332Z",
+  "last_updated": "2026-12-06T12:55:48.648Z",
   "eaten_meals": {
     "martedi-colazione": {
       "meal_id": "martedi-colazione",
@@ -141,7 +141,8 @@
     ],
     "domenica-pranzo": [
       "Filetto di salmone",
-      "Finocchio fresco"
+      "Finocchio fresco",
+      "Olio EVO Carapelli"
     ]
   },
   "disliked_combinations": [
