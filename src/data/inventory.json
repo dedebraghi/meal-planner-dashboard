@@ -44,7 +44,18 @@
           "name": "Esselunga Mozzarella di Bufala Campana DOP",
           "qty": "250 g (vaschetta aperta)",
           "status": "da_smaltire",
-          "notes": "Pellicola sollevata, scadenza 09/12/2026"
+          "notes": "Pellicola sollevata, scadenza 09/12/2026",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:06:51.896Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:06:51.896Z"
         },
         {
           "name": "Sterzing Vipiteno Yogurt intero bianco",
