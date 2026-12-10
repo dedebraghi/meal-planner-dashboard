@@ -89,7 +89,18 @@
         {
           "name": "Finocchio fresco",
           "qty": "1 cespo grande",
-          "status": "da_smaltire"
+          "status": "da_smaltire",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "pz",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:07:30.769Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:07:30.769Z"
         },
         {
           "name": "Carote fresche",
