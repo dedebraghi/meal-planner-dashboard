@@ -560,8 +560,17 @@
         {
           "name": "Barilla Tortiglioni N°83",
           "qty": "1 kg (pacco intero)",
-          "status": "disponibile",
-          "depleted": false
+          "status": "in_esaurimento",
+          "depleted": false,
+          "manual_override": {
+            "qty_text": "150g",
+            "qty_value": 150,
+            "qty_unit": "g",
+            "status": "in_esaurimento",
+            "depleted": false,
+            "updated_at": "2026-12-10T16:12:26.355Z",
+            "effective_date": "2026-12-10"
+          }
         },
         {
           "name": "Barilla Spaghetti N°5",
