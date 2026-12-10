@@ -1,9 +1,11 @@
 {
   "id": "replan-1796919277390",
-  "status": "running",
+  "status": "completed",
   "requested_at": "2026-12-10T16:14:37.390Z",
   "from_date": "2026-12-10",
   "week_id": "2026-W49",
   "only_pantry": true,
-  "started_at": "2026-12-10T16:15:03Z"
+  "started_at": "2026-12-10T16:15:03Z",
+  "completed_at": "2026-12-10T16:21:45Z",
+  "summary": "Rigenerati i pasti di **Giovedì 10/12** (`2067 kcal`, `106g P`, `251g C`, `67g G`, ~`41g` fibre) e **Venerdì 11/12** in [current-week.json](file:///C:/Users/david/Desktop/Progetti/meal-planner-dashboard/src/data/current-week.json) usando solo scorte attive di [inventory.json](fil"
 }

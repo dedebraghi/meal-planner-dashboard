@@ -1187,23 +1187,23 @@
       "day_name": "Giovedì",
       "date": "2026-12-10",
       "daily_macros": {
-        "kcal": 2053,
-        "proteins_g": 108,
-        "carbs_g": 245,
+        "kcal": 2067,
+        "proteins_g": 106,
+        "carbs_g": 251,
         "fats_g": 67
       },
       "meals": {
         "colazione": {
           "id": "giovedi-colazione",
           "meal_type": "colazione",
-          "title": "Porridge d'avena con latte e confettura ai frutti di bosco",
-          "subtitle": "Porridge dolce senza frutta acida fresca dentro",
+          "title": "Porridge d'avena con latte, confettura, crema di arachidi e chia",
+          "subtitle": "Versione dolce senza frutta acida fresca con scorte in casa",
           "category": "Colazione",
-          "kcal": 380,
+          "kcal": 429,
           "macros": {
-            "proteins_g": 17,
-            "carbs_g": 47,
-            "fats_g": 13
+            "proteins_g": 19,
+            "carbs_g": 50,
+            "fats_g": 16
           },
           "ingredients": [
             {
@@ -1218,18 +1218,23 @@
             },
             {
               "name": "Confettura ai frutti di bosco senza zuccheri",
-              "qty": "30g",
+              "qty": "25g",
               "category": "dispensa"
             },
             {
-              "name": "Mandorle al naturale",
+              "name": "Esselunga 100% Arachidi crema",
+              "qty": "10g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Semi di chia",
               "qty": "10g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Cuocere 50g di fiocchi d'avena nel latte per 4-5 minuti.",
-            "Completare con 30g di confettura Natù ai frutti di bosco e 10g di mandorle tritate."
+            "Cuocere 50g di fiocchi d'avena Esselunga Equilibrio nel latte parzialmente scremato per 4-5 minuti mescolando.",
+            "Completare con 25g di confettura Rigoni Natù ai frutti di bosco, 10g di crema 100% arachidi e 10g di semi di chia."
           ],
           "prep_time_min": 2,
           "cook_time_min": 5,
@@ -1238,29 +1243,39 @@
         "pranzo": {
           "id": "giovedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Riso Carnaroli con lenticchie lessate, cipolle dorate e spinaci",
-          "subtitle": "Seconda quota di legumi usando Riso Carnaroli e lenticchie di casa",
+          "title": "Pasta corta Barilla con ceci lessati, passata Garofalo, ricotta fresca e carote",
+          "subtitle": "Pranzo pantry-first ad alto contenuto di fibre con 4 prodotti da smaltire",
           "category": "Legumi",
-          "kcal": 665,
+          "kcal": 679,
           "macros": {
-            "proteins_g": 28,
-            "carbs_g": 92,
-            "fats_g": 18
+            "proteins_g": 31,
+            "carbs_g": 86,
+            "fats_g": 21
           },
           "ingredients": [
             {
-              "name": "Conad Riso Carnaroli",
-              "qty": "80g",
+              "name": "Barilla Pasta corta (sacchetto blu aperto)",
+              "qty": "55g",
               "category": "dispensa"
             },
             {
-              "name": "Lenticchie lessate Esselunga",
+              "name": "Esselunga Ceci lessati",
               "qty": "180g",
               "category": "dispensa"
             },
             {
-              "name": "Spinaci freschi",
-              "qty": "150g",
+              "name": "Garofalo Passata di Pomodoro Potere al Pomodoro",
+              "qty": "130g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Caseificio Pugliese Ricotta Fresca",
+              "qty": "60g",
+              "category": "latticini"
+            },
+            {
+              "name": "Carote fresche",
+              "qty": "80g",
               "category": "frutta_verdura"
             },
             {
@@ -1270,54 +1285,60 @@
             },
             {
               "name": "Grana Padano",
-              "qty": "15g",
+              "qty": "10g",
               "category": "latticini"
             },
             {
               "name": "Olio EVO Carapelli",
-              "qty": "12g",
+              "qty": "5g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Rosolare la cipolla dorata tritata in padella, unire le lenticchie lessate scolate e gli spinaci freschi.",
-            "Cuocere il Riso Carnaroli e mantecare il tutto con Grana Padano e olio EVO a crudo."
+            "Lavare e tritare finemente 1 carota (80g) e la cipolla dorata, quindi stufarle in padella con un cucchiaio d'acqua e poi aggiungere la passata Garofalo e i ceci lessati ben sciacquati.",
+            "Cuocere la pasta corta Barilla al dente, scolarla conservando poca acqua di cottura e mantecare fuori dal fuoco con 60g di Ricotta fresca Caseificio Pugliese, 10g di Grana Padano e olio EVO a crudo."
           ],
-          "prep_time_min": 6,
-          "cook_time_min": 16,
+          "prep_time_min": 8,
+          "cook_time_min": 14,
           "image_url": "/recipes/giovedi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "giovedi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt intero Sterzing con muesli al cioccolato e clementine",
-          "subtitle": "Spuntino dolce e saziante di metà pomeriggio",
+          "title": "Yogurt intero Sterzing con muesli al cioccolato, semi di chia e clementine",
+          "subtitle": "Merenda con yogurt aperto e clementine da smaltire",
           "category": "Spuntino",
-          "kcal": 308,
+          "kcal": 258,
           "macros": {
-            "proteins_g": 9,
-            "carbs_g": 41,
-            "fats_g": 12
+            "proteins_g": 8,
+            "carbs_g": 34,
+            "fats_g": 10
           },
           "ingredients": [
             {
               "name": "Yogurt intero bianco Sterzing Vipiteno",
-              "qty": "150g",
+              "qty": "125g",
               "category": "latticini"
             },
             {
               "name": "Muesli croccante al cioccolato",
-              "qty": "25g",
+              "qty": "10g",
               "category": "dispensa"
             },
             {
               "name": "Clementine e mandarini",
               "qty": "150g",
               "category": "frutta_verdura"
+            },
+            {
+              "name": "Semi di chia",
+              "qty": "8g",
+              "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Mescolare 150g di yogurt intero Sterzing con 25g di muesli al cioccolato e servire con le clementine."
+            "Mescolare 125g di yogurt intero Sterzing con 10g di muesli croccante al cioccolato e 8g di semi di chia.",
+            "Accompagnare con 2 clementine fresche."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -1326,35 +1347,35 @@
         "cena": {
           "id": "giovedi-cena",
           "meal_type": "cena",
-          "title": "Filetto di branzino al forno con patate gialle, capperi e broccoletti",
-          "subtitle": "Pesce bianco fresco (senza merluzzo) con contorno di stagione",
+          "title": "Gamberi Smart al limone con Riso Arborio, carote e cipolle dorate",
+          "subtitle": "Pesce dal freezer con riso Arborio e seconda carota da smaltire",
           "category": "Pesce Fresco",
-          "kcal": 542,
+          "kcal": 523,
           "macros": {
-            "proteins_g": 47,
-            "carbs_g": 47,
-            "fats_g": 18
+            "proteins_g": 39,
+            "carbs_g": 63,
+            "fats_g": 12
           },
           "ingredients": [
             {
-              "name": "Filetto di branzino",
-              "qty": "200g",
+              "name": "Gamberi Smart surgelati",
+              "qty": "250g",
               "category": "pesce"
             },
             {
-              "name": "Patate gialle",
-              "qty": "220g",
+              "name": "Esselunga Riso Arborio per risotti",
+              "qty": "60g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Carote fresche",
+              "qty": "80g",
               "category": "frutta_verdura"
             },
             {
-              "name": "Broccoletti",
-              "qty": "200g",
+              "name": "Cipolle dorate",
+              "qty": "40g",
               "category": "frutta_verdura"
-            },
-            {
-              "name": "Capperi",
-              "qty": "10g",
-              "category": "condimenti"
             },
             {
               "name": "Limone fresco",
@@ -1363,44 +1384,45 @@
             },
             {
               "name": "Olio EVO Carapelli",
-              "qty": "12g",
+              "qty": "10g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Disporre i filetti di branzino in teglia con patate gialle a fette sottili e capperi dissalati.",
-            "Cuocere a 190°C per 20 minuti e servire con i broccoletti al vapore conditi con limone e olio EVO."
+            "Scongelare i gamberi Smart in frigorifero e lessare il Riso Arborio in acqua leggermente salata per 15 minuti.",
+            "In padella rosolare dolcemente cipolla dorata e la seconda carota a julienne con metà olio EVO, aggiungere i gamberi e cuocere ben cotti sfumando con succo di limone fresco.",
+            "Impiattare con il riso Arborio e completare con olio EVO a crudo e prezzemolo a piacere."
           ],
-          "prep_time_min": 10,
-          "cook_time_min": 20,
+          "prep_time_min": 8,
+          "cook_time_min": 16,
           "image_url": "/recipes/giovedi_cena.webp"
         },
         "dopocena": {
           "id": "giovedi-dopocena",
           "meal_type": "dopocena",
-          "title": "Mela Fuji e Grana Padano",
-          "subtitle": "Frutta croccante e stagionato leggero prima di dormire",
+          "title": "Mela rossa e Grana Padano",
+          "subtitle": "Mela da smaltire e quota proteica serale",
           "category": "Dopocena",
-          "kcal": 158,
+          "kcal": 178,
           "macros": {
-            "proteins_g": 7,
+            "proteins_g": 9,
             "carbs_g": 18,
-            "fats_g": 6
+            "fats_g": 8
           },
           "ingredients": [
             {
-              "name": "Mele Fuji",
+              "name": "Mele rosse (vaschetta)",
               "qty": "150g",
               "category": "frutta_verdura"
             },
             {
               "name": "Grana Padano",
-              "qty": "20g",
+              "qty": "25g",
               "category": "latticini"
             }
           ],
           "recipe_steps": [
-            "Gustare una mela Fuji ben lavata insieme a 20g di Grana Padano."
+            "Lavare accuratamente una mela rossa con bicarbonato di sodio e acqua corrente e gustarla con 25g di Grana Padano."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
@@ -1413,43 +1435,49 @@
       "day_name": "Venerdì",
       "date": "2026-12-11",
       "daily_macros": {
-        "kcal": 2071,
-        "proteins_g": 100,
-        "carbs_g": 226,
-        "fats_g": 75
+        "kcal": 2069,
+        "proteins_g": 106,
+        "carbs_g": 240,
+        "fats_g": 70
       },
       "meals": {
         "colazione": {
           "id": "venerdi-colazione",
           "meal_type": "colazione",
-          "title": "Muesli croccante al cioccolato con latte e kiwi SunGold a parte",
-          "subtitle": "Colazione energetica di fine settimana",
+          "title": "Muesli croccante al cioccolato con latte, chia e kiwi SunGold a parte",
+          "subtitle": "Colazione con kiwi da smaltire mangiati separatamente",
           "category": "Colazione",
-          "kcal": 393,
+          "kcal": 423,
           "macros": {
-            "proteins_g": 12,
-            "carbs_g": 56,
-            "fats_g": 13
+            "proteins_g": 15,
+            "carbs_g": 58,
+            "fats_g": 15
           },
           "ingredients": [
             {
               "name": "Muesli croccante al cioccolato",
-              "qty": "45g",
+              "qty": "35g",
               "category": "dispensa"
             },
             {
               "name": "Latte parzialmente scremato",
-              "qty": "200ml",
+              "qty": "250ml",
               "category": "latticini"
             },
             {
               "name": "Kiwi Sungold",
-              "qty": "140g",
+              "qty": "150g",
               "category": "frutta_verdura"
+            },
+            {
+              "name": "Semi di chia",
+              "qty": "10g",
+              "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Versare 45g di muesli croccante al cioccolato in 200ml di latte e mangiare il kiwi SunGold a parte."
+            "Versare 35g di muesli croccante al cioccolato e 10g di semi di chia in 250ml di latte parzialmente scremato.",
+            "Sbucciare e gustare i kiwi SunGold da soli a parte."
           ],
           "prep_time_min": 3,
           "cook_time_min": 0,
@@ -1458,13 +1486,13 @@
         "pranzo": {
           "id": "venerdi-pranzo",
           "meal_type": "pranzo",
-          "title": "Uova strapazzate ben cotte con broccoletti, carote e pane ai 6 cereali",
-          "subtitle": "Seconda quota settimanale di uova cotte completamente",
+          "title": "Uova strapazzate ben cotte con ricotta, mais dolce Cirio, crauti e schiacciatine",
+          "subtitle": "Seconda quota di uova con scorte di casa (senza pane ai cereali)",
           "category": "Uova",
-          "kcal": 684,
+          "kcal": 581,
           "macros": {
-            "proteins_g": 32,
-            "carbs_g": 58,
+            "proteins_g": 28,
+            "carbs_g": 43,
             "fats_g": 30
           },
           "ingredients": [
@@ -1474,102 +1502,109 @@
               "category": "latticini"
             },
             {
-              "name": "Broccoletti",
-              "qty": "160g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Carote fresche",
-              "qty": "150g",
-              "category": "frutta_verdura"
-            },
-            {
-              "name": "Esselunga Pane morbido ai 6 cereali",
-              "qty": "85g",
-              "category": "dispensa"
-            },
-            {
-              "name": "Grana Padano",
-              "qty": "15g",
+              "name": "Caseificio Pugliese Ricotta Fresca",
+              "qty": "50g",
               "category": "latticini"
             },
             {
+              "name": "Cirio Steam Cooked Sweet Corn (Mais dolce)",
+              "qty": "120g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Cipolle dorate",
+              "qty": "60g",
+              "category": "frutta_verdura"
+            },
+            {
+              "name": "Crauti bianchi in vaso",
+              "qty": "150g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Bernardelli Schiacciatine con strutto",
+              "qty": "35g",
+              "category": "dispensa"
+            },
+            {
               "name": "Olio EVO Carapelli",
-              "qty": "10g",
+              "qty": "4g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Cuocere al vapore o saltare in padella broccoletti e carote a rondelle.",
-            "Strapazzare 2 uova fino a cottura completa e omogenea (sicura in gravidanza), servire con pane ai 6 cereali, Grana Padano e olio EVO."
+            "Appassire la cipolla dorata tritata in padella antiaderente con olio EVO, unire il mais dolce Cirio ben scolato.",
+            "Versare 2 uova sbattute e 50g di Ricotta fresca e cuocere mescolando fino a cottura completa e omogenea (sicura in gravidanza).",
+            "Servire con i crauti bianchi in vaso ben sgocciolati e 35g di schiacciatine Bernardelli."
           ],
           "prep_time_min": 6,
-          "cook_time_min": 12,
+          "cook_time_min": 10,
           "image_url": "/recipes/venerdi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "venerdi-spuntino",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt intero Sterzing con mandorle e mela Fuji",
-          "subtitle": "Merenda proteica con frutta di stagione",
+          "title": "Yogurt intero Sterzing con amaretti Sondey e mela rossa",
+          "subtitle": "Spuntino per chiudere lo yogurt aperto con amaretti e mele da smaltire",
           "category": "Spuntino",
-          "kcal": 271,
+          "kcal": 279,
           "macros": {
-            "proteins_g": 9,
-            "carbs_g": 26,
-            "fats_g": 14
+            "proteins_g": 7,
+            "carbs_g": 44,
+            "fats_g": 8
           },
           "ingredients": [
             {
               "name": "Yogurt intero bianco Sterzing Vipiteno",
-              "qty": "150g",
+              "qty": "125g",
               "category": "latticini"
             },
             {
-              "name": "Mandorle al naturale",
-              "qty": "15g",
+              "name": "Sondey Amaretti classici (Lidl)",
+              "qty": "25g",
               "category": "dispensa"
             },
             {
-              "name": "Mele Fuji",
-              "qty": "140g",
+              "name": "Mele rosse (vaschetta)",
+              "qty": "150g",
               "category": "frutta_verdura"
             }
           ],
           "recipe_steps": [
-            "Unire 15g di mandorle a 150g di yogurt intero Sterzing e accompagnare con una mela Fuji."
+            "Sbriciolare 25g di amaretti Sondey sopra 125g di yogurt intero Sterzing.",
+            "Accompagnare con una mela rossa lavata accuratamente con bicarbonato."
           ],
-          "prep_time_min": 2,
+          "prep_time_min": 3,
           "cook_time_min": 0,
           "image_url": "/recipes/placeholder-dish.svg"
         },
         "cena": {
           "id": "venerdi-cena",
           "meal_type": "cena",
-          "title": "Mini filetti di pollo al limone e senape Maille con riso Carnaroli e finocchi",
-          "subtitle": "Seconda porzione di carne bianca dal freezer e senape di casa",
+          "title": "Mini filetti di pollo al limone e senape Maille con riso Arborio e crauti bianchi",
+          "subtitle": "Seconda porzione di carne bianca dal freezer e riso Arborio da smaltire",
           "category": "Carne Bianca",
-          "kcal": 605,
+          "kcal": 643,
           "macros": {
-            "proteins_g": 45,
-            "carbs_g": 67,
-            "fats_g": 14
+            "proteins_g": 55,
+            "carbs_g": 71,
+            "fats_g": 13
           },
           "ingredients": [
             {
               "name": "Petti di pollo",
-              "qty": "160g",
+              "qty": "200g",
               "category": "carne"
             },
             {
-              "name": "Conad Riso Carnaroli",
-              "qty": "75g",
+              "name": "Esselunga Riso Arborio per risotti",
+              "qty": "85g",
               "category": "dispensa"
             },
             {
-              "name": "Finocchio fresco",
-              "qty": "180g",
-              "category": "frutta_verdura"
+              "name": "Crauti bianchi in vaso",
+              "qty": "150g",
+              "category": "dispensa"
             },
             {
               "name": "Maille Senape all'Antica",
@@ -1583,13 +1618,13 @@
             },
             {
               "name": "Olio EVO Carapelli",
-              "qty": "10g",
+              "qty": "8g",
               "category": "condimenti"
             }
           ],
           "recipe_steps": [
-            "Cuocere i mini filetti di pollo in padella con succo di limone e senape all'antica Maille fino a cottura completa.",
-            "Servire con Riso Carnaroli bollito e finocchi tagliati sottili conditi con olio EVO a crudo."
+            "Scongelare i mini filetti di pollo in frigorifero e cuocerli in padella con succo di limone e senape all'antica Maille fino a cottura completa al cuore.",
+            "Servire con Riso Arborio bollito e crauti bianchi in vaso conditi con olio EVO a crudo."
           ],
           "prep_time_min": 8,
           "cook_time_min": 16,
@@ -1598,29 +1633,29 @@
         "dopocena": {
           "id": "venerdi-dopocena",
           "meal_type": "dopocena",
-          "title": "Clementine fresche e cioccolato fondente extra Esselunga",
-          "subtitle": "Chiusura settimanale leggera",
+          "title": "Mela rossa e cioccolato fondente extra Esselunga",
+          "subtitle": "Chiusura settimanale con frutta di casa e fondente",
           "category": "Dopocena",
-          "kcal": 118,
+          "kcal": 143,
           "macros": {
-            "proteins_g": 2,
-            "carbs_g": 19,
+            "proteins_g": 1,
+            "carbs_g": 24,
             "fats_g": 4
           },
           "ingredients": [
             {
-              "name": "Clementine e mandarini",
-              "qty": "120g",
+              "name": "Mele rosse (vaschetta)",
+              "qty": "150g",
               "category": "frutta_verdura"
             },
             {
               "name": "Cioccolato fondente extra Esselunga",
-              "qty": "10g",
+              "qty": "12g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Gustare le clementine fresche con 10g di cioccolato fondente extra Esselunga."
+            "Lavare la mela rossa con bicarbonato e gustarla con 12g di cioccolato fondente extra 53% Esselunga."
           ],
           "prep_time_min": 2,
           "cook_time_min": 0,
