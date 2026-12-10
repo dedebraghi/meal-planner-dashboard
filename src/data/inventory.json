@@ -252,7 +252,18 @@
           "name": "Esselunga Filetto di Salmone allevato",
           "qty": "458 g (1 vaschetta sigillata)",
           "status": "da_smaltire",
-          "notes": "Congelato in casa (scadenza fresco 02/12/2026)"
+          "notes": "Congelato in casa (scadenza fresco 02/12/2026)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:08:54.156Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:08:54.156Z"
         },
         {
           "name": "Esselunga Naturama Mini Filetti di Pollo",
