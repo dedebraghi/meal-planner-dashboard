@@ -780,7 +780,17 @@
         {
           "name": "Esselunga Cola Zero",
           "qty": "6 × 1 L (fardello integro)",
-          "status": "disponibile"
+          "status": "disponibile",
+          "manual_override": {
+            "qty_text": "4 × 1 L",
+            "qty_value": 4000,
+            "qty_unit": "ml",
+            "status": "disponibile",
+            "depleted": false,
+            "updated_at": "2026-12-10T16:14:18.519Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": false
         },
         {
           "name": "Fuze Tea Tè Nero Pesca e Rosa Zero Zuccheri",
