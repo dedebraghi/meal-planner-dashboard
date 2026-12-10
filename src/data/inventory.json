@@ -643,7 +643,17 @@
         {
           "name": "Eridania Eritritolo BIO",
           "qty": "270 g (1 barattolo pieno)",
-          "status": "disponibile"
+          "status": "in_esaurimento",
+          "manual_override": {
+            "qty_text": "~80g",
+            "qty_value": 80,
+            "qty_unit": "g",
+            "status": "in_esaurimento",
+            "depleted": false,
+            "updated_at": "2026-12-10T16:13:13.136Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": false
         },
         {
           "name": "Farina / Preparato bianco-azzurro Donna Cucina",
