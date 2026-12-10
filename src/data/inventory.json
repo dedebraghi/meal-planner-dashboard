@@ -499,7 +499,17 @@
           "name": "Bernardelli Schiacciatine con strutto",
           "qty": "~450 g (sacco 500 g, ~90%)",
           "status": "disponibile",
-          "notes": "TMC 30/12/2026"
+          "notes": "TMC 30/12/2026",
+          "manual_override": {
+            "qty_text": "~100g (sacco 500 g, ~25%)",
+            "qty_value": 500,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": false,
+            "updated_at": "2026-12-10T16:11:12.660Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": false
         },
         {
           "name": "Esselunga Tonno al Naturale",
