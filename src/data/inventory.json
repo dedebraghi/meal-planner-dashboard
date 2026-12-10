@@ -350,7 +350,18 @@
         {
           "name": "Esselunga Pan Bauletto con olio EVO e cereali/semi",
           "qty": "~160-200 g (pacco 400 g aperto con clip, ~40-50%)",
-          "status": "da_smaltire"
+          "status": "da_smaltire",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:09:46.012Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:09:46.012Z"
         },
         {
           "name": "Sondey Amaretti classici (Lidl)",
