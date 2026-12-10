@@ -138,7 +138,17 @@
           "name": "Esselunga Uova fresche medie da allevamento all'aperto",
           "qty": "6 uova (confezione integra)",
           "status": "disponibile",
-          "notes": "Scadenza 16/12/2026"
+          "notes": "Scadenza 16/12/2026",
+          "manual_override": {
+            "qty_text": "4 uova (confezione integra)",
+            "qty_value": 4,
+            "qty_unit": "pz",
+            "status": "disponibile",
+            "depleted": false,
+            "updated_at": "2026-12-10T16:07:55.983Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": false
         },
         {
           "name": "Esselunga Latte UHT parzialmente scremato",
