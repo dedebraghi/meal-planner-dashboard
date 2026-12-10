@@ -307,7 +307,18 @@
           "name": "Alimento congelato sfuso (bocconcini/polpette in sacchetto)",
           "qty": "6-8 pezzi (~200-300 g)",
           "status": "disponibile",
-          "notes": "Sacchetto trasparente senza etichetta congelato in casa"
+          "notes": "Sacchetto trasparente senza etichetta congelato in casa",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:09:39.545Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:09:39.545Z"
         },
         {
           "name": "Conad Prezzemolo tritato surgelato",
