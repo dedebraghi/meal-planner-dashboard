@@ -605,7 +605,18 @@
         {
           "name": "Couscous con grano 100% italiano",
           "qty": "1 scatola aperta (500 g)",
-          "status": "disponibile"
+          "status": "disponibile",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:12:43.700Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:12:43.700Z"
         },
         {
           "name": "Vitasia Rice Noodles Thai Style",
