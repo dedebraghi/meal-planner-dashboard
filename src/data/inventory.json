@@ -73,7 +73,18 @@
           "name": "Nixe Filetti di acciughe in olio di semi di girasole",
           "qty": "~80-95 g (vaso 160 g aperto, ~50-60%)",
           "status": "da_smaltire",
-          "notes": "Consumare entro 15 giorni dall'apertura"
+          "notes": "Consumare entro 15 giorni dall'apertura",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:07:28.915Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:07:28.915Z"
         },
         {
           "name": "Finocchio fresco",
