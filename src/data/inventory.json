@@ -575,7 +575,17 @@
         {
           "name": "Barilla Spaghetti N°5",
           "qty": "1 kg (pacco intero)",
-          "status": "disponibile"
+          "status": "in_esaurimento",
+          "manual_override": {
+            "qty_text": "~50%",
+            "qty_value": 50,
+            "qty_unit": "pct",
+            "status": "in_esaurimento",
+            "depleted": false,
+            "updated_at": "2026-12-10T16:12:36.778Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": false
         },
         {
           "name": "Conad Riso Carnaroli",
