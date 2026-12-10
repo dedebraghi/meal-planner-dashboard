@@ -1,15 +1,17 @@
 "use client";
 
 import React from "react";
-import { ShoppingCart, BookOpen, Calendar, Package } from "lucide-react";
-import { CartSummary } from "@/types/meal-plan";
+import { ShoppingCart, BookOpen, Calendar, Package, Sparkles } from "lucide-react";
+import { CartSummary, ReplanStatus } from "@/types/meal-plan";
 
 interface HeaderProps {
   cartSummary: CartSummary;
   weekStart?: string;
   weekEnd?: string;
   inventoryCount: number;
+  replanStatus?: ReplanStatus;
   onOpenInventory: () => void;
+  onOpenReplan: () => void;
   onOpenCart: () => void;
   onOpenDietInfo: () => void;
 }
@@ -51,11 +53,14 @@ export function Header({
   weekStart,
   weekEnd,
   inventoryCount,
+  replanStatus = "idle",
   onOpenInventory,
+  onOpenReplan,
   onOpenCart,
   onOpenDietInfo,
 }: HeaderProps) {
   const weekRangeLabel = formatWeekRangeLabel(weekStart, weekEnd);
+  const isReplanActive = replanStatus === "pending" || replanStatus === "running";
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#E7E5E4] bg-white/95 backdrop-blur-sm">
@@ -95,6 +100,22 @@ export function Header({
                 {inventoryCount} voci
               </span>
             </div>
+          </button>
+
+          {/* Local Antigravity Replan Button */}
+          <button
+            onClick={onOpenReplan}
+            className="relative flex items-center gap-1.5 rounded-md border border-[#E7E5E4] bg-white px-2.5 py-2 text-xs font-semibold text-stone-800 transition-colors hover:border-[#4A6B53] hover:bg-[#4A6B53]/5"
+            title="Rigenera i pasti rimanenti usando solo la Dispensa attuale (Antigravity)"
+          >
+            <Sparkles className="h-4 w-4 text-[#4A6B53]" />
+            <span className="hidden sm:inline">Rigenera</span>
+            {isReplanActive && (
+              <span
+                aria-label="Rigenerazione in corso"
+                className="h-2 w-2 rounded-full bg-amber-500 animate-pulse"
+              />
+            )}
           </button>
 
           {/* Nutritionist Guidelines Button */}

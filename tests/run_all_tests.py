@@ -33,7 +33,8 @@ from tests import (
     test_data_schema,
     test_nutritional_integrity,
     test_cart_safety,
-    test_orchestrator
+    test_orchestrator,
+    test_interactive_pantry
 )
 from tests.fixtures import (
     SAMPLE_VALID_WEEK,
@@ -113,6 +114,7 @@ def main():
             ("F1-F20 Comprehensive Isolation", test_tier1_feature_coverage),
             ("Contract 1 & 4 Schema Verification", test_data_schema),
             ("Contract 3 & 4 Orchestrator & Alerts", test_orchestrator),
+            ("Interactive Pantry & Anti Double-Count", test_interactive_pantry),
         ],
         "Tier 2: Boundary & Corner Cases": [
             ("Boundary Extremes & Error Handling", test_tier2_boundary_edge),

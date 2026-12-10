@@ -79,11 +79,30 @@ export interface CartSummary {
 
 export type InventoryStatus = "disponibile" | "da_smaltire" | "in_esaurimento" | "riservato";
 
+export type InventoryQtyUnit = "g" | "ml" | "pz" | "pct";
+
+export interface InventoryManualOverride {
+  qty_text: string;
+  qty_value?: number | null;
+  qty_unit?: InventoryQtyUnit | null;
+  status: InventoryStatus;
+  depleted: boolean;
+  updated_at: string;
+  effective_date: string; // YYYY-MM-DD (Europe/Rome)
+}
+
 export interface InventoryItem {
+  id?: string;
   name: string;
   qty: string;
   status: InventoryStatus;
   notes?: string;
+  qty_value?: number | null;
+  qty_unit?: InventoryQtyUnit | null;
+  depleted?: boolean;
+  depleted_at?: string;
+  added_manually?: boolean;
+  manual_override?: InventoryManualOverride;
 }
 
 export interface InventorySection {
@@ -103,7 +122,32 @@ export interface HouseholdInventoryData {
   last_updated: string;
   last_source: string;
   pending_deliveries?: PendingDelivery[];
+  extra_deducted_meals?: Record<string, string[]>; // itemKey -> mealIds explicitly deducted on same day
   sections: InventorySection[];
+}
+
+export type InventoryAction =
+  | "mark_depleted"
+  | "restore_item"
+  | "update_item"
+  | "add_item"
+  | "force_deduct_meal"
+  | "reset_override";
+
+export type ReplanStatus = "idle" | "pending" | "running" | "completed" | "failed";
+
+export interface ReplanRequestData {
+  id: string;
+  status: ReplanStatus;
+  requested_at: string;
+  started_at?: string;
+  completed_at?: string;
+  from_date: string;
+  week_id?: string;
+  only_pantry: boolean;
+  user_note?: string;
+  summary?: string;
+  error?: string;
 }
 
 export interface WeeklyPlanData {

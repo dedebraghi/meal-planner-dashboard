@@ -191,7 +191,7 @@ export async function POST(req: NextRequest) {
           branch,
           updated,
           sha,
-          `chore(feedback): ${body.action} ${body.meal.id}`
+          `chore(feedback): ${body.action} ${body.meal.id} [skip ci]`
         );
         return NextResponse.json({
           ok: true,

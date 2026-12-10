@@ -10,8 +10,10 @@ import {
   Check,
   ThumbsDown,
   StickyNote,
+  AlertTriangle,
 } from "lucide-react";
 import { DislikedCombination, Meal } from "@/types/meal-plan";
+import { MealPantryWarning } from "@/lib/pantry-reconciler";
 
 interface MealCardProps {
   meal: Meal;
@@ -21,6 +23,7 @@ interface MealCardProps {
   isDisliked?: boolean;
   matchedDislikedCombo?: DislikedCombination;
   noteText?: string;
+  pantryWarning?: MealPantryWarning;
   onOpenRecipe: (meal: Meal) => void;
   onToggleEaten?: (meal: Meal) => void;
   onToggleDislike?: (meal: Meal) => void;
@@ -36,6 +39,7 @@ export function MealCard({
   isDisliked = false,
   matchedDislikedCombo,
   noteText = "",
+  pantryWarning,
   onOpenRecipe,
   onToggleEaten,
   onToggleDislike,
@@ -136,6 +140,21 @@ export function MealCard({
             </p>
           )}
 
+          {!isEaten &&
+            pantryWarning &&
+            pantryWarning.missingCount + pantryWarning.depletedCount > 0 && (
+              <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-amber-200 bg-amber-50/90 px-2 py-1 text-[11px] font-medium text-amber-900">
+                <AlertTriangle className="h-3 w-3 shrink-0 text-amber-700" />
+                <span>
+                  {pantryWarning.missingCount + pantryWarning.depletedCount}{" "}
+                  {pantryWarning.missingCount + pantryWarning.depletedCount === 1
+                    ? "ingrediente mancante/finito"
+                    : "ingredienti mancanti/finiti"}{" "}
+                  in dispensa
+                </span>
+              </div>
+            )}
+
           {/* Key Ingredients Summary */}
           <div className="mt-4 border-t border-stone-100 pt-3">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
@@ -144,15 +163,18 @@ export function MealCard({
             <ul className="mt-1.5 space-y-1">
               {meal.ingredients.slice(0, 3).map((ing, idx) => {
                 const isIngConsumed = isEaten || consumedIngredients.includes(ing.name);
+                const ingIssue = !isIngConsumed
+                  ? pantryWarning?.issuesByIngredient[ing.name]
+                  : undefined;
                 return (
-                  <li key={idx} className="flex items-center justify-between text-xs text-stone-600">
+                  <li key={idx} className="flex items-center justify-between gap-2 text-xs text-stone-600">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         onToggleIngredient?.(meal, ing.name);
                       }}
-                      className="flex min-w-0 items-center gap-2 pr-2 text-left hover:text-stone-900"
+                      className="flex min-w-0 items-center gap-2 pr-1 text-left hover:text-stone-900"
                       title={isIngConsumed ? "Segnato come consumato" : "Segna ingrediente consumato"}
                     >
                       <span
@@ -171,6 +193,23 @@ export function MealCard({
                       >
                         {ing.name}
                       </span>
+                      {ingIssue && (
+                        <span
+                          className={`shrink-0 rounded px-1 py-0.2 text-[9px] font-semibold ${
+                            ingIssue.kind === "depleted"
+                              ? "bg-rose-100 text-rose-800"
+                              : ingIssue.kind === "missing"
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-stone-200 text-stone-700"
+                          }`}
+                        >
+                          {ingIssue.kind === "depleted"
+                            ? "Finito"
+                            : ingIssue.kind === "missing"
+                            ? "Manca"
+                            : "Poco"}
+                        </span>
+                      )}
                     </button>
                     <span className="font-medium text-stone-900 shrink-0">{ing.qty}</span>
                   </li>

@@ -3,11 +3,13 @@
 import React from "react";
 import { DayPlan, DislikedCombination, Meal, MealFeedbackData } from "@/types/meal-plan";
 import { getMealNoteKey } from "@/lib/combination-normalizer";
+import { MealPantryWarning } from "@/lib/pantry-reconciler";
 import { MealCard } from "./MealCard";
 
 interface DayViewProps {
   day: DayPlan;
   feedback: MealFeedbackData;
+  pantryWarnings?: Record<string, MealPantryWarning>;
   onOpenRecipe: (meal: Meal) => void;
   onToggleEaten: (meal: Meal) => void;
   onToggleDislike: (meal: Meal) => void;
@@ -18,6 +20,7 @@ interface DayViewProps {
 export function DayView({
   day,
   feedback,
+  pantryWarnings = {},
   onOpenRecipe,
   onToggleEaten,
   onToggleDislike,
@@ -46,6 +49,7 @@ export function DayView({
       isDisliked,
       matchedDislikedCombo,
       noteText,
+      pantryWarning: pantryWarnings[meal.id],
       onOpenRecipe,
       onToggleEaten,
       onToggleDislike,

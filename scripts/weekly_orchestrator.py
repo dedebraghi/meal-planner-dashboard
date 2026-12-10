@@ -486,6 +486,7 @@ def merge_photo_findings_into_inventory(
     findings: Dict[str, Any],
     now_iso: str,
     source_label: str,
+    latest_photo_mtime: Optional[str] = None,
 ) -> Tuple[Dict[str, Any], List[str], List[str]]:
     """Merges Vision findings (updated_items & added_items) into inventory without duplicating items."""
     updated_inv = json.loads(json.dumps(inventory)) if inventory else {}
@@ -519,6 +520,20 @@ def merge_photo_findings_into_inventory(
     def _norm(val: Any) -> str:
         return str(val or "").strip().lower()
 
+    def _is_manual_newer_than_photo(item: Dict[str, Any]) -> bool:
+        if not latest_photo_mtime:
+            return False
+        mo = item.get("manual_override")
+        if not isinstance(mo, dict):
+            return False
+        mo_ts = str(mo.get("updated_at") or "").strip()
+        return bool(mo_ts and mo_ts > str(latest_photo_mtime))
+
+    def _clear_manual_override(item: Dict[str, Any]) -> None:
+        item.pop("manual_override", None)
+        item.pop("depleted", None)
+        item.pop("depleted_at", None)
+
     def _find_item(name_norm: str, preferred_section: Optional[str] = None) -> Optional[Dict[str, Any]]:
         if not name_norm:
             return None
@@ -545,6 +560,8 @@ def merge_photo_findings_into_inventory(
         match = _find_item(_norm(existing_name), preferred_section=sec_id)
         if not match:
             continue
+        if _is_manual_newer_than_photo(match):
+            continue
         if upd.get("qty"):
             match["qty"] = str(upd["qty"]).strip()
         cand_status = str(upd.get("status") or "").strip()
@@ -555,6 +572,8 @@ def merge_photo_findings_into_inventory(
             old_note = str(match.get("notes") or "").strip()
             if new_note and new_note not in old_note:
                 match["notes"] = f"{old_note}; {new_note}".strip("; ") if old_note else new_note
+        if latest_photo_mtime:
+            _clear_manual_override(match)
         updated_names.append(match["name"])
 
     for add in findings.get("added_items", []) or []:
@@ -571,11 +590,15 @@ def merge_photo_findings_into_inventory(
 
         existing = _find_item(_norm(item_name), preferred_section=sec_id)
         if existing:
+            if _is_manual_newer_than_photo(existing):
+                continue
             if item_qty:
                 existing["qty"] = item_qty
             existing["status"] = valid_status
             if item_notes:
                 existing["notes"] = item_notes
+            if latest_photo_mtime:
+                _clear_manual_override(existing)
             if existing["name"] not in updated_names:
                 updated_names.append(existing["name"])
         else:
@@ -590,7 +613,7 @@ def merge_photo_findings_into_inventory(
             target_sec["items"].append(new_entry)
             added_names.append(item_name)
 
-    # Remove items missing from new photos (foto = verità attuale)
+    # Remove items missing from new photos (foto = verità attuale, salvo modifica manuale più recente)
     removed_raw = findings.get("removed_items", []) or []
     food_sections = {"frigorifero", "freezer", "dispensa"}
     for rem in removed_raw:
@@ -610,7 +633,7 @@ def merge_photo_findings_into_inventory(
                 continue
             sec["items"] = [
                 item for item in sec.get("items", [])
-                if _norm(item.get("name")) != rem_norm
+                if _norm(item.get("name")) != rem_norm or _is_manual_newer_than_photo(item)
             ]
 
     updated_inv["last_updated"] = now_iso
@@ -786,11 +809,16 @@ def sync_dispensa_from_photos(
             raise ValueError("Gemini Vision response is not a JSON object")
 
         source_label = f"Sync automatico foto Dispensa ({len(new_photos)} foto)"
+        max_photo_mtime = max(
+            (str(p.get("file_mtime") or "") for p in new_photos),
+            default="",
+        ) or None
         updated_inv, added_items, updated_items = merge_photo_findings_into_inventory(
             inventory=inventory,
             findings=findings,
             now_iso=now_iso,
             source_label=source_label,
+            latest_photo_mtime=max_photo_mtime,
         )
 
         if not dry_run:
@@ -858,17 +886,18 @@ def reconcile_inventory_from_app_consumption(
 ) -> Dict[str, Any]:
     """
     When no new Dispensa photos are present, estimates remaining quantities by subtracting
-    weekly eaten meals, consumed ingredients and meal notes recorded after inventory.last_updated.
+    weekly eaten meals, consumed ingredients and meal notes recorded after inventory.last_updated,
+    while respecting interactive manual depletions and manual_override effective dates.
     """
     inventory = load_inventory(inventory_path)
     feedback = _load_json_dict(feedback_path)
-    if not inventory or not feedback:
+    if not inventory:
         return {"reconciled": False, "updated_items": [], "removed_items": []}
 
     inv_updated = str(inventory.get("last_updated") or "")
-    eaten = feedback.get("eaten_meals", {}) or {}
-    notes = feedback.get("meal_notes", {}) or {}
-    consumed = feedback.get("consumed_ingredients", {}) or {}
+    eaten = (feedback.get("eaten_meals", {}) if isinstance(feedback, dict) else {}) or {}
+    notes = (feedback.get("meal_notes", {}) if isinstance(feedback, dict) else {}) or {}
+    consumed = (feedback.get("consumed_ingredients", {}) if isinstance(feedback, dict) else {}) or {}
 
     recent_eaten = [
         v for v in eaten.values()
@@ -880,15 +909,42 @@ def reconcile_inventory_from_app_consumption(
         and (not inv_updated or str(v.get("updated_at") or "") > inv_updated)
     ]
 
-    if not recent_eaten and not recent_notes:
+    manually_depleted: List[Dict[str, str]] = []
+    manual_overrides_info: List[Dict[str, str]] = []
+    for sec in inventory.get("sections", []) or []:
+        if not isinstance(sec, dict):
+            continue
+        sec_id = str(sec.get("id") or "")
+        for item in sec.get("items", []) or []:
+            if not isinstance(item, dict):
+                continue
+            mo = item.get("manual_override") if isinstance(item.get("manual_override"), dict) else None
+            is_dep = bool(item.get("depleted") or (mo and mo.get("depleted")))
+            if is_dep and sec_id in {"frigorifero", "freezer", "dispensa", "casa_detersivi"}:
+                manually_depleted.append({"name": str(item.get("name") or ""), "section_id": sec_id})
+            elif mo and not mo.get("depleted"):
+                manual_overrides_info.append(
+                    {
+                        "name": str(item.get("name") or ""),
+                        "section_id": sec_id,
+                        "qty_text": str(mo.get("qty_text") or item.get("qty") or ""),
+                        "effective_date": str(mo.get("effective_date") or ""),
+                    }
+                )
+
+    if not recent_eaten and not recent_notes and not manually_depleted:
         return {"reconciled": False, "updated_items": [], "removed_items": []}
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    findings: Dict[str, Any] = {"updated_items": [], "added_items": [], "removed_items": []}
+    findings: Dict[str, Any] = {
+        "updated_items": [],
+        "added_items": [],
+        "removed_items": list(manually_depleted),
+    }
     effective_key = resolve_gemini_api_key(api_key)
     plan_data = _load_json_dict(plan_path)
 
-    if effective_key:
+    if effective_key and (recent_eaten or recent_notes):
         try:
             from google import genai
             client = genai.Client(api_key=effective_key)
@@ -896,10 +952,15 @@ def reconcile_inventory_from_app_consumption(
                 "Non ci sono foto nuove in Dispensa. Aggiorna l'inventario partendo dallo storico attuale "
                 "e sottraendo le quantità consumate stimate dai pasti mangiati, dagli ingredienti spuntati e dalle note "
                 "registrate sull'app dopo l'ultimo aggiornamento inventario.\n"
+                "REGOLA ANTI DOPPIO CONTEGGIO: per i prodotti già aggiornati manualmente in app (`manual_override`), "
+                "parti dalla loro quantità `qty_text` e NON riscalare i pasti con `date <= effective_date` "
+                "(a meno che siano esplicitamente in `extra_deducted_meals`). I prodotti segnati `depleted=true` "
+                "devono restare in `removed_items`.\n"
                 "Restituisci SOLO JSON valido con schema: "
                 "{\"updated_items\": [{\"existing_name\": \"...\", \"section_id\": \"...\", \"qty\": \"...\", \"status\": \"...\", \"notes\": \"...\"}], "
                 "\"removed_items\": [\"...\"]}.\n\n"
                 f"INVENTARIO ATTUALE:\n{json.dumps(inventory, ensure_ascii=False)}\n\n"
+                f"OVERRIDE MANUALI ATTIVI:\n{json.dumps(manual_overrides_info, ensure_ascii=False)}\n\n"
                 f"PASTI MANGIATI RECENTI:\n{json.dumps(recent_eaten, ensure_ascii=False)}\n\n"
                 f"INGREDIENTI CONSUMATI:\n{json.dumps(consumed, ensure_ascii=False)}\n\n"
                 f"NOTE UTENTE RECENTI:\n{json.dumps(recent_notes, ensure_ascii=False)}\n\n"
@@ -910,12 +971,15 @@ def reconcile_inventory_from_app_consumption(
                 parsed = _extract_json_payload(resp.text)
                 if isinstance(parsed, dict):
                     findings["updated_items"] = parsed.get("updated_items", []) or []
-                    findings["removed_items"] = parsed.get("removed_items", []) or []
+                    existing_rem = list(manually_depleted)
+                    for r in parsed.get("removed_items", []) or []:
+                        existing_rem.append(r)
+                    findings["removed_items"] = existing_rem
         except Exception as err:
             logger.warning(f"Gemini consumption reconciliation fallback to deterministic notes: {err}")
 
     # Deterministic fallback: process explicit depletion words in recent notes
-    if not findings["updated_items"] and not findings["removed_items"]:
+    if not findings["updated_items"] and len(findings["removed_items"]) == len(manually_depleted):
         depletion_words = ("finito", "finita", "finiti", "finite", "esaurito", "esaurita", "non presenti")
         all_items = [
             (sec.get("id", "dispensa"), item.get("name", ""))
@@ -967,11 +1031,14 @@ def format_inventory_by_priority(inventory: Dict[str, Any]) -> Dict[str, List[st
         for item in sec.get("items", []) or []:
             if not isinstance(item, dict):
                 continue
+            mo = item.get("manual_override") if isinstance(item.get("manual_override"), dict) else None
+            if item.get("depleted") is True or (mo and mo.get("depleted") is True):
+                continue
             name = str(item.get("name") or "").strip()
             if not name:
                 continue
-            qty = str(item.get("qty") or "").strip()
-            status = str(item.get("status") or "disponibile").strip()
+            qty = str((mo.get("qty_text") if mo else None) or item.get("qty") or "").strip()
+            status = str((mo.get("status") if mo else None) or item.get("status") or "disponibile").strip()
             notes = str(item.get("notes") or "").strip()
             label = f"{name} ({qty}) [{sec_id}]" if qty else f"{name} [{sec_id}]"
             if notes:

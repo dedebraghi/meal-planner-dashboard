@@ -1,18 +1,28 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import {
   WeeklyPlanData,
   HouseholdInventoryData,
   Meal,
   DayPlan,
   MealFeedbackData,
+  InventoryStatus,
+  ReplanRequestData,
 } from "@/types/meal-plan";
 import {
   applyFeedbackAction,
   FeedbackAction,
   getMealNoteKey,
 } from "@/lib/combination-normalizer";
+import {
+  applyInventoryAction,
+  InventoryActionPayload,
+} from "@/lib/pantry-reconciler";
+import {
+  computeMealPantryWarningsWithDb,
+  reconcilePantryWithDb,
+} from "@/lib/pantry-client";
 import { Header } from "./Header";
 import { MacroBar } from "./MacroBar";
 import { DayTabs } from "./DayTabs";
@@ -20,6 +30,8 @@ import { DayView } from "./DayView";
 import { RecipeDrawer } from "./RecipeDrawer";
 import { CartModal } from "./CartModal";
 import { InventoryModal } from "./InventoryModal";
+import { ReplanModal } from "./ReplanModal";
+import { PinPromptModal } from "./PinPromptModal";
 import { X, CheckCircle2, ShieldCheck, Heart } from "lucide-react";
 
 interface DashboardShellProps {
@@ -29,6 +41,20 @@ interface DashboardShellProps {
 }
 
 const FEEDBACK_STORAGE_KEY = "meal-planner-feedback-v1";
+const INVENTORY_STORAGE_KEY = "meal-planner-inventory-v1";
+const PIN_STORAGE_KEY = "meal-planner-pin-v1";
+
+const IDLE_REPLAN: ReplanRequestData = {
+  id: "",
+  status: "idle",
+  requested_at: "",
+  from_date: "",
+  only_pantry: true,
+};
+
+type PendingProtectedAction =
+  | { kind: "inventory"; payload: InventoryActionPayload }
+  | { kind: "replan"; userNote: string };
 
 function getTodayIsoDate(): string {
   const now = new Date();
@@ -42,17 +68,26 @@ function resolveTodayDayId(days: DayPlan[]): string {
   if (!days || days.length === 0) return "sabato-2026-10-31";
   const todayStr = getTodayIsoDate();
 
-  // 1. Direct match with a date in the current weekly plan
   const match = days.find((d) => d.date === todayStr);
   if (match) return match.id;
-
-  // 2. If today is before the first day of the plan
   if (todayStr < days[0].date) return days[0].id;
-
-  // 3. If today is after the last day of the plan
   if (todayStr > days[days.length - 1].date) return days[days.length - 1].id;
-
   return days[0].id;
+}
+
+function getInventoryLatestTimestamp(inv: HouseholdInventoryData): string {
+  let latest = inv.last_updated || "";
+  for (const sec of inv.sections || []) {
+    for (const item of sec.items || []) {
+      if (item.depleted_at && item.depleted_at > latest) {
+        latest = item.depleted_at;
+      }
+      if (item.manual_override?.updated_at && item.manual_override.updated_at > latest) {
+        latest = item.manual_override.updated_at;
+      }
+    }
+  }
+  return latest;
 }
 
 export function DashboardShell({
@@ -60,32 +95,69 @@ export function DashboardShell({
   inventoryData,
   initialFeedback,
 }: DashboardShellProps) {
+  const [planData, setPlanData] = useState<WeeklyPlanData>(initialData);
+  const [inventory, setInventory] = useState<HouseholdInventoryData>(inventoryData);
+  const [feedback, setFeedback] = useState<MealFeedbackData>(initialFeedback);
+  const [replanState, setReplanState] = useState<ReplanRequestData>(IDLE_REPLAN);
+
   const [selectedDayId, setSelectedDayId] = useState<string>(() => {
     if (typeof window !== "undefined") {
       return resolveTodayDayId(initialData.days);
     }
     return initialData.days[0]?.id || "sabato-2026-10-31";
   });
+
   const [activeRecipeMeal, setActiveRecipeMeal] = useState<Meal | null>(null);
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
   const [isInventoryOpen, setIsInventoryOpen] = useState<boolean>(false);
+  const [isReplanOpen, setIsReplanOpen] = useState<boolean>(false);
   const [isDietInfoOpen, setIsDietInfoOpen] = useState<boolean>(false);
-  const [feedback, setFeedback] = useState<MealFeedbackData>(initialFeedback);
 
-  // Hydrate from localStorage for instant UX, then sync from /api/meal-feedback
+  const [isInventorySaving, setIsInventorySaving] = useState<boolean>(false);
+  const [inventoryError, setInventoryError] = useState<string | null>(null);
+  const [isReplanSubmitting, setIsReplanSubmitting] = useState<boolean>(false);
+  const [replanError, setReplanError] = useState<string | null>(null);
+
+  const [storedPin, setStoredPin] = useState<string>("");
+  const [isPinModalOpen, setIsPinModalOpen] = useState<boolean>(false);
+  const [pinError, setPinError] = useState<string | null>(null);
+  const pendingActionRef = useRef<PendingProtectedAction | null>(null);
+
+  // Hydrate cached PIN, feedback, and inventory, then sync live state from APIs
   useEffect(() => {
-    let localLastUpdated = "";
     try {
-      const cached = localStorage.getItem(FEEDBACK_STORAGE_KEY);
-      if (cached) {
-        const parsed = JSON.parse(cached) as MealFeedbackData;
+      const savedPin = localStorage.getItem(PIN_STORAGE_KEY) || "";
+      if (savedPin) setStoredPin(savedPin);
+    } catch {
+      // ignore
+    }
+
+    let localFeedbackUpdated = "";
+    try {
+      const cachedFb = localStorage.getItem(FEEDBACK_STORAGE_KEY);
+      if (cachedFb) {
+        const parsed = JSON.parse(cachedFb) as MealFeedbackData;
         if (parsed && parsed.eaten_meals && parsed.disliked_combinations) {
-          localLastUpdated = parsed.last_updated || "";
+          localFeedbackUpdated = parsed.last_updated || "";
           setFeedback(parsed);
         }
       }
     } catch {
-      // ignore localStorage errors
+      // ignore
+    }
+
+    let localInvLatest = "";
+    try {
+      const cachedInv = localStorage.getItem(INVENTORY_STORAGE_KEY);
+      if (cachedInv) {
+        const parsed = JSON.parse(cachedInv) as HouseholdInventoryData;
+        if (parsed && Array.isArray(parsed.sections)) {
+          localInvLatest = getInventoryLatestTimestamp(parsed);
+          setInventory(parsed);
+        }
+      }
+    } catch {
+      // ignore
     }
 
     fetch("/api/meal-feedback", { cache: "no-store" })
@@ -94,24 +166,268 @@ export function DashboardShell({
         if (payload?.ok && payload?.data) {
           const remote = payload.data as MealFeedbackData;
           const remoteUpdated = remote.last_updated || "";
-          // Never overwrite newer local unsynced changes with an older remote snapshot
-          if (!localLastUpdated || remoteUpdated >= localLastUpdated) {
+          if (!localFeedbackUpdated || remoteUpdated >= localFeedbackUpdated) {
             setFeedback(remote);
             try {
-              localStorage.setItem(
-                FEEDBACK_STORAGE_KEY,
-                JSON.stringify(remote)
-              );
+              localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(remote));
             } catch {
               // ignore
             }
           }
         }
       })
-      .catch(() => {
-        // offline or network error: keep cached/initial state
-      });
+      .catch(() => {});
+
+    fetch("/api/inventory", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload?.ok && payload?.data) {
+          const remote = payload.data as HouseholdInventoryData;
+          const remoteLatest = getInventoryLatestTimestamp(remote);
+          if (!localInvLatest || remoteLatest >= localInvLatest) {
+            setInventory(remote);
+            try {
+              localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(remote));
+            } catch {
+              // ignore
+            }
+          }
+        }
+      })
+      .catch(() => {});
+
+    fetch("/api/plan", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload?.ok && payload?.data?.days) {
+          setPlanData(payload.data as WeeklyPlanData);
+        }
+      })
+      .catch(() => {});
+
+    fetch("/api/replan-request", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (payload?.ok && payload?.data) {
+          setReplanState(payload.data as ReplanRequestData);
+        }
+      })
+      .catch(() => {});
   }, []);
+
+  // Live polling while Antigravity replan is pending or running
+  const prevReplanStatusRef = useRef<ReplanRequestData["status"]>("idle");
+  useEffect(() => {
+    const prevStatus = prevReplanStatusRef.current;
+    prevReplanStatusRef.current = replanState.status;
+
+    if (
+      (prevStatus === "pending" || prevStatus === "running") &&
+      replanState.status === "completed"
+    ) {
+      fetch("/api/plan", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((payload) => {
+          if (payload?.ok && payload?.data?.days) {
+            setPlanData(payload.data as WeeklyPlanData);
+          }
+        })
+        .catch(() => {});
+
+      fetch("/api/inventory", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((payload) => {
+          if (payload?.ok && payload?.data) {
+            setInventory(payload.data as HouseholdInventoryData);
+            try {
+              localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(payload.data));
+            } catch {
+              // ignore
+            }
+          }
+        })
+        .catch(() => {});
+    }
+  }, [replanState.status]);
+
+  useEffect(() => {
+    if (replanState.status !== "pending" && replanState.status !== "running") {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      fetch("/api/replan-request", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((payload) => {
+          if (payload?.ok && payload?.data) {
+            setReplanState(payload.data as ReplanRequestData);
+          }
+        })
+        .catch(() => {});
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [replanState.status]);
+
+  const executeInventoryAction = useCallback(
+    async (payload: InventoryActionPayload, pinOverride?: string) => {
+      const pinToUse = (pinOverride ?? storedPin).trim();
+      if (!pinToUse) {
+        pendingActionRef.current = { kind: "inventory", payload };
+        setPinError(null);
+        setIsPinModalOpen(true);
+        return;
+      }
+
+      const previousInventory = inventory;
+      setInventoryError(null);
+      setIsInventorySaving(true);
+
+      let optimistic: HouseholdInventoryData;
+      try {
+        optimistic = applyInventoryAction(inventory, payload, new Date());
+        setInventory(optimistic);
+        try {
+          localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(optimistic));
+        } catch {
+          // ignore
+        }
+      } catch (err) {
+        setIsInventorySaving(false);
+        setInventoryError(err instanceof Error ? err.message : "Azione non valida");
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/inventory", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-dashboard-pin": pinToUse,
+          },
+          body: JSON.stringify({
+            payload,
+            clientState: previousInventory,
+          }),
+        });
+        const json = await res.json().catch(() => null);
+
+        if (res.status === 401) {
+          setInventory(previousInventory);
+          try {
+            localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(previousInventory));
+            localStorage.removeItem(PIN_STORAGE_KEY);
+          } catch {
+            // ignore
+          }
+          setStoredPin("");
+          pendingActionRef.current = { kind: "inventory", payload };
+          setPinError(json?.error || "PIN non valido");
+          setIsPinModalOpen(true);
+          return;
+        }
+
+        if (!res.ok || !json?.ok) {
+          setInventory(previousInventory);
+          try {
+            localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(previousInventory));
+          } catch {
+            // ignore
+          }
+          setInventoryError(json?.error || "Errore durante il salvataggio in dispensa");
+          return;
+        }
+
+        if (json.data) {
+          setInventory(json.data as HouseholdInventoryData);
+          try {
+            localStorage.setItem(INVENTORY_STORAGE_KEY, JSON.stringify(json.data));
+          } catch {
+            // ignore
+          }
+        }
+      } catch {
+        setInventoryError("Connessione assente: modifica salvata solo localmente");
+      } finally {
+        setIsInventorySaving(false);
+      }
+    },
+    [inventory, storedPin]
+  );
+
+  const executeReplanAction = useCallback(
+    async (userNote: string, pinOverride?: string) => {
+      const pinToUse = (pinOverride ?? storedPin).trim();
+      if (!pinToUse) {
+        pendingActionRef.current = { kind: "replan", userNote };
+        setPinError(null);
+        setIsPinModalOpen(true);
+        return;
+      }
+
+      setReplanError(null);
+      setIsReplanSubmitting(true);
+
+      try {
+        const res = await fetch("/api/replan-request", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-dashboard-pin": pinToUse,
+          },
+          body: JSON.stringify({ userNote }),
+        });
+        const json = await res.json().catch(() => null);
+
+        if (res.status === 401) {
+          try {
+            localStorage.removeItem(PIN_STORAGE_KEY);
+          } catch {
+            // ignore
+          }
+          setStoredPin("");
+          pendingActionRef.current = { kind: "replan", userNote };
+          setPinError(json?.error || "PIN non valido");
+          setIsPinModalOpen(true);
+          return;
+        }
+
+        if (!res.ok || !json?.ok) {
+          setReplanError(json?.error || "Impossibile inviare la richiesta");
+          return;
+        }
+
+        if (json.data) {
+          setReplanState(json.data as ReplanRequestData);
+        }
+      } catch {
+        setReplanError("Errore di rete durante l'invio ad Antigravity");
+      } finally {
+        setIsReplanSubmitting(false);
+      }
+    },
+    [storedPin]
+  );
+
+  const handlePinSubmit = (pin: string) => {
+    setStoredPin(pin);
+    setPinError(null);
+    setIsPinModalOpen(false);
+    try {
+      localStorage.setItem(PIN_STORAGE_KEY, pin);
+    } catch {
+      // ignore
+    }
+
+    const pending = pendingActionRef.current;
+    pendingActionRef.current = null;
+    if (!pending) return;
+
+    if (pending.kind === "inventory") {
+      void executeInventoryAction(pending.payload, pin);
+    } else if (pending.kind === "replan") {
+      void executeReplanAction(pending.userNote, pin);
+    }
+  };
 
   const handleFeedbackToggle = async (
     action: FeedbackAction,
@@ -178,24 +494,27 @@ export function DashboardShell({
     }
   };
 
-  const inventoryCount = inventoryData.sections.reduce(
-    (sum, sec) => sum + sec.items.length,
-    0
+  const reconciledPantry = useMemo(
+    () => reconcilePantryWithDb(inventory, planData, feedback),
+    [inventory, planData, feedback]
+  );
+
+  const pantryWarnings = useMemo(
+    () => computeMealPantryWarningsWithDb(planData, reconciledPantry, feedback),
+    [planData, reconciledPantry, feedback]
   );
 
   // Automatically advance to today on mount and when app resumes from background
   useEffect(() => {
     const syncCurrentDay = () => {
-      const todayId = resolveTodayDayId(initialData.days);
+      const todayId = resolveTodayDayId(planData.days);
       if (todayId) {
         setSelectedDayId(todayId);
       }
     };
 
-    // Client mount sync
     syncCurrentDay();
 
-    // Re-check date if the PWA or browser tab is brought back to foreground
     const handleVisibility = () => {
       if (document.visibilityState === "visible") {
         syncCurrentDay();
@@ -209,34 +528,39 @@ export function DashboardShell({
       window.removeEventListener("focus", syncCurrentDay);
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [initialData.days]);
+  }, [planData.days]);
 
   const selectedDay =
-    initialData.days.find((d) => d.id === selectedDayId) || initialData.days[0];
+    planData.days.find((d) => d.id === selectedDayId) || planData.days[0];
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* 1. Header with Inventory, Diet Guidelines & Shopping List */}
+      {/* 1. Header with Inventory, Replan, Diet Guidelines & Shopping List */}
       <Header
-        cartSummary={initialData.cart_summary}
-        weekStart={initialData.week_start}
-        weekEnd={initialData.week_end}
-        inventoryCount={inventoryCount}
+        cartSummary={planData.cart_summary}
+        weekStart={planData.week_start}
+        weekEnd={planData.week_end}
+        inventoryCount={reconciledPantry.activeCount}
+        replanStatus={replanState.status}
         onOpenInventory={() => setIsInventoryOpen(true)}
+        onOpenReplan={() => {
+          setReplanError(null);
+          setIsReplanOpen(true);
+        }}
         onOpenCart={() => setIsCartOpen(true)}
         onOpenDietInfo={() => setIsDietInfoOpen(true)}
       />
 
       {/* 2. Macro Nutrition Bar comparing Day Actuals vs 2063 kcal Target */}
       <MacroBar
-        target={initialData.macro_target}
+        target={planData.macro_target}
         actual={selectedDay.daily_macros}
         dayName={selectedDay.day_name}
       />
 
-      {/* 3. 7-Day Navigation Tabs (Sabato 31 Ott - Venerdì 06 Nov) */}
+      {/* 3. 7-Day Navigation Tabs */}
       <DayTabs
-        days={initialData.days}
+        days={planData.days}
         selectedDayId={selectedDayId}
         onSelectDay={(dayId) => setSelectedDayId(dayId)}
       />
@@ -247,6 +571,7 @@ export function DashboardShell({
           key={selectedDay.id}
           day={selectedDay}
           feedback={feedback}
+          pantryWarnings={pantryWarnings}
           onOpenRecipe={(meal) => setActiveRecipeMeal(meal)}
           onToggleEaten={(meal) => handleFeedbackToggle("toggle_eaten", meal)}
           onToggleDislike={(meal) => handleFeedbackToggle("toggle_dislike", meal)}
@@ -259,7 +584,7 @@ export function DashboardShell({
         />
       </main>
 
-      {/* 5. Interactive Recipe Drawer for Cooking Steps & Raw Ingredients */}
+      {/* 5. Interactive Recipe Drawer */}
       <RecipeDrawer
         meal={activeRecipeMeal}
         consumedIngredients={
@@ -276,6 +601,9 @@ export function DashboardShell({
               ""
             : ""
         }
+        pantryWarning={
+          activeRecipeMeal ? pantryWarnings[activeRecipeMeal.id] : undefined
+        }
         onToggleIngredient={(meal, ingredientName) =>
           handleFeedbackToggle("toggle_ingredient", meal, ingredientName)
         }
@@ -284,21 +612,102 @@ export function DashboardShell({
 
       {/* 6. Esselunga Weekly Cart Review Modal */}
       <CartModal
-        cartSummary={initialData.cart_summary}
-        weekStart={initialData.week_start}
-        weekEnd={initialData.week_end}
+        cartSummary={planData.cart_summary}
+        weekStart={planData.week_start}
+        weekEnd={planData.week_end}
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
       />
 
-      {/* 7. Household Inventory Drawer */}
+      {/* 7. Interactive Household Inventory Drawer */}
       <InventoryModal
-        inventory={inventoryData}
+        inventory={inventory}
+        reconciled={reconciledPantry}
         isOpen={isInventoryOpen}
+        isSaving={isInventorySaving}
+        saveError={inventoryError}
+        onMarkDepleted={(sectionId, itemKey, itemName) =>
+          void executeInventoryAction({
+            action: "mark_depleted",
+            sectionId,
+            itemKey,
+            itemName,
+          })
+        }
+        onRestoreItem={(sectionId, itemKey, itemName) =>
+          void executeInventoryAction({
+            action: "restore_item",
+            sectionId,
+            itemKey,
+            itemName,
+          })
+        }
+        onUpdateItem={(sectionId, itemKey, itemName, qtyText, status: InventoryStatus, notes) =>
+          void executeInventoryAction({
+            action: "update_item",
+            sectionId,
+            itemKey,
+            itemName,
+            qtyText,
+            status,
+            notes,
+          })
+        }
+        onAddItem={(sectionId, name, qtyText, status: InventoryStatus, notes) =>
+          void executeInventoryAction({
+            action: "add_item",
+            sectionId,
+            name,
+            qtyText,
+            status,
+            notes,
+          })
+        }
+        onForceDeductMeal={(sectionId, itemKey, mealId) =>
+          void executeInventoryAction({
+            action: "force_deduct_meal",
+            sectionId,
+            itemKey,
+            mealId,
+          })
+        }
+        onResetOverride={(sectionId, itemKey, itemName) =>
+          void executeInventoryAction({
+            action: "reset_override",
+            sectionId,
+            itemKey,
+            itemName,
+          })
+        }
+        onOpenReplan={() => {
+          setReplanError(null);
+          setIsReplanOpen(true);
+        }}
         onClose={() => setIsInventoryOpen(false)}
       />
 
-      {/* 7. Nutritionist Clinical Guidelines Modal */}
+      {/* 8. Local Antigravity Replan Modal */}
+      <ReplanModal
+        isOpen={isReplanOpen}
+        replanState={replanState}
+        isSubmitting={isReplanSubmitting}
+        errorMessage={replanError}
+        onTriggerReplan={(note) => void executeReplanAction(note)}
+        onClose={() => setIsReplanOpen(false)}
+      />
+
+      {/* 9. Server-Verified PIN Modal */}
+      <PinPromptModal
+        isOpen={isPinModalOpen}
+        errorMessage={pinError}
+        onSubmit={handlePinSubmit}
+        onClose={() => {
+          pendingActionRef.current = null;
+          setIsPinModalOpen(false);
+        }}
+      />
+
+      {/* 10. Nutritionist Clinical Guidelines Modal */}
       {isDietInfoOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div

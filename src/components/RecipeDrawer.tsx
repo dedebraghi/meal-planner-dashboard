@@ -2,13 +2,15 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { X, Clock, Flame, Check, Info, Sparkles, ChefHat, StickyNote } from "lucide-react";
+import { X, Clock, Flame, Check, Info, Sparkles, ChefHat, StickyNote, AlertTriangle } from "lucide-react";
 import { Meal } from "@/types/meal-plan";
+import { MealPantryWarning } from "@/lib/pantry-reconciler";
 
 interface RecipeDrawerProps {
   meal: Meal | null;
   consumedIngredients?: string[];
   mealNote?: string;
+  pantryWarning?: MealPantryWarning;
   onToggleIngredient?: (meal: Meal, ingredientName: string) => void;
   onClose: () => void;
 }
@@ -17,6 +19,7 @@ export function RecipeDrawer({
   meal,
   consumedIngredients = [],
   mealNote = "",
+  pantryWarning,
   onToggleIngredient,
   onClose,
 }: RecipeDrawerProps) {
@@ -157,6 +160,22 @@ export function RecipeDrawer({
                 </div>
               )}
 
+              {pantryWarning &&
+                pantryWarning.missingCount + pantryWarning.depletedCount > 0 && (
+                  <div className="rounded-lg border border-amber-200 bg-amber-50/90 p-3.5 text-xs text-amber-900">
+                    <div className="flex items-center gap-2 font-semibold">
+                      <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700" />
+                      <span>
+                        {pantryWarning.missingCount + pantryWarning.depletedCount}{" "}
+                        {pantryWarning.missingCount + pantryWarning.depletedCount === 1
+                          ? "ingrediente non disponibile"
+                          : "ingredienti non disponibili"}{" "}
+                        in dispensa
+                      </span>
+                    </div>
+                  </div>
+                )}
+
               {/* Ingredients Checklist */}
               <div>
                 <div className="flex items-center justify-between">
@@ -171,15 +190,18 @@ export function RecipeDrawer({
                 <ul className="mt-3 divide-y divide-stone-100 rounded-lg border border-[#E7E5E4] bg-[#FAF9F6]">
                   {meal.ingredients.map((ing, idx) => {
                     const isChecked = consumedIngredients.includes(ing.name);
+                    const ingIssue = !isChecked
+                      ? pantryWarning?.issuesByIngredient[ing.name]
+                      : undefined;
                     return (
                       <li
                         key={idx}
                         onClick={() => onToggleIngredient?.(meal, ing.name)}
-                        className="flex cursor-pointer items-center justify-between px-3.5 py-2.5 transition-colors hover:bg-stone-100"
+                        className="flex cursor-pointer items-center justify-between gap-2 px-3.5 py-2.5 transition-colors hover:bg-stone-100"
                       >
-                        <div className="flex items-center gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
                           <div
-                            className={`flex h-4 w-4 items-center justify-center rounded border transition-colors ${
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                               isChecked
                                 ? "border-[#4A6B53] bg-[#4A6B53] text-white"
                                 : "border-stone-300 bg-white"
@@ -201,9 +223,22 @@ export function RecipeDrawer({
                               </span>
                             )}
                           </span>
+                          {ingIssue && (
+                            <span
+                              className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                                ingIssue.kind === "depleted"
+                                  ? "bg-rose-100 text-rose-800"
+                                  : ingIssue.kind === "missing"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : "bg-stone-200 text-stone-700"
+                              }`}
+                            >
+                              {ingIssue.label}
+                            </span>
+                          )}
                         </div>
                         <span
-                          className={`font-mono text-xs font-semibold ${
+                          className={`shrink-0 font-mono text-xs font-semibold ${
                             isChecked ? "text-stone-400" : "text-stone-900"
                           }`}
                         >
