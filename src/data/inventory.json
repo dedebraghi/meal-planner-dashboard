@@ -394,7 +394,18 @@
           "name": "Molino Rigamonti Farina per Polenta Bramata",
           "qty": "1 kg (pacco sigillato)",
           "status": "da_smaltire",
-          "notes": "ATTENZIONE SCADENZA: riporta 13/11/2025 (verificare)"
+          "notes": "ATTENZIONE SCADENZA: riporta 13/11/2025 (verificare)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:10:00.083Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:10:00.083Z"
         },
         {
           "name": "Esselunga BIO Patate gialle in rete",
