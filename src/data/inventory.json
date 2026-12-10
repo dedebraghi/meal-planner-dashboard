@@ -27,7 +27,18 @@
           "name": "Esselunga Insalatina di Verze (200 g)",
           "qty": "~100-120 g (aperta con clip)",
           "status": "da_smaltire",
-          "notes": "ATTENZIONE SCADENZA: riporta 03/12/2026 sul retro (verificare subito freschezza prima del consumo)"
+          "notes": "ATTENZIONE SCADENZA: riporta 03/12/2026 sul retro (verificare subito freschezza prima del consumo)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:06:49.680Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:06:49.680Z"
         },
         {
           "name": "Esselunga Mozzarella di Bufala Campana DOP",
