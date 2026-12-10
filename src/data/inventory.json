@@ -275,7 +275,18 @@
           "name": "Esselunga Fettine di Scottona",
           "qty": "344 g (1 vaschetta sigillata)",
           "status": "disponibile",
-          "notes": "Congelato in casa (conf. 28/11/2026)"
+          "notes": "Congelato in casa (conf. 28/11/2026)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-10T16:08:58.885Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-10T16:08:58.885Z"
         },
         {
           "name": "Smart Gamberi indopacifici sgusciati scottati surgelati",
