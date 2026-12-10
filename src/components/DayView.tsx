@@ -2,7 +2,12 @@
 
 import React from "react";
 import { DayPlan, DislikedCombination, Meal, MealFeedbackData } from "@/types/meal-plan";
-import { getMealNoteKey } from "@/lib/combination-normalizer";
+import {
+  getConsumedIngredientsForMeal,
+  getDislikedComboIdForMeal,
+  getEatenMealRecord,
+  getMealNoteText,
+} from "@/lib/combination-normalizer";
 import { MealPantryWarning } from "@/lib/pantry-reconciler";
 import { MealCard } from "./MealCard";
 
@@ -30,18 +35,14 @@ export function DayView({
   const { colazione, pranzo, spuntino_pomeriggio, cena, dopocena } = day.meals;
 
   const getMealFeedbackProps = (meal: Meal) => {
-    const isEaten = Boolean(feedback.eaten_meals[meal.id]);
-    const consumedIngredients = feedback.consumed_ingredients?.[meal.id] || [];
-    const dislikedComboId = feedback.disliked_meal_ids[meal.id];
+    const isEaten = Boolean(getEatenMealRecord(feedback, meal.id, day.date));
+    const consumedIngredients = getConsumedIngredientsForMeal(feedback, meal.id, day.date);
+    const dislikedComboId = getDislikedComboIdForMeal(feedback, meal.id, day.date);
     const isDisliked = Boolean(dislikedComboId);
     const matchedDislikedCombo: DislikedCombination | undefined = dislikedComboId
       ? feedback.disliked_combinations.find((c) => c.id === dislikedComboId)
       : undefined;
-    const noteKey = getMealNoteKey(meal.id, day.date);
-    const noteText =
-      feedback.meal_notes?.[noteKey]?.text ||
-      feedback.meal_notes?.[meal.id]?.text ||
-      "";
+    const noteText = getMealNoteText(feedback, meal.id, day.date);
 
     return {
       isEaten,

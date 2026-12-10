@@ -1,63 +1,7 @@
 {
-  "last_updated": "2026-12-06T12:55:48.648Z",
+  "last_updated": "2026-12-10T16:30:00.000Z",
   "eaten_meals": {
-    "martedi-colazione": {
-      "meal_id": "martedi-colazione",
-      "date": "2026-12-01",
-      "meal_type": "colazione",
-      "title": "Porridge di fiocchi d'avena Esselunga Equilibrio con latte e Kiwi Sungold",
-      "eaten_at": "2026-12-01T10:06:09.635Z"
-    },
-    "martedi-pranzo": {
-      "meal_id": "martedi-pranzo",
-      "date": "2026-12-01",
-      "meal_type": "pranzo",
-      "title": "Uova strapazzate ben cotte con insalata aromatica, datterini gialli e pane ai 6 cereali",
-      "eaten_at": "2026-12-01T12:38:41.430Z"
-    },
-    "mercoledi-colazione": {
-      "meal_id": "mercoledi-colazione",
-      "date": "2026-12-02",
-      "meal_type": "colazione",
-      "title": "Pane morbido ai 6 cereali tostato con crema di arachidi 100% Esselunga e latte",
-      "eaten_at": "2026-12-02T08:09:53.502Z"
-    },
-    "mercoledi-pranzo": {
-      "meal_id": "mercoledi-pranzo",
-      "date": "2026-12-02",
-      "meal_type": "pranzo",
-      "title": "Pane morbido ai 6 cereali con Prosciutto Cotto Ferrarini e Insalata aromatica",
-      "eaten_at": "2026-12-02T13:19:58.534Z"
-    },
-    "mercoledi-cena": {
-      "meal_id": "mercoledi-cena",
-      "date": "2026-12-02",
-      "meal_type": "cena",
-      "title": "Uova al tegamino ben cotte con datterini gialli, capperi e pane ai 6 cereali",
-      "eaten_at": "2026-12-02T20:51:57.365Z"
-    },
-    "mercoledi-dopocena": {
-      "meal_id": "mercoledi-dopocena",
-      "date": "2026-12-02",
-      "meal_type": "dopocena",
-      "title": "Kiwi Sungold e Grana Padano",
-      "eaten_at": "2026-12-02T21:03:42.647Z"
-    },
-    "giovedi-colazione": {
-      "meal_id": "giovedi-colazione",
-      "date": "2026-12-03",
-      "meal_type": "colazione",
-      "title": "Cheerios integrali al miele con latte parzialmente scremato",
-      "eaten_at": "2026-12-03T08:21:43.408Z"
-    },
-    "giovedi-cena": {
-      "meal_id": "giovedi-cena",
-      "date": "2026-12-03",
-      "meal_type": "cena",
-      "title": "Esselunga filetto di branzino al forno con patate gialle bio, capperi e Insalatina Naturama",
-      "eaten_at": "2026-12-03T20:09:28.405Z"
-    },
-    "sabato-cena": {
+    "2026-12-05::sabato-cena": {
       "meal_id": "sabato-cena",
       "date": "2026-12-05",
       "meal_type": "cena",
@@ -66,80 +10,16 @@
     }
   },
   "consumed_ingredients": {
-    "lunedi-pranzo": [
-      "Orogel Virtù di Zuppa Leggerezza"
-    ],
-    "martedi-colazione": [
-      "Esselunga Equilibrio Fiocchi di avena 300 g",
-      "Latte parzialmente scremato UHT Esselunga",
-      "Kiwi Sungold"
-    ],
-    "martedi-pranzo": [
-      "Esselunga Uova fresche da allevamento all'aperto",
-      "Esselunga Insalata aromatica 150 g",
-      "Esselunga Pane morbido ai 6 cereali",
-      "Olio EVO Carapelli",
-      "Esselunga Naturama Pomodoro datterino giallo"
-    ],
-    "mercoledi-colazione": [
-      "Esselunga Pane morbido ai 6 cereali",
-      "Esselunga 100% Arachidi crema 180 g",
-      "Latte parzialmente scremato UHT Esselunga"
-    ],
-    "mercoledi-pranzo": [
-      "Ferrarini Prosciutto Cotto Alta Qualità 100 g",
-      "Esselunga Pane morbido ai 6 cereali",
-      "Esselunga Insalata aromatica 150 g",
-      "Olio EVO Carapelli"
-    ],
-    "mercoledi-spuntino": [
-      "Confettura ai frutti di bosco senza zuccheri"
-    ],
-    "mercoledi-cena": [
-      "Esselunga Uova fresche da allevamento all'aperto",
-      "Esselunga Naturama Pomodoro datterino giallo",
-      "Capperi Coop",
-      "Esselunga Pane morbido ai 6 cereali",
-      "Olio EVO Carapelli"
-    ],
-    "mercoledi-dopocena": [
-      "Grana Padano",
-      "Kiwi Sungold"
-    ],
-    "giovedi-colazione": [
-      "Cheerios integrali al miele",
-      "Latte parzialmente scremato UHT Esselunga"
-    ],
-    "giovedi-pranzo": [
-      "Orogel Virtù di Zuppa Leggerezza",
-      "Olio EVO Carapelli"
-    ],
-    "giovedi-spuntino": [
-      "Kiwi Sungold"
-    ],
-    "giovedi-cena": [
-      "Esselunga filetto di branzino 200g",
-      "Esselunga Bio patate gialle biologiche 1 kg",
-      "Esselunga Naturama Insalatina 100 g",
-      "Capperi Coop",
-      "Olio EVO Carapelli"
-    ],
-    "giovedi-dopocena": [
-      "Esselunga Cioccolato fondente extra 100 g"
-    ],
-    "venerdi-colazione": [
-      "Latte parzialmente scremato UHT Esselunga"
-    ],
-    "sabato-colazione": [
+    "2026-12-05::sabato-colazione": [
       "Latte parzialmente scremato"
     ],
-    "sabato-cena": [
+    "2026-12-05::sabato-cena": [
       "Pizza Margherita tradizionale"
     ],
-    "domenica-colazione": [
+    "2026-12-06::domenica-colazione": [
       "Latte parzialmente scremato"
     ],
-    "domenica-pranzo": [
+    "2026-12-06::domenica-pranzo": [
       "Filetto di salmone",
       "Finocchio fresco",
       "Olio EVO Carapelli"
@@ -226,11 +106,7 @@
     }
   ],
   "disliked_meal_ids": {
-    "martedi-colazione": "avena+kiwi+latte",
-    "giovedi-pranzo": "riso+zuppa",
-    "giovedi-spuntino": "frutta secca+kiwi+ricotta",
-    "venerdi-spuntino": "kiwi+ricotta",
-    "sabato-pranzo": "finocchi+parmigiano+pasta"
+    "2026-12-05::sabato-pranzo": "finocchi+parmigiano+pasta"
   },
   "meal_notes": {
     "2026-12-01::martedi-pranzo": {

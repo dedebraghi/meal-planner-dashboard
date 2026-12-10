@@ -1,5 +1,6 @@
-import {
+import type {
   DislikedCombination,
+  EatenMealRecord,
   Meal,
   MealFeedbackData,
 } from "@/types/meal-plan";
@@ -21,6 +22,80 @@ export type FeedbackAction =
 
 export function getMealNoteKey(mealId: string, date?: string): string {
   return date ? `${date}::${mealId}` : mealId;
+}
+
+export function getEatenMealRecord(
+  feedback: MealFeedbackData,
+  mealId: string,
+  date?: string
+): EatenMealRecord | undefined {
+  const datedKey = getMealNoteKey(mealId, date);
+  const datedRec = feedback.eaten_meals?.[datedKey];
+  if (datedRec) return datedRec;
+
+  const legacyRec = feedback.eaten_meals?.[mealId];
+  if (!legacyRec) return undefined;
+  if (!date || !legacyRec.date || legacyRec.date === date) {
+    return legacyRec;
+  }
+  return undefined;
+}
+
+export function getConsumedIngredientsForMeal(
+  feedback: MealFeedbackData,
+  mealId: string,
+  date?: string
+): string[] {
+  const datedKey = getMealNoteKey(mealId, date);
+  const datedList = feedback.consumed_ingredients?.[datedKey];
+  if (datedList) return datedList;
+
+  const legacyList = feedback.consumed_ingredients?.[mealId];
+  if (!legacyList) return [];
+  if (!date) return legacyList;
+
+  const legacyEaten = feedback.eaten_meals?.[mealId];
+  if (legacyEaten?.date && legacyEaten.date !== date) {
+    return [];
+  }
+  return legacyList;
+}
+
+export function getDislikedComboIdForMeal(
+  feedback: MealFeedbackData,
+  mealId: string,
+  date?: string
+): string | undefined {
+  const datedKey = getMealNoteKey(mealId, date);
+  const datedComboId = feedback.disliked_meal_ids?.[datedKey];
+  if (datedComboId) return datedComboId;
+
+  const legacyComboId = feedback.disliked_meal_ids?.[mealId];
+  if (!legacyComboId) return undefined;
+  if (!date) return legacyComboId;
+
+  const combo = feedback.disliked_combinations?.find((c) => c.id === legacyComboId);
+  if (combo?.last_rejected_at && combo.last_rejected_at.slice(0, 10) === date) {
+    return legacyComboId;
+  }
+  return undefined;
+}
+
+export function getMealNoteText(
+  feedback: MealFeedbackData,
+  mealId: string,
+  date?: string
+): string {
+  const datedKey = getMealNoteKey(mealId, date);
+  const datedNote = feedback.meal_notes?.[datedKey];
+  if (datedNote?.text) return datedNote.text;
+
+  const legacyNote = feedback.meal_notes?.[mealId];
+  if (!legacyNote?.text) return "";
+  if (!date || !legacyNote.date || legacyNote.date === date) {
+    return legacyNote.text;
+  }
+  return "";
 }
 
 const BRAND_AND_FILLER_TOKENS = new Set([
@@ -334,18 +409,21 @@ export function applyFeedbackAction(
     meal_notes: { ...(current.meal_notes || {}) },
   };
 
+  const mealDate = meal.date || todayIso;
+  const datedKey = getMealNoteKey(meal.id, mealDate);
+
   if (action === "set_note") {
     const trimmed = (noteText ?? "").trim().slice(0, 1000);
-    const noteDate = meal.date || todayIso;
-    const noteKey = getMealNoteKey(meal.id, noteDate);
     if (next.meal_notes) {
       if (trimmed.length === 0) {
-        delete next.meal_notes[noteKey];
-        delete next.meal_notes[meal.id];
+        delete next.meal_notes[datedKey];
+        if (next.meal_notes[meal.id]?.date === mealDate || !next.meal_notes[meal.id]?.date) {
+          delete next.meal_notes[meal.id];
+        }
       } else {
-        next.meal_notes[noteKey] = {
+        next.meal_notes[datedKey] = {
           meal_id: meal.id,
-          date: noteDate,
+          date: mealDate,
           meal_type: meal.meal_type,
           title: meal.title,
           text: trimmed,
@@ -357,38 +435,56 @@ export function applyFeedbackAction(
   }
 
   if (action === "toggle_eaten") {
-    if (next.eaten_meals[meal.id]) {
-      delete next.eaten_meals[meal.id];
+    const existingDated = next.eaten_meals[datedKey];
+    const existingLegacy =
+      next.eaten_meals[meal.id]?.date === mealDate || !next.eaten_meals[meal.id]?.date
+        ? next.eaten_meals[meal.id]
+        : undefined;
+
+    if (existingDated || existingLegacy) {
+      delete next.eaten_meals[datedKey];
+      if (existingLegacy) {
+        delete next.eaten_meals[meal.id];
+      }
       if (next.consumed_ingredients) {
-        delete next.consumed_ingredients[meal.id];
+        delete next.consumed_ingredients[datedKey];
+        if (existingLegacy || !next.eaten_meals[meal.id]) {
+          delete next.consumed_ingredients[meal.id];
+        }
       }
     } else {
-      next.eaten_meals[meal.id] = {
+      next.eaten_meals[datedKey] = {
         meal_id: meal.id,
-        date: meal.date || todayIso,
+        date: mealDate,
         meal_type: meal.meal_type,
         title: meal.title,
         eaten_at: nowIso,
       };
       if (next.consumed_ingredients) {
-        next.consumed_ingredients[meal.id] = meal.ingredients.map((i) => i.name);
+        next.consumed_ingredients[datedKey] = meal.ingredients.map((i) => i.name);
       }
     }
     return next;
   }
 
   if (action === "toggle_ingredient" && ingredientName) {
-    const existingList = next.consumed_ingredients?.[meal.id] || [];
+    const existingList = getConsumedIngredientsForMeal(next, meal.id, mealDate);
     const exists = existingList.includes(ingredientName);
     const updatedList = exists
       ? existingList.filter((name) => name !== ingredientName)
       : [...existingList, ingredientName];
 
     if (next.consumed_ingredients) {
-      if (updatedList.length === 0) {
+      if (
+        !next.eaten_meals[meal.id] ||
+        next.eaten_meals[meal.id].date === mealDate
+      ) {
         delete next.consumed_ingredients[meal.id];
+      }
+      if (updatedList.length === 0) {
+        delete next.consumed_ingredients[datedKey];
       } else {
-        next.consumed_ingredients[meal.id] = updatedList;
+        next.consumed_ingredients[datedKey] = updatedList;
       }
     }
 
@@ -398,25 +494,33 @@ export function applyFeedbackAction(
       allIngredients.every((name) => updatedList.includes(name));
 
     if (allConsumed) {
-      next.eaten_meals[meal.id] = {
+      next.eaten_meals[datedKey] = {
         meal_id: meal.id,
-        date: meal.date || todayIso,
+        date: mealDate,
         meal_type: meal.meal_type,
         title: meal.title,
         eaten_at: nowIso,
       };
     } else {
-      delete next.eaten_meals[meal.id];
+      delete next.eaten_meals[datedKey];
+      if (next.eaten_meals[meal.id]?.date === mealDate) {
+        delete next.eaten_meals[meal.id];
+      }
     }
     return next;
   }
 
   // action === "toggle_dislike"
-  const existingMealComboId = next.disliked_meal_ids[meal.id];
+  const datedComboId = next.disliked_meal_ids[datedKey];
+  const legacyComboId = getDislikedComboIdForMeal(next, meal.id, mealDate);
+  const existingMealComboId = datedComboId || legacyComboId;
 
   if (existingMealComboId) {
     // Undo dislike on this specific meal instance
-    delete next.disliked_meal_ids[meal.id];
+    delete next.disliked_meal_ids[datedKey];
+    if (legacyComboId) {
+      delete next.disliked_meal_ids[meal.id];
+    }
     const idx = next.disliked_combinations.findIndex(
       (c) => c.id === existingMealComboId
     );
@@ -443,7 +547,7 @@ export function applyFeedbackAction(
 
   // Add or escalate dislike for this abstract combination (1y -> 2y -> 4y -> 8y...)
   const combo = extractMealCombination(meal);
-  next.disliked_meal_ids[meal.id] = combo.id;
+  next.disliked_meal_ids[datedKey] = combo.id;
 
   const existingIdx = next.disliked_combinations.findIndex(
     (c) => c.id === combo.id

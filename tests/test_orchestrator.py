@@ -21,6 +21,7 @@ from scripts.weekly_orchestrator import (
     format_telegram_alert,
     ensure_recipe_images,
     load_recent_meal_notes,
+    prune_feedback_for_new_week,
     scan_dispensa_photos,
     merge_photo_findings_into_inventory,
     sync_dispensa_from_photos,
@@ -711,6 +712,44 @@ class TestDispensaPrecedenceAndConsumptionFallback(unittest.TestCase):
                 )
             mock_cli.assert_called_once()
             self.assertEqual(plan["days"][0]["meals"]["pranzo"]["title"], "CLI Fallback Dish")
+
+    def test_prune_feedback_for_new_week_clears_old_week_keeps_cooldowns_and_notes(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            fb = Path(tmpdir) / "meal-feedback.json"
+            fb.write_text(
+                json.dumps(
+                    {
+                        "last_updated": "2026-12-06T10:00:00Z",
+                        "eaten_meals": {
+                            "martedi-colazione": {"meal_id": "martedi-colazione", "date": "2026-12-01"},
+                            "2026-12-12::sabato-pranzo": {"meal_id": "sabato-pranzo", "date": "2026-12-12"},
+                        },
+                        "consumed_ingredients": {
+                            "venerdi-colazione": ["Latte"],
+                            "2026-12-12::sabato-pranzo": ["Pasta"],
+                        },
+                        "disliked_combinations": [
+                            {"id": "avena+kiwi+latte", "last_rejected_at": "2026-12-01T10:00:00Z", "retest_after": "2027-12-01"},
+                        ],
+                        "disliked_meal_ids": {
+                            "martedi-colazione": "avena+kiwi+latte",
+                            "2026-12-12::sabato-cena": "altro",
+                        },
+                        "meal_notes": {
+                            "2026-12-01::martedi-colazione": {"date": "2026-12-01", "text": "Troppo acido"},
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            changed = prune_feedback_for_new_week("2026-12-12", feedback_path=fb, dry_run=False)
+            self.assertTrue(changed)
+            saved = json.loads(fb.read_text(encoding="utf-8"))
+            self.assertEqual(list(saved["eaten_meals"].keys()), ["2026-12-12::sabato-pranzo"])
+            self.assertEqual(list(saved["consumed_ingredients"].keys()), ["2026-12-12::sabato-pranzo"])
+            self.assertEqual(list(saved["disliked_meal_ids"].keys()), ["2026-12-12::sabato-cena"])
+            self.assertEqual(len(saved["disliked_combinations"]), 1)
+            self.assertIn("2026-12-01::martedi-colazione", saved["meal_notes"])
 
 
 if __name__ == "__main__":

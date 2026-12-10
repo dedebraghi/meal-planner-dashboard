@@ -1386,6 +1386,97 @@ def save_weekly_plan(plan: Dict[str, Any], output_path: Path = CURRENT_WEEK_PATH
     logger.info(f"Saved weekly meal plan to {output_path}")
 
 
+def _extract_key_date(key: str) -> Optional[str]:
+    if "::" in key:
+        prefix = key.split("::", 1)[0]
+        if len(prefix) == 10 and prefix[4] == "-" and prefix[7] == "-":
+            return prefix
+    return None
+
+
+def prune_feedback_for_new_week(
+    week_start_str: str,
+    feedback_path: Path = MEAL_FEEDBACK_PATH,
+    dry_run: bool = False,
+) -> bool:
+    """
+    Removes stale per-week UI tracking (`eaten_meals`, `consumed_ingredients`, `disliked_meal_ids`)
+    from previous weeks (< week_start_str) while preserving `disliked_combinations` and `meal_notes`.
+    Returns True if feedback was modified.
+    """
+    if not feedback_path.exists():
+        return False
+    try:
+        with open(feedback_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except Exception:
+        return False
+    if not isinstance(data, dict):
+        return False
+
+    changed = False
+
+    old_eaten = data.get("eaten_meals", {})
+    kept_meal_ids_current_week = set()
+    if isinstance(old_eaten, dict):
+        new_eaten: Dict[str, Any] = {}
+        for k, v in old_eaten.items():
+            rec_date = (v.get("date") if isinstance(v, dict) else None) or _extract_key_date(str(k)) or ""
+            if rec_date >= week_start_str:
+                new_eaten[k] = v
+                if isinstance(v, dict) and v.get("meal_id"):
+                    kept_meal_ids_current_week.add(str(v["meal_id"]))
+            else:
+                changed = True
+        data["eaten_meals"] = new_eaten
+
+    old_consumed = data.get("consumed_ingredients", {})
+    if isinstance(old_consumed, dict):
+        new_consumed: Dict[str, Any] = {}
+        for k, v in old_consumed.items():
+            key_date = _extract_key_date(str(k))
+            if key_date is not None:
+                if key_date >= week_start_str:
+                    new_consumed[k] = v
+                else:
+                    changed = True
+            elif str(k) in kept_meal_ids_current_week:
+                new_consumed[k] = v
+            else:
+                changed = True
+        data["consumed_ingredients"] = new_consumed
+
+    combo_dates: Dict[str, str] = {}
+    for c in data.get("disliked_combinations", []) or []:
+        if isinstance(c, dict) and c.get("id"):
+            combo_dates[str(c["id"])] = str(c.get("last_rejected_at") or "")[:10]
+
+    old_disliked_ids = data.get("disliked_meal_ids", {})
+    if isinstance(old_disliked_ids, dict):
+        new_disliked_ids: Dict[str, Any] = {}
+        for k, combo_id in old_disliked_ids.items():
+            key_date = _extract_key_date(str(k))
+            if key_date is not None:
+                if key_date >= week_start_str:
+                    new_disliked_ids[k] = combo_id
+                else:
+                    changed = True
+            elif combo_dates.get(str(combo_id), "") >= week_start_str:
+                new_disliked_ids[k] = combo_id
+            else:
+                changed = True
+        data["disliked_meal_ids"] = new_disliked_ids
+
+    if changed and not dry_run:
+        data["last_updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        with open(feedback_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        logger.info(f"Pruned stale per-week meal feedback prior to {week_start_str}.")
+
+    return changed
+
+
 def ensure_recipe_images(plan: Dict[str, Any], recipes_dir: Path = RECIPES_DIR) -> bool:
     """Verifies and ensures all referenced high-resolution WebP dish images are present."""
     logger.info(f"Verifying recipe image assets in {recipes_dir}...")
@@ -1558,6 +1649,7 @@ def git_commit_and_push(
     tracked_paths = [
         "src/data/current-week.json",
         "src/data/inventory.json",
+        "src/data/meal-feedback.json",
         "src/data/dispensa_sync_state.json",
         "public/recipes/",
     ]
@@ -1678,9 +1770,10 @@ def run_orchestration_cycle(
     # 3. Ensure recipe WebP dish images
     ensure_recipe_images(plan)
 
-    # 4. Save updated current-week.json
+    # 4. Save updated current-week.json & prune previous-week UI checkboxes
     if not dry_run:
         save_weekly_plan(plan)
+        prune_feedback_for_new_week(week_start.strftime("%Y-%m-%d"), dry_run=False)
     else:
         logger.info("[DRY-RUN] current-week.json write simulated.")
 

@@ -800,10 +800,19 @@ function collectConsumedMealEvents(
     const meals: Meal[] = Object.values(day.meals || {});
     for (const meal of meals) {
       if (!meal) continue;
-      const eatenRec = feedback.eaten_meals?.[meal.id];
+      const datedKey = day.date ? `${day.date}::${meal.id}` : meal.id;
+      const rawEaten = feedback.eaten_meals?.[datedKey] ?? feedback.eaten_meals?.[meal.id];
+      const eatenRec =
+        rawEaten && (!rawEaten.date || !day.date || rawEaten.date === day.date)
+          ? rawEaten
+          : undefined;
+      const legacyConsumed =
+        !rawEaten || !day.date || rawEaten.date === day.date
+          ? feedback.consumed_ingredients?.[meal.id]
+          : undefined;
       const consumedList = eatenRec
         ? meal.ingredients.map((i) => i.name)
-        : feedback.consumed_ingredients?.[meal.id] || [];
+        : feedback.consumed_ingredients?.[datedKey] ?? legacyConsumed ?? [];
 
       if (consumedList.length === 0) continue;
 
@@ -1151,7 +1160,9 @@ export function computeMealPantryWarnings(
     const meals: Meal[] = Object.values(day.meals || {});
     for (const meal of meals) {
       if (!meal || meal.is_free_meal) continue;
-      if (feedback.eaten_meals?.[meal.id]) continue;
+      const datedKey = day.date ? `${day.date}::${meal.id}` : meal.id;
+      const rawEaten = feedback.eaten_meals?.[datedKey] ?? feedback.eaten_meals?.[meal.id];
+      if (rawEaten && (!rawEaten.date || !day.date || rawEaten.date === day.date)) continue;
 
       const issuesByIngredient: Record<string, IngredientPantryIssue> = {};
       let missingCount = 0;

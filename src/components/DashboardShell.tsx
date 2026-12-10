@@ -13,7 +13,8 @@ import {
 import {
   applyFeedbackAction,
   FeedbackAction,
-  getMealNoteKey,
+  getConsumedIngredientsForMeal,
+  getMealNoteText,
 } from "@/lib/combination-normalizer";
 import {
   applyInventoryAction,
@@ -589,16 +590,12 @@ export function DashboardShell({
         meal={activeRecipeMeal}
         consumedIngredients={
           activeRecipeMeal
-            ? feedback.consumed_ingredients?.[activeRecipeMeal.id] || []
+            ? getConsumedIngredientsForMeal(feedback, activeRecipeMeal.id, selectedDay.date)
             : []
         }
         mealNote={
           activeRecipeMeal
-            ? feedback.meal_notes?.[
-                getMealNoteKey(activeRecipeMeal.id, selectedDay.date)
-              ]?.text ||
-              feedback.meal_notes?.[activeRecipeMeal.id]?.text ||
-              ""
+            ? getMealNoteText(feedback, activeRecipeMeal.id, selectedDay.date)
             : ""
         }
         pantryWarning={

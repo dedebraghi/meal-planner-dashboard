@@ -9,6 +9,13 @@ import {
   parseQuantity,
   reconcilePantry,
 } from "../src/lib/pantry-reconciler.ts";
+import {
+  applyFeedbackAction,
+  getConsumedIngredientsForMeal,
+  getDislikedComboIdForMeal,
+  getEatenMealRecord,
+  getMealNoteText,
+} from "../src/lib/combination-normalizer.ts";
 
 const nutritionDb = JSON.parse(
   fs.readFileSync(
@@ -356,4 +363,55 @@ test("Unconvertible items keep label with usedInMealsCount; fridge milk deducts 
       }),
     /Sezione non modificabile/
   );
+});
+
+test("Cross-week feedback isolation: old-week eaten/disliked/consumed/notes do not leak onto new week with same meal.id", () => {
+  const prevWeekMeal = {
+    id: "martedi-colazione",
+    date: "2026-12-01",
+    meal_type: "colazione",
+    title: "Porridge d'avena con latte e Kiwi",
+    ingredients: [
+      { name: "Fiocchi di avena", qty: "50g" },
+      { name: "Latte parzialmente scremato", qty: "200ml" },
+      { name: "Kiwi Sungold", qty: "120g" },
+    ],
+  };
+
+  let fb = makeEmptyFeedback();
+  fb = applyFeedbackAction(fb, "toggle_eaten", prevWeekMeal, new Date("2026-12-01T09:00:00Z"));
+  fb = applyFeedbackAction(fb, "toggle_dislike", prevWeekMeal, new Date("2026-12-01T09:05:00Z"));
+  fb = applyFeedbackAction(fb, "set_note", prevWeekMeal, new Date("2026-12-01T09:06:00Z"), undefined, "Nota vecchia");
+
+  // Same meal_id on old date -> visible
+  assert.ok(getEatenMealRecord(fb, "martedi-colazione", "2026-12-01"));
+  assert.equal(getConsumedIngredientsForMeal(fb, "martedi-colazione", "2026-12-01").length, 3);
+  assert.ok(getDislikedComboIdForMeal(fb, "martedi-colazione", "2026-12-01"));
+  assert.equal(getMealNoteText(fb, "martedi-colazione", "2026-12-01"), "Nota vecchia");
+
+  // Same meal_id on new week date (2026-12-08) -> completely clean, while disliked_combinations keeps cooldown
+  assert.equal(getEatenMealRecord(fb, "martedi-colazione", "2026-12-08"), undefined);
+  assert.deepEqual(getConsumedIngredientsForMeal(fb, "martedi-colazione", "2026-12-08"), []);
+  assert.equal(getDislikedComboIdForMeal(fb, "martedi-colazione", "2026-12-08"), undefined);
+  assert.equal(getMealNoteText(fb, "martedi-colazione", "2026-12-08"), "");
+  assert.equal(fb.disliked_combinations.length, 1);
+
+  // Reconciler must NOT deduct milk on 2026-12-08 from 2026-12-01 eaten record
+  const plan = makePlan([
+    makeDay("martedi-2026-12-08", "2026-12-08", "Martedì", makeShrimpMeal("martedi-cena"), {
+      id: "martedi-colazione",
+      meal_type: "colazione",
+      title: "Cheerios e latte",
+      category: "Colazione",
+      kcal: 350,
+      macros: { carbs_g: 50, proteins_g: 12, fats_g: 8 },
+      ingredients: [{ name: "Latte parzialmente scremato", qty: "200ml", category: "latticini" }],
+      recipe_steps: ["Versa"],
+    }),
+  ]);
+  const inv = makeBaseInventory();
+  inv.last_updated = "2026-11-30T10:00:00Z";
+  const res = reconcilePantry(inv, plan, fb, nutritionDb);
+  const fridgeMilk = res.sections.find((s) => s.id === "frigorifero").items.find((i) => i.item.name.includes("Latte"));
+  assert.equal(fridgeMilk.effectiveQtyValue, 1000);
 });
