@@ -519,7 +519,17 @@
         {
           "name": "Esselunga Tonno all'Olio di Oliva",
           "qty": "4 × 104 g (416 g)",
-          "status": "disponibile"
+          "status": "disponibile",
+          "manual_override": {
+            "qty_text": "1 × 104 g",
+            "qty_value": 104,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": false,
+            "updated_at": "2026-12-10T16:11:46.005Z",
+            "effective_date": "2026-12-10"
+          },
+          "depleted": false
         },
         {
           "name": "Esselunga Ceci lessati",
