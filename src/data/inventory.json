@@ -11,7 +11,18 @@
           "name": "Caseificio Pugliese Ricotta Fresca",
           "qty": "220 g (1 vaschetta)",
           "status": "da_smaltire",
-          "notes": "Usare a pranzo/cena o con cacao/zucchero (no spuntino da sola)"
+          "notes": "Usare a pranzo/cena o con cacao/zucchero (no spuntino da sola)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-11T11:48:06.816Z",
+            "effective_date": "2026-12-11"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-11T11:48:06.816Z"
         },
         {
           "name": "Grana Padano / Parmigiano Reggiano DOP",
