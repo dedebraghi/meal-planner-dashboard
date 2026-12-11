@@ -116,7 +116,18 @@
         {
           "name": "Carote fresche",
           "qty": "2 carote sfuse",
-          "status": "da_smaltire"
+          "status": "da_smaltire",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "pz",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-11T11:48:15.320Z",
+            "effective_date": "2026-12-11"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-11T11:48:15.320Z"
         },
         {
           "name": "Zespri Kiwi SunGold (polpa gialla)",
