@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11T09:51:59.959Z",
+  "last_updated": "2026-12-11T11:50:41.680Z",
   "eaten_meals": {
     "2026-12-05::sabato-cena": {
       "meal_id": "sabato-cena",
@@ -36,6 +36,9 @@
       "Latte parzialmente scremato",
       "Kiwi Sungold",
       "Semi di chia"
+    ],
+    "2026-12-11::venerdi-pranzo": [
+      "Uova fresche"
     ]
   },
   "disliked_combinations": [
