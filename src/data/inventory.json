@@ -764,7 +764,18 @@
         {
           "name": "Cavolo rosso / crauti rossi in vaso",
           "qty": "1 vaso pieno (~95-100%)",
-          "status": "disponibile"
+          "status": "disponibile",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "pct",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-11T11:50:24.553Z",
+            "effective_date": "2026-12-11"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-11T11:50:24.553Z"
         },
         {
           "name": "Giardiniera / trito di verdure in vaso",
