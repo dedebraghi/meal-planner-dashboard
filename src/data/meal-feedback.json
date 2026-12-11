@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11T11:50:58.524Z",
+  "last_updated": "2026-12-11T11:51:02.867Z",
   "eaten_meals": {
     "2026-12-05::sabato-cena": {
       "meal_id": "sabato-cena",
@@ -40,7 +40,8 @@
     "2026-12-11::venerdi-pranzo": [
       "Uova fresche",
       "Cirio Steam Cooked Sweet Corn (Mais dolce)",
-      "Cipolle dorate"
+      "Cipolle dorate",
+      "Bernardelli Schiacciatine con strutto"
     ]
   },
   "disliked_combinations": [
