@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11T17:10:44.639Z",
+  "last_updated": "2026-12-11T17:10:48.480Z",
   "eaten_meals": {
     "2026-12-05::sabato-cena": {
       "meal_id": "sabato-cena",
@@ -123,26 +123,10 @@
       "first_rejected_at": "2026-12-05T19:07:33.643Z",
       "last_rejected_at": "2026-12-05T19:07:33.643Z",
       "retest_after": "2027-12-05"
-    },
-    {
-      "id": "ricotta+uova",
-      "label": "Ricotta + Uova",
-      "concepts": [
-        "ricotta",
-        "uova"
-      ],
-      "example_title": "Uova strapazzate ben cotte con ricotta, mais dolce Cirio, crauti e schiacciatine",
-      "example_meal_id": "venerdi-pranzo",
-      "rejection_count": 1,
-      "cooldown_years": 1,
-      "first_rejected_at": "2026-12-11T17:10:37.325Z",
-      "last_rejected_at": "2026-12-11T17:10:37.325Z",
-      "retest_after": "2027-12-11"
     }
   ],
   "disliked_meal_ids": {
-    "2026-12-05::sabato-pranzo": "finocchi+parmigiano+pasta",
-    "2026-12-11::venerdi-pranzo": "ricotta+uova"
+    "2026-12-05::sabato-pranzo": "finocchi+parmigiano+pasta"
   },
   "meal_notes": {
     "2026-12-01::martedi-pranzo": {
