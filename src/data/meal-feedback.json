@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11T09:50:53.723Z",
+  "last_updated": "2026-12-11T09:50:54.980Z",
   "eaten_meals": {
     "2026-12-05::sabato-cena": {
       "meal_id": "sabato-cena",
@@ -23,9 +23,6 @@
       "Filetto di salmone",
       "Finocchio fresco",
       "Olio EVO Carapelli"
-    ],
-    "2026-12-11::venerdi-colazione": [
-      "Kiwi Sungold"
     ]
   },
   "disliked_combinations": [
