@@ -565,15 +565,16 @@
           "qty": "4 × 104 g (416 g)",
           "status": "disponibile",
           "manual_override": {
-            "qty_text": "1 × 104 g",
-            "qty_value": 104,
+            "qty_text": "Finito",
+            "qty_value": 0,
             "qty_unit": "g",
             "status": "disponibile",
-            "depleted": false,
-            "updated_at": "2026-12-10T16:11:46.005Z",
-            "effective_date": "2026-12-10"
+            "depleted": true,
+            "updated_at": "2026-12-11T11:49:40.677Z",
+            "effective_date": "2026-12-11"
           },
-          "depleted": false
+          "depleted": true,
+          "depleted_at": "2026-12-11T11:49:40.677Z"
         },
         {
           "name": "Esselunga Ceci lessati",
