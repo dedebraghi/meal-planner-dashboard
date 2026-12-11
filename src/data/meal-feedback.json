@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11T17:10:37.325Z",
+  "last_updated": "2026-12-11T17:10:44.639Z",
   "eaten_meals": {
     "2026-12-05::sabato-cena": {
       "meal_id": "sabato-cena",
@@ -264,6 +264,14 @@
       "title": "Pan Bauletto tostato con crema di arachidi 100%, confettura e latte",
       "text": "Pan bauletto finito e non abbiamo i soldi per fare la spesa qui indicata, questa settimana mi sa che balza la spesa",
       "updated_at": "2026-12-06T12:55:38.492Z"
+    },
+    "2026-12-11::venerdi-pranzo": {
+      "meal_id": "venerdi-pranzo",
+      "date": "2026-12-11",
+      "meal_type": "pranzo",
+      "title": "Uova strapazzate ben cotte con ricotta, mais dolce Cirio, crauti e schiacciatine",
+      "text": "Non mi piace il mais",
+      "updated_at": "2026-12-11T17:10:44.639Z"
     }
   }
 }
