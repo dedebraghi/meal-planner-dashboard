@@ -291,7 +291,18 @@
           "name": "Esselunga Naturama Mini Filetti di Pollo",
           "qty": "365 g (1 vaschetta sigillata)",
           "status": "disponibile",
-          "notes": "Congelato in casa (conf. 27/11/2026)"
+          "notes": "Congelato in casa (conf. 27/11/2026)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-11T11:48:38.284Z",
+            "effective_date": "2026-12-11"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-11T11:48:38.284Z"
         },
         {
           "name": "Esselunga Fettine di Scottona",
