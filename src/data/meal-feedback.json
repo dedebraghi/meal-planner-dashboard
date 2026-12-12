@@ -1,50 +1,7 @@
 {
-  "last_updated": "2026-12-11T17:10:48.480Z",
-  "eaten_meals": {
-    "2026-12-05::sabato-cena": {
-      "meal_id": "sabato-cena",
-      "date": "2026-12-05",
-      "meal_type": "cena",
-      "title": "Pizza Margherita Napoletana",
-      "eaten_at": "2026-12-05T19:07:40.936Z"
-    },
-    "2026-12-11::venerdi-colazione": {
-      "meal_id": "venerdi-colazione",
-      "date": "2026-12-11",
-      "meal_type": "colazione",
-      "title": "Muesli croccante al cioccolato con latte, chia e kiwi SunGold a parte",
-      "eaten_at": "2026-12-11T09:51:59.959Z"
-    }
-  },
-  "consumed_ingredients": {
-    "2026-12-05::sabato-colazione": [
-      "Latte parzialmente scremato"
-    ],
-    "2026-12-05::sabato-cena": [
-      "Pizza Margherita tradizionale"
-    ],
-    "2026-12-06::domenica-colazione": [
-      "Latte parzialmente scremato"
-    ],
-    "2026-12-06::domenica-pranzo": [
-      "Filetto di salmone",
-      "Finocchio fresco",
-      "Olio EVO Carapelli"
-    ],
-    "2026-12-11::venerdi-colazione": [
-      "Muesli croccante al cioccolato",
-      "Latte parzialmente scremato",
-      "Kiwi Sungold",
-      "Semi di chia"
-    ],
-    "2026-12-11::venerdi-pranzo": [
-      "Uova fresche",
-      "Cirio Steam Cooked Sweet Corn (Mais dolce)",
-      "Cipolle dorate",
-      "Bernardelli Schiacciatine con strutto",
-      "Olio EVO Carapelli"
-    ]
-  },
+  "last_updated": "2026-12-12T07:03:18Z",
+  "eaten_meals": {},
+  "consumed_ingredients": {},
   "disliked_combinations": [
     {
       "id": "avena+kiwi+latte",
@@ -125,9 +82,7 @@
       "retest_after": "2027-12-05"
     }
   ],
-  "disliked_meal_ids": {
-    "2026-12-05::sabato-pranzo": "finocchi+parmigiano+pasta"
-  },
+  "disliked_meal_ids": {},
   "meal_notes": {
     "2026-12-01::martedi-pranzo": {
       "meal_id": "martedi-pranzo",

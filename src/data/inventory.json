@@ -1,29 +1,12 @@
 {
-  "last_updated": "2026-12-04T15:08:00Z",
-  "last_source": "Analisi manuale completa 74 foto Dispensa/Frigo/Freezer (04/12/2026)",
+  "last_updated": "2026-12-12T07:00:03Z",
+  "last_source": "Storico meno consumi settimanali app (nessuna nuova foto)",
   "pending_deliveries": [],
   "sections": [
     {
       "id": "frigorifero",
       "label": "Frigorifero",
       "items": [
-        {
-          "name": "Caseificio Pugliese Ricotta Fresca",
-          "qty": "220 g (1 vaschetta)",
-          "status": "da_smaltire",
-          "notes": "Usare a pranzo/cena o con cacao/zucchero (no spuntino da sola)",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-11T11:48:06.816Z",
-            "effective_date": "2026-12-11"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-11T11:48:06.816Z"
-        },
         {
           "name": "Grana Padano / Parmigiano Reggiano DOP",
           "qty": "~450-550 g (2 pezzi: ~200 g in busta + ~300 g in pellicola)",
@@ -33,40 +16,6 @@
           "name": "Composta / frutta cotta in vaschetta trasparente",
           "qty": "~50% vaschetta",
           "status": "da_smaltire"
-        },
-        {
-          "name": "Esselunga Insalatina di Verze (200 g)",
-          "qty": "~100-120 g (aperta con clip)",
-          "status": "da_smaltire",
-          "notes": "ATTENZIONE SCADENZA: riporta 03/12/2026 sul retro (verificare subito freschezza prima del consumo)",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:06:49.680Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:06:49.680Z"
-        },
-        {
-          "name": "Esselunga Mozzarella di Bufala Campana DOP",
-          "qty": "250 g (vaschetta aperta)",
-          "status": "da_smaltire",
-          "notes": "Pellicola sollevata, scadenza 09/12/2026",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:06:51.896Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:06:51.896Z"
         },
         {
           "name": "Sterzing Vipiteno Yogurt intero bianco",
@@ -81,57 +30,8 @@
           "notes": "Bottiglia aperta da finire a breve"
         },
         {
-          "name": "Nixe Filetti di acciughe in olio di semi di girasole",
-          "qty": "~80-95 g (vaso 160 g aperto, ~50-60%)",
-          "status": "da_smaltire",
-          "notes": "Consumare entro 15 giorni dall'apertura",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:07:28.915Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:07:28.915Z"
-        },
-        {
-          "name": "Finocchio fresco",
-          "qty": "1 cespo grande",
-          "status": "da_smaltire",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "pz",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:07:30.769Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:07:30.769Z"
-        },
-        {
-          "name": "Carote fresche",
-          "qty": "2 carote sfuse",
-          "status": "da_smaltire",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "pz",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-11T11:48:15.320Z",
-            "effective_date": "2026-12-11"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-11T11:48:15.320Z"
-        },
-        {
           "name": "Zespri Kiwi SunGold (polpa gialla)",
-          "qty": "2-3 kiwi (vaschetta da 500 g aperta)",
+          "qty": "1 kiwi rimasto (vaschetta aperta)",
           "status": "da_smaltire",
           "notes": "Origine Italia, lotto 27/11/2026"
         },
@@ -158,8 +58,8 @@
         },
         {
           "name": "Esselunga Uova fresche medie da allevamento all'aperto",
-          "qty": "6 uova (confezione integra)",
-          "status": "disponibile",
+          "qty": "2 uova (confezione aperta)",
+          "status": "in_esaurimento",
           "notes": "Scadenza 16/12/2026",
           "manual_override": {
             "qty_text": "4 uova (confezione integra)",
@@ -174,8 +74,9 @@
         },
         {
           "name": "Esselunga Latte UHT parzialmente scremato",
-          "qty": "1 brick (in frigo)",
-          "status": "disponibile"
+          "qty": "~400 ml (brick aperto in frigo, ~40%)",
+          "status": "in_esaurimento",
+          "notes": "Usato per colazioni del 05/12, 06/12 e 11/12"
         },
         {
           "name": "Burro Creme del Latte (Caseifici Emiliani)",
@@ -215,8 +116,9 @@
         },
         {
           "name": "Cirio Steam Cooked Sweet Corn (Mais dolce)",
-          "qty": "1 lattina (~140-160 g sgocciolato)",
-          "status": "disponibile"
+          "qty": "~70-100 g sgocciolato (lattina aperta)",
+          "status": "da_smaltire",
+          "notes": "Lattina aperta l'11/12 a pranzo (utente segnala che non gradisce il mais)"
         },
         {
           "name": "Freshona Cetriolini all'aceto di vino",
@@ -271,57 +173,6 @@
       "label": "Freezer",
       "items": [
         {
-          "name": "Esselunga Filetto di Salmone allevato",
-          "qty": "458 g (1 vaschetta sigillata)",
-          "status": "da_smaltire",
-          "notes": "Congelato in casa (scadenza fresco 02/12/2026)",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:08:54.156Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:08:54.156Z"
-        },
-        {
-          "name": "Esselunga Naturama Mini Filetti di Pollo",
-          "qty": "365 g (1 vaschetta sigillata)",
-          "status": "disponibile",
-          "notes": "Congelato in casa (conf. 27/11/2026)",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-11T11:48:38.284Z",
-            "effective_date": "2026-12-11"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-11T11:48:38.284Z"
-        },
-        {
-          "name": "Esselunga Fettine di Scottona",
-          "qty": "344 g (1 vaschetta sigillata)",
-          "status": "disponibile",
-          "notes": "Congelato in casa (conf. 28/11/2026)",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:08:58.885Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:08:58.885Z"
-        },
-        {
           "name": "Smart Gamberi indopacifici sgusciati scottati surgelati",
           "qty": "~300-400 g (busta da 400 g)",
           "status": "disponibile"
@@ -337,42 +188,9 @@
           "status": "disponibile"
         },
         {
-          "name": "Alimento congelato sfuso (bocconcini/polpette in sacchetto)",
-          "qty": "6-8 pezzi (~200-300 g)",
-          "status": "disponibile",
-          "notes": "Sacchetto trasparente senza etichetta congelato in casa",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:09:39.545Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:09:39.545Z"
-        },
-        {
           "name": "Conad Prezzemolo tritato surgelato",
           "qty": "1 astuccio (75 g)",
           "status": "disponibile"
-        },
-        {
-          "name": "Baguette congelata",
-          "qty": "1 pezzo (~250-300 g)",
-          "status": "disponibile",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:09:42.784Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:09:42.784Z"
         }
       ]
     },
@@ -380,22 +198,6 @@
       "id": "dispensa",
       "label": "Dispensa",
       "items": [
-        {
-          "name": "Esselunga Pan Bauletto con olio EVO e cereali/semi",
-          "qty": "~160-200 g (pacco 400 g aperto con clip, ~40-50%)",
-          "status": "da_smaltire",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:09:46.012Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:09:46.012Z"
-        },
         {
           "name": "Sondey Amaretti classici (Lidl)",
           "qty": "~120-140 g (pacco 200 g aperto, ~60-70%)",
@@ -424,47 +226,15 @@
           "notes": "ATTENZIONE SCADENZA: TMC stampato 31/05/2026 (verificare)"
         },
         {
-          "name": "Molino Rigamonti Farina per Polenta Bramata",
-          "qty": "1 kg (pacco sigillato)",
-          "status": "da_smaltire",
-          "notes": "ATTENZIONE SCADENZA: riporta 13/11/2025 (verificare)",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "da_smaltire",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:10:00.083Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:10:00.083Z"
-        },
-        {
-          "name": "Esselunga BIO Patate gialle in rete",
-          "qty": "3-4 patate (~350-450 g)",
-          "status": "in_esaurimento",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "in_esaurimento",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:10:02.724Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:10:02.724Z"
-        },
-        {
           "name": "Divella Fettuccine n°90",
           "qty": "~80-100 g (pacco 500 g quasi vuoto, ~15-20%)",
           "status": "in_esaurimento"
         },
         {
           "name": "Nestlé Cheerios / Cereali integrali ad anelli",
-          "qty": "~50-70 g (~15-20% rimasto)",
-          "status": "in_esaurimento"
+          "qty": "~20-35 g (~5-10% rimasto)",
+          "status": "in_esaurimento",
+          "notes": "Consumati a colazione il 05/12"
         },
         {
           "name": "Mocerino Pistacchi in guscio tostati",
@@ -478,8 +248,9 @@
         },
         {
           "name": "Esselunga Cipolle dorate",
-          "qty": "4 cipolle (~400-500 g)",
-          "status": "disponibile"
+          "qty": "3 cipolle (~300-400 g)",
+          "status": "disponibile",
+          "notes": "1 cipolla usata l'11/12 a pranzo"
         },
         {
           "name": "Esselunga Latte UHT parzialmente scremato",
@@ -490,22 +261,6 @@
           "name": "Esselunga Equilibrio Fiocchi di Avena",
           "qty": "~170-180 g (pacco 300 g aperto, ~55-60%)",
           "status": "disponibile"
-        },
-        {
-          "name": "Crownfield Muesli Cioccolato (Lidl, 500 g)",
-          "qty": "~400-500 g (~80-100%)",
-          "status": "disponibile",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-11T11:49:11.721Z",
-            "effective_date": "2026-12-11"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-11T11:49:11.721Z"
         },
         {
           "name": "Realforno Fior di Cioccolato (Lidl, 700 g)",
@@ -541,8 +296,8 @@
         },
         {
           "name": "Bernardelli Schiacciatine con strutto",
-          "qty": "~450 g (sacco 500 g, ~90%)",
-          "status": "disponibile",
+          "qty": "~60-70 g (sacco 500 g, ~10-15%)",
+          "status": "in_esaurimento",
           "notes": "TMC 30/12/2026",
           "manual_override": {
             "qty_text": "~100g (sacco 500 g, ~25%)",
@@ -559,22 +314,6 @@
           "name": "Esselunga Tonno al Naturale",
           "qty": "3 × 80 g (168 g sgocciolato)",
           "status": "disponibile"
-        },
-        {
-          "name": "Esselunga Tonno all'Olio di Oliva",
-          "qty": "4 × 104 g (416 g)",
-          "status": "disponibile",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-11T11:49:40.677Z",
-            "effective_date": "2026-12-11"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-11T11:49:40.677Z"
         },
         {
           "name": "Esselunga Ceci lessati",
@@ -604,7 +343,7 @@
         },
         {
           "name": "Barilla Tortiglioni N°83",
-          "qty": "1 kg (pacco intero)",
+          "qty": "150g",
           "status": "in_esaurimento",
           "depleted": false,
           "manual_override": {
@@ -619,7 +358,7 @@
         },
         {
           "name": "Barilla Spaghetti N°5",
-          "qty": "1 kg (pacco intero)",
+          "qty": "~50%",
           "status": "in_esaurimento",
           "manual_override": {
             "qty_text": "~50%",
@@ -648,22 +387,6 @@
           "status": "disponibile"
         },
         {
-          "name": "Couscous con grano 100% italiano",
-          "qty": "1 scatola aperta (500 g)",
-          "status": "disponibile",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:12:43.700Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:12:43.700Z"
-        },
-        {
           "name": "Vitasia Rice Noodles Thai Style",
           "qty": "1 pacco pieno (~400 g)",
           "status": "disponibile"
@@ -687,7 +410,7 @@
         },
         {
           "name": "Eridania Eritritolo BIO",
-          "qty": "270 g (1 barattolo pieno)",
+          "qty": "~80g",
           "status": "in_esaurimento",
           "manual_override": {
             "qty_text": "~80g",
@@ -707,8 +430,9 @@
         },
         {
           "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-          "qty": "1 L (bottiglia scura)",
-          "status": "disponibile"
+          "qty": "~980 ml (bottiglia da 1 L aperta)",
+          "status": "disponibile",
+          "notes": "Usato il 06/12 e 11/12"
         },
         {
           "name": "Casa Coricelli Olio EVO 100% Italiano",
@@ -746,38 +470,6 @@
           "status": "disponibile"
         },
         {
-          "name": "Crauti bianchi in vaso",
-          "qty": "1 vaso pieno (~700-800 g)",
-          "status": "disponibile",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-11T11:50:13.918Z",
-            "effective_date": "2026-12-11"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-11T11:50:13.918Z"
-        },
-        {
-          "name": "Cavolo rosso / crauti rossi in vaso",
-          "qty": "1 vaso pieno (~95-100%)",
-          "status": "disponibile",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "pct",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-11T11:50:24.553Z",
-            "effective_date": "2026-12-11"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-11T11:50:24.553Z"
-        },
-        {
           "name": "Giardiniera / trito di verdure in vaso",
           "qty": "1 vaso pieno",
           "status": "disponibile"
@@ -809,8 +501,9 @@
         },
         {
           "name": "Semi di chia",
-          "qty": "~65% barattolo vetro",
-          "status": "disponibile"
+          "qty": "~60% barattolo vetro",
+          "status": "disponibile",
+          "notes": "Usati a colazione l'11/12"
         },
         {
           "name": "Semi di finocchio / cumino",
@@ -829,24 +522,8 @@
           "status": "disponibile"
         },
         {
-          "name": "Popz Popcorn salati da microonde",
-          "qty": "1 scatola",
-          "status": "disponibile",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "g",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:14:00.246Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:14:00.246Z"
-        },
-        {
           "name": "Esselunga Cola Zero",
-          "qty": "6 × 1 L (fardello integro)",
+          "qty": "4 × 1 L",
           "status": "disponibile",
           "manual_override": {
             "qty_text": "4 × 1 L",
@@ -858,22 +535,6 @@
             "effective_date": "2026-12-10"
           },
           "depleted": false
-        },
-        {
-          "name": "Fuze Tea Tè Nero Pesca e Rosa Zero Zuccheri",
-          "qty": "1 bottiglia da 400 ml",
-          "status": "disponibile",
-          "manual_override": {
-            "qty_text": "Finito",
-            "qty_value": 0,
-            "qty_unit": "ml",
-            "status": "disponibile",
-            "depleted": true,
-            "updated_at": "2026-12-10T16:14:21.137Z",
-            "effective_date": "2026-12-10"
-          },
-          "depleted": true,
-          "depleted_at": "2026-12-10T16:14:21.137Z"
         },
         {
           "name": "Spiedini in bambù + Stuzzicadenti",
