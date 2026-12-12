@@ -15,7 +15,18 @@
         {
           "name": "Composta / frutta cotta in vaschetta trasparente",
           "qty": "~50% vaschetta",
-          "status": "da_smaltire"
+          "status": "da_smaltire",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "pct",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-12T07:35:33.648Z",
+            "effective_date": "2026-12-12"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-12T07:35:33.648Z"
         },
         {
           "name": "Sterzing Vipiteno Yogurt intero bianco",
