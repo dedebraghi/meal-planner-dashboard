@@ -11,7 +11,7 @@
   },
   "cart_summary": {
     "total_estimated_eur": 31.56,
-    "items_count": 13,
+    "items_count": 27,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
     "last_updated": "2026-12-12T07:03:16Z",
     "store": "Esselunga",
@@ -98,6 +98,86 @@
             "name": "Esselunga Pane morbido integrale 400 g",
             "qty": "400 g",
             "estimated_eur": 0.99
+          },
+          {
+            "name": "Pane di segale",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Pane quattro cereali",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Cereali",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          }
+        ]
+      },
+      {
+        "category": "Dispensa",
+        "items": [
+          {
+            "name": "Amido di mais",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Capperi",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Eritritolo",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Soia",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          }
+        ]
+      },
+      {
+        "category": "Casa e Igiene (lista Alexa)",
+        "items": [
+          {
+            "name": "Bastone mocio",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Candeggina",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Smacchiatore",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Deodorante Davide",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Lacca",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Lamette barba Dante",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Spuma capelli ricci",
+            "qty": "1 pz",
+            "estimated_eur": 0.0
           }
         ]
       }
