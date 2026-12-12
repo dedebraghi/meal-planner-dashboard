@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-12T07:46:05.173Z",
+  "last_updated": "2026-12-12T07:53:31.917Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -16,6 +16,9 @@
       "Esselunga 100% Arachidi Crema di arachidi tostate",
       "Semi di chia",
       "Zespri Kiwi SunGold"
+    ],
+    "2026-12-15::martedi-pranzo": [
+      "Santa Lucia Mozzarella"
     ]
   },
   "disliked_combinations": [
