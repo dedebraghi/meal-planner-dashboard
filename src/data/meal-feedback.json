@@ -1,7 +1,11 @@
 {
-  "last_updated": "2026-12-12T07:03:18Z",
+  "last_updated": "2026-12-12T07:13:35.060Z",
   "eaten_meals": {},
-  "consumed_ingredients": {},
+  "consumed_ingredients": {
+    "2026-12-12::sabato-pranzo": [
+      "Garofalo Passata di Pomodoro Potere al Pomodoro"
+    ]
+  },
   "disliked_combinations": [
     {
       "id": "avena+kiwi+latte",
