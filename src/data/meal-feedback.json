@@ -1,7 +1,23 @@
 {
-  "last_updated": "2026-12-12T07:14:08.797Z",
-  "eaten_meals": {},
-  "consumed_ingredients": {},
+  "last_updated": "2026-12-12T07:46:05.173Z",
+  "eaten_meals": {
+    "2026-12-12::sabato-colazione": {
+      "meal_id": "sabato-colazione",
+      "date": "2026-12-12",
+      "meal_type": "colazione",
+      "title": "Yogurt intero Sterzing Vipiteno con amaretti sbriciolati, crema di arachidi, chia e Kiwi SunGold a parte",
+      "eaten_at": "2026-12-12T07:46:05.173Z"
+    }
+  },
+  "consumed_ingredients": {
+    "2026-12-12::sabato-colazione": [
+      "Sterzing Vipiteno Yogurt intero bianco",
+      "Sondey Amaretti classici",
+      "Esselunga 100% Arachidi Crema di arachidi tostate",
+      "Semi di chia",
+      "Zespri Kiwi SunGold"
+    ]
+  },
   "disliked_combinations": [
     {
       "id": "avena+kiwi+latte",
