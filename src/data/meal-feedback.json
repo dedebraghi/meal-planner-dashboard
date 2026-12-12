@@ -1,11 +1,7 @@
 {
-  "last_updated": "2026-12-12T07:14:06.333Z",
+  "last_updated": "2026-12-12T07:14:08.797Z",
   "eaten_meals": {},
-  "consumed_ingredients": {
-    "2026-12-12::sabato-colazione": [
-      "Esselunga 100% Arachidi Crema di arachidi tostate"
-    ]
-  },
+  "consumed_ingredients": {},
   "disliked_combinations": [
     {
       "id": "avena+kiwi+latte",
