@@ -129,7 +129,18 @@
           "name": "Cirio Steam Cooked Sweet Corn (Mais dolce)",
           "qty": "~70-100 g sgocciolato (lattina aperta)",
           "status": "da_smaltire",
-          "notes": "Lattina aperta l'11/12 a pranzo (utente segnala che non gradisce il mais)"
+          "notes": "Lattina aperta l'11/12 a pranzo (utente segnala che non gradisce il mais)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-12T07:36:41.924Z",
+            "effective_date": "2026-12-12"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-12T07:36:41.924Z"
         },
         {
           "name": "Freshona Cetriolini all'aceto di vino",
