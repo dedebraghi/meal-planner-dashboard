@@ -410,16 +410,17 @@
           "name": "Barilla Tortiglioni N°83",
           "qty": "150g",
           "status": "in_esaurimento",
-          "depleted": false,
+          "depleted": true,
           "manual_override": {
-            "qty_text": "150g",
-            "qty_value": 150,
+            "qty_text": "Finito",
+            "qty_value": 0,
             "qty_unit": "g",
             "status": "in_esaurimento",
-            "depleted": false,
-            "updated_at": "2026-12-10T16:12:26.355Z",
-            "effective_date": "2026-12-10"
-          }
+            "depleted": true,
+            "updated_at": "2026-12-13T21:53:27.469Z",
+            "effective_date": "2026-12-13"
+          },
+          "depleted_at": "2026-12-13T21:53:27.469Z"
         },
         {
           "name": "Barilla Spaghetti N°5",
