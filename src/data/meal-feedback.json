@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-13T10:12:13.459Z",
+  "last_updated": "2026-12-13T10:15:18.867Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -7,6 +7,13 @@
       "meal_type": "colazione",
       "title": "Yogurt intero Sterzing Vipiteno con amaretti sbriciolati, crema di arachidi, chia e Kiwi SunGold a parte",
       "eaten_at": "2026-12-12T07:46:05.173Z"
+    },
+    "2026-12-13::domenica-colazione": {
+      "meal_id": "domenica-colazione",
+      "date": "2026-12-13",
+      "meal_type": "colazione",
+      "title": "Latte parzialmente scremato con Cheerios integrali, amaretti e crema di arachidi",
+      "eaten_at": "2026-12-13T10:15:18.867Z"
     }
   },
   "consumed_ingredients": {
@@ -23,7 +30,8 @@
     "2026-12-13::domenica-colazione": [
       "Nestlé Cheerios Cereali integrali ad anelli",
       "Sondey Amaretti classici",
-      "Esselunga Latte UHT parzialmente scremato"
+      "Esselunga Latte UHT parzialmente scremato",
+      "Esselunga 100% Arachidi Crema di arachidi tostate"
     ]
   },
   "disliked_combinations": [
