@@ -10,110 +10,15 @@
     "fiber_g": 42
   },
   "cart_summary": {
-    "total_estimated_eur": 42.16,
-    "items_count": 32,
+    "total_estimated_eur": 3.98,
+    "items_count": 5,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-    "last_updated": "2026-12-13T22:05:00Z",
-    "store": "Esselunga",
+    "last_updated": "2026-12-13T23:58:00Z",
+    "store": "Esselunga (residuo post ordini Cortilia #2612C000030178 + Esselunga #158127418)",
     "grouped_items": [
-      {
-        "category": "Carne",
-        "items": [
-          {
-            "name": "Esselunga Naturama filetto di pollo a fette senza antibiotici 500g",
-            "qty": "500 g",
-            "estimated_eur": 6.79
-          },
-          {
-            "name": "Esselunga suino nodini (bistecche nel filetto) 2 pz 550g",
-            "qty": "550 g",
-            "estimated_eur": 4.12
-          }
-        ]
-      },
-      {
-        "category": "Latticini, Uova e Alternativa Vegetale",
-        "items": [
-          {
-            "name": "Santa Lucia Mozzarella 125g",
-            "qty": "2 x 125 g",
-            "estimated_eur": 2.98
-          },
-          {
-            "name": "Esselunga Yogurt greco 0% grassi bianco 500 g",
-            "qty": "500 g",
-            "estimated_eur": 2.65
-          },
-          {
-            "name": "Esselunga Tofu al naturale",
-            "qty": "200 g",
-            "estimated_eur": 2.89
-          },
-          {
-            "name": "Esselunga 6 Uova fresche medie da allevamento all'aperto",
-            "qty": "6 uova",
-            "estimated_eur": 1.99
-          }
-        ]
-      },
-      {
-        "category": "Frutta e Verdura",
-        "items": [
-          {
-            "name": "Verza Tagliata 400 g",
-            "qty": "400 g",
-            "estimated_eur": 1.98
-          },
-          {
-            "name": "Spinaci Naturama 500 g",
-            "qty": "500 g",
-            "estimated_eur": 1.98
-          },
-          {
-            "name": "Cavolfiore Naturama",
-            "qty": "500 g",
-            "estimated_eur": 1.24
-          },
-          {
-            "name": "Broccoletti",
-            "qty": "500 g",
-            "estimated_eur": 1.29
-          },
-          {
-            "name": "Finocchi",
-            "qty": "500 g",
-            "estimated_eur": 0.69
-          },
-          {
-            "name": "Esselunga Naturama carotine confezionate 450 g",
-            "qty": "450 g",
-            "estimated_eur": 0.98
-          },
-          {
-            "name": "Esselunga Naturama Mele Fuji confezionate 1200g",
-            "qty": "1200 g",
-            "estimated_eur": 2.98
-          }
-        ]
-      },
       {
         "category": "Pane e Cereali",
         "items": [
-          {
-            "name": "Esselunga Pane morbido integrale 400 g",
-            "qty": "400 g",
-            "estimated_eur": 0.99
-          },
-          {
-            "name": "Esselunga Pane di segale",
-            "qty": "1 conf",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Esselunga Pane morbido ai 6 cereali 400 g",
-            "qty": "400 g",
-            "estimated_eur": 1.29
-          },
           {
             "name": "Nestlé Cheerios Cereali integrali ad anelli",
             "qty": "1 conf",
@@ -125,43 +30,8 @@
         "category": "Dispensa e Condimenti",
         "items": [
           {
-            "name": "Star Dado vegetale Classico 10 dadi",
-            "qty": "1 scatola",
-            "estimated_eur": 0.0
-          },
-          {
             "name": "Composta di frutta cotta (vaschetta)",
             "qty": "1 conf",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Garofalo Potere al Pomodoro Passata 700 g",
-            "qty": "700 g",
-            "estimated_eur": 1.49
-          },
-          {
-            "name": "Barilla Pasta Spaghetti n.5 1Kg",
-            "qty": "1 kg",
-            "estimated_eur": 1.85
-          },
-          {
-            "name": "Maizena Amido di mais 250 g",
-            "qty": "1 conf",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Capperi in aceto di vino",
-            "qty": "1 vasetto",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Eridania Eritritolo BIO",
-            "qty": "1 conf",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Kikkoman Salsa di Soia",
-            "qty": "1 bottiglia",
             "estimated_eur": 0.0
           }
         ]
@@ -180,28 +50,8 @@
             "estimated_eur": 0.0
           },
           {
-            "name": "Candeggina classica",
-            "qty": "1 flacone",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Deodorante Davide",
-            "qty": "1 pz",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Lacca per capelli",
-            "qty": "1 pz",
-            "estimated_eur": 0.0
-          },
-          {
             "name": "Lamette barba Dante",
             "qty": "1 conf",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Spuma capelli ricci",
-            "qty": "1 pz",
             "estimated_eur": 0.0
           }
         ]
@@ -375,7 +225,8 @@
           "recipe_steps": [
             "Pasto libero settimanale: gustare una Pizza Margherita Napoletana ben cotta con pomodoro, mozzarella fior di latte pastorizzata e basilico."
           ],
-          "image_url": "/recipes/sabato_cena.webp"
+          "image_url": "/recipes/sabato_cena.webp",
+          "is_free_meal": true
         },
         "dopocena": {
           "id": "sabato-dopocena",
@@ -627,10 +478,10 @@
       "day_name": "Lunedì",
       "date": "2026-12-14",
       "daily_macros": {
-        "kcal": 2818,
-        "proteins_g": 125,
-        "carbs_g": 389,
-        "fats_g": 97
+        "kcal": 2129,
+        "proteins_g": 86,
+        "carbs_g": 282,
+        "fats_g": 68
       },
       "meals": {
         "colazione": {
@@ -680,13 +531,13 @@
         "pranzo": {
           "id": "lunedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Pasta corta e ceci lessati in salsa artigianale con insalata croccante di finocchi",
+          "title": "Pasta corta e ceci lessati in salsa artigianale con giardiniera di verdure",
           "category": "Pranzo",
-          "kcal": 1435,
+          "kcal": 678,
           "macros": {
-            "proteins_g": 62,
-            "carbs_g": 212,
-            "fats_g": 51
+            "proteins_g": 25,
+            "carbs_g": 94,
+            "fats_g": 19
           },
           "ingredients": [
             {
@@ -710,9 +561,9 @@
               "category": "dispensa"
             },
             {
-              "name": "Finocchi",
-              "qty": "250 g",
-              "category": "frigorifero"
+              "name": "Giardiniera / trito di verdure in vaso",
+              "qty": "120 g",
+              "category": "dispensa"
             },
             {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
@@ -722,8 +573,8 @@
           ],
           "recipe_steps": [
             "Soffriggere la cipolla tritata con metà dell'olio EVO, aggiungere i ceci ben sciacquati e la conserva artigianale fatta in casa, cuocendo per 10 minuti.",
-            "Lessare la pasta corta Barilla rimasta, scolarla e mantecarla nella padella con i ceci.",
-            "Servire a parte i finocchi freschi affettati sottilmente e conditi con l'olio EVO restante."
+            "Lessare la pasta corta Barilla rimasta, scolarla e mantecarla nella padella con i ceci e l'olio EVO restante.",
+            "Servire accompagnando con la giardiniera di verdure scolata."
           ],
           "image_url": "/recipes/lunedi_pranzo.webp"
         },
@@ -764,13 +615,13 @@
         "cena": {
           "id": "lunedi-cena",
           "meal_type": "cena",
-          "title": "Gamberi saltati con vermicelli Fen-Si, cavolfiore croccante, salsa di soia e limone",
+          "title": "Gamberi saltati con vermicelli Fen-Si, soia e limone con zuppa calda di verdure Orogel",
           "category": "Cena",
-          "kcal": 508,
+          "kcal": 540,
           "macros": {
-            "proteins_g": 35,
-            "carbs_g": 64,
-            "fats_g": 12
+            "proteins_g": 33,
+            "carbs_g": 68,
+            "fats_g": 14
           },
           "ingredients": [
             {
@@ -784,9 +635,9 @@
               "category": "dispensa"
             },
             {
-              "name": "Cavolfiore Naturama",
+              "name": "Orogel Il Benessere Virtù di Zuppa Leggerezza",
               "qty": "250 g",
-              "category": "frigorifero"
+              "category": "freezer"
             },
             {
               "name": "Kikkoman Salsa di Soia",
@@ -805,27 +656,27 @@
             }
           ],
           "recipe_steps": [
+            "Cuocere la zuppa Orogel Virtù di Leggerezza in un pentolino con poca acqua per 10 minuti e condirla con metà dell'olio EVO.",
             "Ammollare i vermicelli Fen-Si in acqua calda per 8-10 minuti fino a renderli teneri, poi scolarli.",
-            "Dividere il cavolfiore in piccole cimette e saltarlo in padella con l'olio EVO per 8 minuti.",
-            "Aggiungere i gamberi scongelati, cuocere a fuoco vivo per 4 minuti finché risultino ben cotti, poi unire i vermicelli, la salsa di soia Kikkoman e il succo del mezzo limone."
+            "Saltare i gamberi scongelati in padella con l'olio rimanente per 4 minuti finché ben cotti, unire i vermicelli, la salsa di soia Kikkoman e il succo di limone. Servire con la zuppa calda."
           ],
           "image_url": "/recipes/lunedi_cena.webp"
         },
         "dopocena": {
           "id": "lunedi-dopocena",
           "meal_type": "dopocena",
-          "title": "Composta di frutta cotta con biscotto integrale e tisana calda",
+          "title": "Mela rossa con biscotto integrale e tisana calda",
           "category": "Dopocena",
-          "kcal": 114,
+          "kcal": 150,
           "macros": {
-            "carbs_g": 22,
             "proteins_g": 2,
-            "fats_g": 2
+            "carbs_g": 29,
+            "fats_g": 3
           },
           "ingredients": [
             {
-              "name": "Composta di frutta cotta",
-              "qty": "70 g",
+              "name": "Mele rosse",
+              "qty": "150 g",
               "category": "frigorifero"
             },
             {
@@ -840,7 +691,7 @@
             }
           ],
           "recipe_steps": [
-            "Terminare la composta di frutta cotta in vaschetta accompagnandola con un biscotto integrale.",
+            "Lavare accuratamente la mela rossa e tagliarla a spicchi, accompagnandola con un biscotto integrale.",
             "Preparare una tisana calda in 200 ml di acqua bollente."
           ],
           "image_url": "/recipes/lunedi_dopocena.webp"
@@ -852,28 +703,28 @@
       "day_name": "Martedì",
       "date": "2026-12-15",
       "daily_macros": {
-        "kcal": 2212,
-        "proteins_g": 130,
-        "carbs_g": 215,
-        "fats_g": 92
+        "kcal": 2204,
+        "proteins_g": 100,
+        "carbs_g": 245,
+        "fats_g": 89
       },
       "meals": {
         "colazione": {
           "id": "martedi-colazione",
           "meal_type": "colazione",
-          "title": "Yogurt greco 0% con confettura frutti di bosco Rigoni, Fior di Cioccolato e crema di arachidi",
+          "title": "Pane integrale Il Viaggiator Goloso tostato con confettura Rigoni, crema di arachidi e latte",
           "category": "Colazione",
-          "kcal": 317,
+          "kcal": 417,
           "macros": {
-            "proteins_g": 20,
-            "carbs_g": 33,
-            "fats_g": 12
+            "proteins_g": 18,
+            "carbs_g": 52,
+            "fats_g": 14
           },
           "ingredients": [
             {
-              "name": "Esselunga Yogurt greco 0% grassi bianco",
-              "qty": "150 g",
-              "category": "frigorifero"
+              "name": "Il Viaggiator Goloso Pane Morbido Integrale BIO",
+              "qty": "75 g",
+              "category": "dispensa"
             },
             {
               "name": "Rigoni di Asiago Natù Frutti di Bosco senza zuccheri aggiunti",
@@ -881,32 +732,32 @@
               "category": "frigorifero"
             },
             {
-              "name": "Realforno Fior di Cioccolato",
-              "qty": "30 g",
+              "name": "Esselunga 100% Arachidi Crema di arachidi tostate",
+              "qty": "15 g",
               "category": "dispensa"
             },
             {
-              "name": "Esselunga 100% Arachidi Crema di arachidi tostate",
-              "qty": "10 g",
-              "category": "dispensa"
+              "name": "Latte intero italiano Lidl",
+              "qty": "200 ml",
+              "category": "frigorifero"
             }
           ],
           "recipe_steps": [
-            "Mescolare lo yogurt greco 0% con la composta ai frutti di bosco Rigoni di Asiago.",
-            "Completare con la crema di arachidi e accompagnare con i biscotti Fior di Cioccolato."
+            "Tostare leggermente le fette di pane morbido integrale BIO Il Viaggiator Goloso.",
+            "Spalmare la crema di arachidi 100% e la composta ai frutti di bosco Rigoni di Asiago, accompagnando con una tazza di latte intero caldo."
           ],
           "image_url": "/recipes/martedi_colazione.webp"
         },
         "pranzo": {
           "id": "martedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Risotto Arborio al Grana Padano con mozzarella Santa Lucia e verza saltata",
+          "title": "Risotto Arborio al Grana Padano con mozzarella di bufala fusa e verza BIO saltata",
           "category": "Pranzo",
-          "kcal": 769,
+          "kcal": 741,
           "macros": {
-            "proteins_g": 38,
-            "carbs_g": 71,
-            "fats_g": 37
+            "proteins_g": 30,
+            "carbs_g": 70,
+            "fats_g": 38
           },
           "ingredients": [
             {
@@ -920,12 +771,12 @@
               "category": "frigorifero"
             },
             {
-              "name": "Santa Lucia Mozzarella",
-              "qty": "125 g",
+              "name": "La Maremmana Mozzarella di bufala",
+              "qty": "100 g",
               "category": "frigorifero"
             },
             {
-              "name": "Verza Tagliata",
+              "name": "Barduca Verza tagliata BIO",
               "qty": "200 g",
               "category": "frigorifero"
             },
@@ -935,22 +786,22 @@
               "category": "dispensa"
             },
             {
-              "name": "Star Dado vegetale",
+              "name": "Bauer Dado per brodo di carne BIO",
               "qty": "5 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Preparare il brodo caldo sciogliendo mezzo dado vegetale Star in 400 ml di acqua.",
-            "Tostare il riso Arborio a secco in casseruola e portarlo a cottura in 16 minuti aggiungendo il brodo caldo poco alla volta; mantecare fuori dal fuoco con il Grana Padano grattugiato.",
-            "In una padella cuocere la verza tagliata con l'olio EVO e un goccio di acqua per 10 minuti. Servire il risotto con la verza e la mozzarella Santa Lucia a cubetti."
+            "Preparare il brodo caldo sciogliendo mezzo dado BIO Bauer in 400 ml di acqua bollente.",
+            "Tostare il riso Arborio e portarlo a cottura in 16 minuti aggiungendo il brodo caldo; negli ultimi 2 minuti incorporare la mozzarella di bufala La Maremmana a cubetti mescolando sul fuoco finché risulta ben fusa e filante (importante per pastorizzazione in gravidanza), poi mantecare con Grana Padano.",
+            "Cuocere la verza tagliata BIO Barduca in padella con l'olio EVO e un goccio d'acqua per 10 minuti e servire insieme al risotto."
           ],
           "image_url": "/recipes/martedi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "martedi-spuntino_pomeriggio",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Mela rossa croccante e schiacciatine Bernardelli",
+          "title": "Mela Opal Cortilia e schiacciatine Bernardelli",
           "category": "Spuntino",
           "kcal": 242,
           "macros": {
@@ -960,7 +811,7 @@
           },
           "ingredients": [
             {
-              "name": "Mele rosse",
+              "name": "Bio Fruit Service Mele Opal",
               "qty": "170 g",
               "category": "frigorifero"
             },
@@ -971,52 +822,57 @@
             }
           ],
           "recipe_steps": [
-            "Lavare e consumare una mela rossa fresca insieme alle schiacciatine Bernardelli."
+            "Lavare accuratamente la mela Opal e tagliarla a spicchi, accompagnando con le schiacciatine Bernardelli."
           ],
           "image_url": "/recipes/martedi_spuntino_pomeriggio.webp"
         },
         "cena": {
           "id": "martedi-cena",
           "meal_type": "cena",
-          "title": "Nodino di suino alla senape Maille ben cotto con spinaci saltati e pane integrale",
+          "title": "Tofu BIO croccante alla soia e sesamo con noodles di riso Thai e spinaci BIO",
           "category": "Cena",
-          "kcal": 707,
+          "kcal": 627,
           "macros": {
-            "proteins_g": 61,
-            "carbs_g": 44,
-            "fats_g": 31
+            "proteins_g": 41,
+            "carbs_g": 56,
+            "fats_g": 25
           },
           "ingredients": [
             {
-              "name": "Esselunga suino nodini",
-              "qty": "220 g",
-              "category": "frigorifero"
-            },
-            {
-              "name": "Maille Senape all'Antica",
-              "qty": "10 g",
-              "category": "frigorifero"
-            },
-            {
-              "name": "Spinaci Naturama",
+              "name": "Mediterranea Tofu al naturale BIO PL",
               "qty": "200 g",
               "category": "frigorifero"
             },
             {
-              "name": "Esselunga Pane morbido integrale",
-              "qty": "90 g",
+              "name": "Vitasia Rice Noodles Thai Style",
+              "qty": "65 g",
+              "category": "dispensa"
+            },
+            {
+              "name": "Barduca Spinaci BIO PL",
+              "qty": "200 g",
+              "category": "frigorifero"
+            },
+            {
+              "name": "Kikkoman Salsa di Soia",
+              "qty": "15 ml",
+              "category": "frigorifero"
+            },
+            {
+              "name": "Semi di sesamo bianchi",
+              "qty": "5 g",
               "category": "dispensa"
             },
             {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-              "qty": "8 g",
+              "qty": "5 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Cuocere il nodino di suino in padella antiaderente con metà dell'olio EVO per 12-14 minuti girandolo spesso fino a completa cottura al cuore; spalmare in superficie la senape all'antica Maille negli ultimi 2 minuti.",
-            "Saltare gli spinaci Naturama in padella con l'olio EVO rimanente e un pizzico di sale.",
-            "Servire la carne ben cotta con gli spinaci e le fette di pane morbido integrale."
+            "Cuocere i Rice Noodles Thai Style in acqua bollente secondo le istruzioni e scolarli.",
+            "Tagliare il tofu al naturale BIO Mediterranea a cubetti e rosolarlo in padella antiaderente con l'olio EVO finché dorato.",
+            "Aggiungere gli spinaci BIO Barduca ben lavati lasciandoli appassire per 3 minuti, poi unire i noodles, la salsa di soia Kikkoman e i semi di sesamo bianchi."
           ],
           "image_url": "/recipes/martedi_cena.webp"
         },
@@ -1055,10 +911,10 @@
       "day_name": "Mercoledì",
       "date": "2026-12-16",
       "daily_macros": {
-        "kcal": 2816,
-        "proteins_g": 140,
-        "carbs_g": 347,
-        "fats_g": 108
+        "kcal": 2189,
+        "proteins_g": 124,
+        "carbs_g": 221,
+        "fats_g": 78
       },
       "meals": {
         "colazione": {
@@ -1103,17 +959,17 @@
         "pranzo": {
           "id": "mercoledi-pranzo",
           "meal_type": "pranzo",
-          "title": "Uova ben cotte in salsa artigianale con cipolla dorata, pane integrale e finocchi",
+          "title": "Uova ben cotte in salsa artigianale con cipolla dorata, pane di segale e finocchi",
           "category": "Pranzo",
-          "kcal": 1301,
+          "kcal": 574,
           "macros": {
-            "proteins_g": 62,
-            "carbs_g": 168,
-            "fats_g": 57
+            "proteins_g": 27,
+            "carbs_g": 58,
+            "fats_g": 22
           },
           "ingredients": [
             {
-              "name": "Esselunga Uova fresche medie",
+              "name": "le Naturelle 6 uova allevamento all'aperto vitamina D",
               "qty": "120 g",
               "category": "frigorifero"
             },
@@ -1128,7 +984,7 @@
               "category": "dispensa"
             },
             {
-              "name": "Esselunga Pane morbido integrale",
+              "name": "DailyBread Segale Pane Rustico",
               "qty": "90 g",
               "category": "dispensa"
             },
@@ -1145,25 +1001,25 @@
           ],
           "recipe_steps": [
             "Stufare la cipolla affettata con metà dell'olio EVO e un cucchiaio d'acqua, poi aggiungere la conserva artigianale fatta in casa.",
-            "Rompere le ultime due uova nella salsa, coprire con coperchio e cuocere per 8-10 minuti fino a completa coagulazione di albume e tuorlo.",
-            "Servire con il pane morbido integrale e i finocchi crudi affettati conditi con l'olio EVO rimasto."
+            "Rompere due uova nella salsa, coprire con coperchio e cuocere per 8-10 minuti fino a completa coagulazione di albume e tuorlo.",
+            "Servire con il pane rustico di segale DailyBread e i finocchi freschi lavati con bicarbonato e conditi con l'olio EVO rimasto."
           ],
           "image_url": "/recipes/mercoledi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "mercoledi-spuntino_pomeriggio",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Mela rossa con savoiardi e mix di semi di zucca e girasole",
+          "title": "Kiwi verde BIO con savoiardi e mix di semi di zucca e girasole",
           "category": "Spuntino",
-          "kcal": 240,
+          "kcal": 259,
           "macros": {
-            "proteins_g": 6,
-            "carbs_g": 40,
+            "proteins_g": 7,
+            "carbs_g": 43,
             "fats_g": 7
           },
           "ingredients": [
             {
-              "name": "Mele rosse",
+              "name": "Franchetti Kiwi verde BIO",
               "qty": "170 g",
               "category": "frigorifero"
             },
@@ -1179,7 +1035,7 @@
             }
           ],
           "recipe_steps": [
-            "Lavare la quarta mela rossa e tagliarla a fettine.",
+            "Sbucciare i kiwi verdi BIO Franchetti e tagliarli a fette.",
             "Gustare insieme ai savoiardi e al mix di semi di zucca e girasole."
           ],
           "image_url": "/recipes/mercoledi_spuntino_pomeriggio.webp"
@@ -1187,24 +1043,24 @@
         "cena": {
           "id": "mercoledi-cena",
           "meal_type": "cena",
-          "title": "Tofu croccante alla soia e sesamo con noodles di riso Thai e broccoletti",
+          "title": "Nodino di suino alla senape Maille ben cotto con broccoletti e pane ai 6 cereali",
           "category": "Cena",
-          "kcal": 672,
+          "kcal": 753,
           "macros": {
-            "proteins_g": 42,
-            "carbs_g": 66,
-            "fats_g": 25
+            "proteins_g": 60,
+            "carbs_g": 47,
+            "fats_g": 30
           },
           "ingredients": [
             {
-              "name": "Esselunga Tofu al naturale",
-              "qty": "200 g",
+              "name": "Esselunga suino nodini",
+              "qty": "220 g",
               "category": "frigorifero"
             },
             {
-              "name": "Vitasia Rice Noodles Thai Style",
-              "qty": "65 g",
-              "category": "dispensa"
+              "name": "Maille Senape all'Antica",
+              "qty": "10 g",
+              "category": "frigorifero"
             },
             {
               "name": "Broccoletti",
@@ -1212,25 +1068,20 @@
               "category": "frigorifero"
             },
             {
-              "name": "Kikkoman Salsa di Soia",
-              "qty": "15 ml",
-              "category": "frigorifero"
-            },
-            {
-              "name": "Semi di sesamo bianchi",
-              "qty": "5 g",
+              "name": "Esselunga Pane morbido ai 6 cereali",
+              "qty": "80 g",
               "category": "dispensa"
             },
             {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-              "qty": "5 g",
+              "qty": "8 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Lessare i broccoletti per 5 minuti e i Rice Noodles Thai Style secondo le istruzioni, scolando entrambi.",
-            "Tagliare il tofu al naturale a cubetti e rosolarlo in padella antiaderente con l'olio EVO finché risulta dorato.",
-            "Unire nella padella i broccoletti, i noodles, la salsa di soia Kikkoman e i semi di sesamo bianchi, saltando per 2 minuti."
+            "Lessare i broccoletti puliti per 6 minuti in acqua leggermente salata, poi ripassarli in padella con metà dell'olio EVO.",
+            "Cuocere il nodino di suino in padella antiaderente con l'olio rimanente per 12-14 minuti girandolo spesso fino a completa cottura al cuore; spalmare in superficie la senape all'antica Maille negli ultimi 2 minuti.",
+            "Servire la carne ben cotta con i broccoletti e le fette di pane morbido ai 6 cereali."
           ],
           "image_url": "/recipes/mercoledi_cena.webp"
         },
@@ -1274,10 +1125,10 @@
       "day_name": "Giovedì",
       "date": "2026-12-17",
       "daily_macros": {
-        "kcal": 2301,
-        "proteins_g": 144,
-        "carbs_g": 259,
-        "fats_g": 71
+        "kcal": 2300,
+        "proteins_g": 148,
+        "carbs_g": 258,
+        "fats_g": 69
       },
       "meals": {
         "colazione": {
@@ -1322,13 +1173,13 @@
         "pranzo": {
           "id": "giovedi-pranzo",
           "meal_type": "pranzo",
-          "title": "Zuppa calda di lenticchie lessate e verdure Orogel con Grana Padano e pane integrale",
+          "title": "Zuppa calda di lenticchie lessate con spinaci BIO, carote BIO, Grana e pane integrale",
           "category": "Pranzo",
-          "kcal": 689,
+          "kcal": 694,
           "macros": {
-            "proteins_g": 36,
-            "carbs_g": 77,
-            "fats_g": 22
+            "proteins_g": 37,
+            "carbs_g": 79,
+            "fats_g": 21
           },
           "ingredients": [
             {
@@ -1337,12 +1188,17 @@
               "category": "dispensa"
             },
             {
-              "name": "Orogel Il Benessere Virtù di Zuppa Leggerezza",
-              "qty": "250 g",
-              "category": "freezer"
+              "name": "Barduca Spinaci BIO PL",
+              "qty": "150 g",
+              "category": "frigorifero"
             },
             {
-              "name": "Esselunga Pane morbido integrale",
+              "name": "Very Bio Carote BIO PL",
+              "qty": "120 g",
+              "category": "frigorifero"
+            },
+            {
+              "name": "Il Viaggiator Goloso Pane Morbido Integrale BIO",
               "qty": "80 g",
               "category": "dispensa"
             },
@@ -1358,16 +1214,16 @@
             }
           ],
           "recipe_steps": [
-            "Cuocere la metà restante della zuppa Orogel Virtù di Leggerezza in casseruola con poca acqua per 10 minuti.",
-            "Aggiungere le lenticchie lessate ben sciacquate e proseguire la cottura per altri 5 minuti per amalgamare i sapori.",
-            "Servire nei piatti con l'olio EVO a crudo, il Grana Padano grattugiato e le fette di pane morbido integrale tostato."
+            "Tagliare le carote BIO a rondelle sottili e stufarle in casseruola con un goccio d'acqua e poca cipolla o dado per 8 minuti.",
+            "Aggiungere le lenticchie lessate sciacquate e gli spinaci BIO Barduca, cuocendo altri 5 minuti fino a ottenere una zuppa calda.",
+            "Servire nei piatti con l'olio EVO a crudo, il Grana Padano grattugiato e le fette di pane morbido integrale BIO tostato."
           ],
           "image_url": "/recipes/giovedi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "giovedi-spuntino_pomeriggio",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Mela Fuji italiana con schiacciatine Bernardelli e pistacchi tostati",
+          "title": "Mela Opal Cortilia con schiacciatine Bernardelli e pistacchi tostati",
           "category": "Spuntino",
           "kcal": 333,
           "macros": {
@@ -1377,7 +1233,7 @@
           },
           "ingredients": [
             {
-              "name": "Esselunga Naturama Mele Fuji",
+              "name": "Bio Fruit Service Mele Opal",
               "qty": "180 g",
               "category": "frigorifero"
             },
@@ -1393,7 +1249,7 @@
             }
           ],
           "recipe_steps": [
-            "Lavare la mela Fuji italiana e tagliarla a spicchi.",
+            "Lavare la mela Opal e tagliarla a spicchi.",
             "Accompagnare con le schiacciatine Bernardelli e 15 g di pistacchi sgusciati."
           ],
           "image_url": "/recipes/giovedi_spuntino_pomeriggio.webp"
@@ -1401,17 +1257,17 @@
         "cena": {
           "id": "giovedi-cena",
           "meal_type": "cena",
-          "title": "Spaghetti n°5 Barilla con vongole e gamberi sfumati al vino bianco e cavolfiore",
+          "title": "Spaghetti di Gragnano Liguori con vongole e gamberi sfumati al vino bianco e cavolfiore IGP",
           "category": "Cena",
-          "kcal": 737,
+          "kcal": 731,
           "macros": {
-            "proteins_g": 72,
-            "carbs_g": 75,
-            "fats_g": 15
+            "proteins_g": 75,
+            "carbs_g": 72,
+            "fats_g": 14
           },
           "ingredients": [
             {
-              "name": "Barilla Spaghetti N°5",
+              "name": "Liguori Pastificio Spaghetti di Gragnano IGP",
               "qty": "75 g",
               "category": "dispensa"
             },
@@ -1431,7 +1287,7 @@
               "category": "frigorifero"
             },
             {
-              "name": "Cavolfiore Naturama",
+              "name": "O.P. Solco Maggiore Cavolfiore della Piana del Sele IGP",
               "qty": "250 g",
               "category": "frigorifero"
             },
@@ -1447,9 +1303,9 @@
             }
           ],
           "recipe_steps": [
-            "Cuocere il cavolfiore al vapore o in acqua bollente per 8 minuti, scolarlo e condirlo con metà dell'olio EVO.",
+            "Cuocere le cimette di cavolfiore IGP al vapore o in acqua bollente per 8 minuti, scolarle e condirle con metà dell'olio EVO.",
             "In una padella larga scaldare l'olio rimanente, unire le vongole con guscio e i gamberi scongelati, sfumare con il vino bianco lasciando evaporare completamente l'alcol e cuocere finché tutte le vongole sono aperte e i gamberi ben cotti.",
-            "Lessare gli spaghetti Barilla al dente, scolarli direttamente nella padella con i frutti di mare e completare con il prezzemolo tritato."
+            "Lessare gli spaghetti di Gragnano Liguori al dente, scolarli nella padella con i frutti di mare e completare con il prezzemolo tritato."
           ],
           "image_url": "/recipes/giovedi_cena.webp"
         },
@@ -1488,10 +1344,10 @@
       "day_name": "Venerdì",
       "date": "2026-12-18",
       "daily_macros": {
-        "kcal": 2222,
-        "proteins_g": 122,
-        "carbs_g": 258,
-        "fats_g": 76
+        "kcal": 2170,
+        "proteins_g": 113,
+        "carbs_g": 248,
+        "fats_g": 77
       },
       "meals": {
         "colazione": {
@@ -1541,13 +1397,13 @@
         "pranzo": {
           "id": "venerdi-pranzo",
           "meal_type": "pranzo",
-          "title": "Fettuccine Divella con conserva artigianale, mozzarella Santa Lucia, Grana e verza",
+          "title": "Fettuccine Divella con conserva artigianale, mozzarella di bufala fusa, Grana e verza BIO",
           "category": "Pranzo",
-          "kcal": 783,
+          "kcal": 756,
           "macros": {
-            "proteins_g": 43,
-            "carbs_g": 65,
-            "fats_g": 39
+            "proteins_g": 34,
+            "carbs_g": 64,
+            "fats_g": 40
           },
           "ingredients": [
             {
@@ -1556,8 +1412,8 @@
               "category": "dispensa"
             },
             {
-              "name": "Santa Lucia Mozzarella",
-              "qty": "125 g",
+              "name": "La Maremmana Mozzarella di bufala",
+              "qty": "100 g",
               "category": "frigorifero"
             },
             {
@@ -1571,7 +1427,7 @@
               "category": "frigorifero"
             },
             {
-              "name": "Verza Tagliata",
+              "name": "Barduca Verza tagliata BIO",
               "qty": "200 g",
               "category": "frigorifero"
             },
@@ -1582,8 +1438,8 @@
             }
           ],
           "recipe_steps": [
-            "Cuocere la verza tagliata in padella con l'olio EVO e poca acqua per 10 minuti.",
-            "Lessare le fettuccine Divella rimaste, scolarle e condirle con la conserva artigianale fatta in casa intiepidita, il Grana Padano grattugiato e la mozzarella Santa Lucia a cubetti.",
+            "Cuocere la verza tagliata BIO Barduca in padella con l'olio EVO e poca acqua per 10 minuti.",
+            "Lessare le fettuccine Divella rimaste, scolarle in padella con la conserva artigianale calda, aggiungere la mozzarella di bufala La Maremmana a cubetti mescolando a fuoco dolce finché ben fusa e filante (importante in gravidanza), quindi completare con il Grana Padano.",
             "Servire accompagnando con la verza saltata."
           ],
           "image_url": "/recipes/venerdi_pranzo.webp"
@@ -1591,12 +1447,12 @@
         "spuntino_pomeriggio": {
           "id": "venerdi-spuntino_pomeriggio",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt greco 0% con mela Fuji italiana e biscotti integrali",
+          "title": "Yogurt greco 0% con arancia Navelina e biscotti integrali",
           "category": "Spuntino",
-          "kcal": 268,
+          "kcal": 235,
           "macros": {
-            "proteins_g": 12,
-            "carbs_g": 42,
+            "proteins_g": 13,
+            "carbs_g": 34,
             "fats_g": 5
           },
           "ingredients": [
@@ -1606,7 +1462,7 @@
               "category": "frigorifero"
             },
             {
-              "name": "Esselunga Naturama Mele Fuji",
+              "name": "Esselunga arance Navelina",
               "qty": "180 g",
               "category": "frigorifero"
             },
@@ -1617,19 +1473,19 @@
             }
           ],
           "recipe_steps": [
-            "Terminare lo yogurt greco 0% rimasto nella vaschetta accompagnandolo con una mela Fuji a spicchi e due biscotti integrali."
+            "Sbucciare un'arancia Navelina e gustarla a spicchi insieme allo yogurt greco 0% e a due biscotti integrali."
           ],
           "image_url": "/recipes/venerdi_spuntino_pomeriggio.webp"
         },
         "cena": {
           "id": "venerdi-cena",
           "meal_type": "cena",
-          "title": "Filetto di pollo alla paprika dolce con riso Arborio e carotine al cumino",
+          "title": "Filetto di pollo alla paprika dolce con riso Arborio e carote BIO al cumino",
           "category": "Cena",
-          "kcal": 591,
+          "kcal": 597,
           "macros": {
-            "proteins_g": 45,
-            "carbs_g": 77,
+            "proteins_g": 44,
+            "carbs_g": 76,
             "fats_g": 11
           },
           "ingredients": [
@@ -1644,7 +1500,7 @@
               "category": "dispensa"
             },
             {
-              "name": "Esselunga Naturama carotine confezionate",
+              "name": "Very Bio Carote BIO PL",
               "qty": "200 g",
               "category": "frigorifero"
             },
@@ -1661,25 +1517,25 @@
           ],
           "recipe_steps": [
             "Lessare il riso Arborio in acqua leggermente salata per 15 minuti e scolarlo.",
-            "In una padella saltare le carotine con metà dell'olio EVO, i semi di cumino o finocchio e un goccio d'acqua per 10 minuti fino a renderle tenere.",
-            "Cuocere le fette di pollo in padella con l'olio rimasto e la paprika dolce finché risultano perfettamente cotte al cuore, poi servire con il riso e le carotine."
+            "In una padella saltare le carote BIO tagliate a rondelle con metà dell'olio EVO, i semi di cumino o finocchio e un goccio d'acqua per 10 minuti fino a renderle tenere.",
+            "Cuocere le fette di pollo in padella con l'olio rimasto e la paprika dolce finché risultano perfettamente cotte al cuore, poi servire con il riso e le carote."
           ],
           "image_url": "/recipes/venerdi_cena.webp"
         },
         "dopocena": {
           "id": "venerdi-dopocena",
           "meal_type": "dopocena",
-          "title": "Mela Fuji italiana e tisana rilassante",
+          "title": "Mela Opal Cortilia e tisana rilassante",
           "category": "Dopocena",
-          "kcal": 76,
+          "kcal": 78,
           "macros": {
-            "carbs_g": 18,
             "proteins_g": 1,
+            "carbs_g": 18,
             "fats_g": 0
           },
           "ingredients": [
             {
-              "name": "Esselunga Naturama Mele Fuji",
+              "name": "Bio Fruit Service Mele Opal",
               "qty": "150 g",
               "category": "frigorifero"
             },
@@ -1690,7 +1546,7 @@
             }
           ],
           "recipe_steps": [
-            "Lavare e mangiare una mela Fuji fresca accompagnandola con una tazza di tisana calda."
+            "Lavare e mangiare una mela Opal fresca accompagnandola con una tazza di tisana calda."
           ],
           "image_url": "/recipes/venerdi_dopocena.webp"
         }

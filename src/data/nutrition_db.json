@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-12T07:03:16Z",
+  "last_updated": "2026-12-13T23:58:00Z",
   "description": "Database nutrizionale incrementale per 100g/100ml di prodotto. Prodotti confezionati da etichetta ufficiale (foto/web); freschi da tabelle CREA; prodotti artigianali/senza etichetta stimati da categoria.",
   "unit_equivalents_g": {
     "uova": 60,
@@ -251,7 +251,8 @@
       "aliases": [
         "Latte parzialmente scremato",
         "Latte parzialmente scremato UHT Esselunga",
-        "Esselunga Latte UHT parzialmente scremato"
+        "Esselunga Latte UHT parzialmente scremato",
+        "Latte intero italiano Lidl"
       ]
     },
     "olio evo": {
@@ -586,7 +587,9 @@
         "fiber_g": 0.0
       },
       "aliases": [
-        "Esselunga Tonno all'Olio di Oliva"
+        "Esselunga Tonno all'Olio di Oliva",
+        "Esselunga Tonno all'olio di oliva",
+        "Esselunga Tonno all'olio di oliva 3 x 105 g"
       ]
     },
     "nixe filetti di acciughe": {
@@ -615,7 +618,9 @@
       },
       "aliases": [
         "Esselunga Uova fresche da allevamento all'aperto",
-        "Esselunga Uova fresche medie da allevamento all'aperto"
+        "Esselunga Uova fresche medie da allevamento all'aperto",
+        "le Naturelle 6 uova allevamento all'aperto vitamina D",
+        "le Naturelle Uova"
       ]
     },
     "ceci lessati esselunga": {
@@ -841,7 +846,9 @@
         "fiber_g": 2.8
       },
       "aliases": [
-        "Carote fresche"
+        "Carote fresche",
+        "Very Bio Carote BIO PL",
+        "Carote BIO"
       ]
     },
     "finocchio fresco": {
@@ -855,7 +862,9 @@
         "fiber_g": 3.1
       },
       "aliases": [
-        "Finocchio fresco"
+        "Finocchio fresco",
+        "Finocchi",
+        "Finocchi 900g"
       ]
     },
     "spinaci freschi": {
@@ -869,7 +878,9 @@
         "fiber_g": 2.2
       },
       "aliases": [
-        "Spinaci freschi"
+        "Spinaci freschi",
+        "Barduca Spinaci BIO PL",
+        "Spinaci BIO"
       ]
     },
     "zucchine fresche": {
@@ -973,7 +984,9 @@
       },
       "aliases": [
         "Esselunga Naturama Mele Fuji",
-        "Mele rosse (vaschetta)"
+        "Mele rosse (vaschetta)",
+        "Bio Fruit Service Mele Opal",
+        "Mele Opal"
       ]
     },
     "clementine e mandarini": {
@@ -1005,7 +1018,9 @@
       },
       "aliases": [
         "Kiwi Sungold",
-        "Zespri Kiwi SunGold (polpa gialla)"
+        "Zespri Kiwi SunGold (polpa gialla)",
+        "Franchetti Kiwi verde BIO",
+        "Kiwi verde BIO"
       ]
     },
     "limone fresco": {
@@ -1178,7 +1193,9 @@
         "fiber_g": 0.0
       },
       "aliases": [
-        "Eridania Eritritolo BIO"
+        "Eridania Eritritolo BIO",
+        "Esselunga Eritritolo",
+        "Esselunga Eritritolo 400 g"
       ]
     },
     "popcorn salati popz": {
@@ -1557,7 +1574,9 @@
         "fiber_g": 3.1
       },
       "aliases": [
-        "Verza Tagliata"
+        "Verza Tagliata",
+        "Barduca Verza tagliata BIO",
+        "Verza tagliata BIO"
       ]
     },
     "star dado vegetale": {
@@ -1656,6 +1675,268 @@
       },
       "aliases": [
         "Tisana Bonomelli"
+      ]
+    },
+    "cavolfiore della piana del sele igp": {
+      "label": "O.P. Solco Maggiore Cavolfiore della Piana del Sele IGP",
+      "source": "crea_standard",
+      "per_100g": {
+        "kcal": 25,
+        "proteins_g": 3.2,
+        "carbs_g": 2.7,
+        "fats_g": 0.2,
+        "fiber_g": 2.4
+      },
+      "aliases": [
+        "O.P. Solco Maggiore Cavolfiore della Piana del Sele IGP",
+        "Cavolfiore della Piana del Sele IGP"
+      ]
+    },
+    "arance navelina esselunga": {
+      "label": "Esselunga Arance Navelina",
+      "source": "crea_standard",
+      "per_100g": {
+        "kcal": 34,
+        "proteins_g": 0.7,
+        "carbs_g": 7.8,
+        "fats_g": 0.2,
+        "fiber_g": 1.6
+      },
+      "aliases": [
+        "Esselunga arance Navelina",
+        "Esselunga arance Navelina confezionate"
+      ]
+    },
+    "giardiniera sottaceto": {
+      "label": "Giardiniera / trito di verdure in vaso",
+      "source": "crea_standard",
+      "per_100g": {
+        "kcal": 15,
+        "proteins_g": 0.7,
+        "carbs_g": 2.1,
+        "fats_g": 0.2,
+        "fiber_g": 1.7
+      },
+      "aliases": [
+        "Giardiniera / trito di verdure in vaso",
+        "Giardiniera"
+      ]
+    },
+    "latte intero lidl": {
+      "label": "Latte intero italiano Lidl",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 64,
+        "proteins_g": 3.3,
+        "carbs_g": 4.9,
+        "fats_g": 3.6,
+        "fiber_g": 0.0
+      },
+      "aliases": [
+        "Latte intero italiano Lidl"
+      ]
+    },
+    "il viaggiator goloso pane morbido integrale bio": {
+      "label": "Il Viaggiator Goloso Pane Morbido Integrale BIO",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 268,
+        "proteins_g": 9.2,
+        "carbs_g": 45.0,
+        "fats_g": 4.4,
+        "fiber_g": 5.8
+      },
+      "aliases": [
+        "Il Viaggiator Goloso Pane Morbido Integrale BIO",
+        "Pane Morbido Integrale BIO Il Viaggiator Goloso"
+      ]
+    },
+    "dailybread segale pane rustico": {
+      "label": "DailyBread Segale Pane Rustico",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 215,
+        "proteins_g": 7.5,
+        "carbs_g": 41.0,
+        "fats_g": 1.1,
+        "fiber_g": 6.6
+      },
+      "aliases": [
+        "DailyBread Segale Pane Rustico",
+        "DailyBread Segale Pane Rustico 500 g"
+      ]
+    },
+    "la maremmana mozzarella di bufala": {
+      "label": "La Maremmana Mozzarella di bufala",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 283,
+        "proteins_g": 13.5,
+        "carbs_g": 1.0,
+        "fats_g": 25.0,
+        "fiber_g": 0.0
+      },
+      "aliases": [
+        "La Maremmana Mozzarella di bufala"
+      ]
+    },
+    "mediterranea tofu al naturale bio": {
+      "label": "Mediterranea Tofu al naturale BIO PL",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 132,
+        "proteins_g": 14.0,
+        "carbs_g": 0.5,
+        "fats_g": 8.0,
+        "fiber_g": 1.4
+      },
+      "aliases": [
+        "Mediterranea Tofu al naturale BIO PL",
+        "Tofu al naturale BIO PL"
+      ]
+    },
+    "liguori pasta di gragnano igp": {
+      "label": "Liguori Pastificio Pasta di Gragnano IGP",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 351,
+        "proteins_g": 14.5,
+        "carbs_g": 69.0,
+        "fats_g": 1.2,
+        "fiber_g": 3.0
+      },
+      "aliases": [
+        "Liguori Pastificio Spaghetti di Gragnano IGP",
+        "Liguori Pastificio Fusilloni di Gragnano IGP",
+        "Spaghetti di Gragnano IGP Liguori"
+      ]
+    },
+    "le conserve della nonna passata emilia romagna": {
+      "label": "Le conserve della nonna Passata di pomodoro dell'Emilia Romagna",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 37,
+        "proteins_g": 1.4,
+        "carbs_g": 6.8,
+        "fats_g": 0.0,
+        "fiber_g": 1.0
+      },
+      "aliases": [
+        "Le conserve della nonna Passata di pomodoro dell'Emilia Romagna"
+      ]
+    },
+    "bauer dado per brodo di carne bio": {
+      "label": "Bauer Dado per brodo di carne BIO",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 269,
+        "proteins_g": 7.3,
+        "carbs_g": 12.0,
+        "fats_g": 21.0,
+        "fiber_g": 1.9
+      },
+      "aliases": [
+        "Bauer Dado per brodo di carne BIO"
+      ]
+    },
+    "fiorentini salsa di soia": {
+      "label": "Fiorentini Salsa di soia",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 44,
+        "proteins_g": 6.1,
+        "carbs_g": 4.6,
+        "fats_g": 0.1,
+        "fiber_g": 0.3
+      },
+      "aliases": [
+        "Fiorentini Salsa di soia",
+        "Fiorentini Salsa di soia Fiorentini"
+      ]
+    },
+    "molino chiavazza amizea amido di mais": {
+      "label": "Molino Chiavazza Amizea amido di mais",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 350,
+        "proteins_g": 0.3,
+        "carbs_g": 87.0,
+        "fats_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "aliases": [
+        "Molino Chiavazza Amizea amido di mais"
+      ]
+    },
+    "mini babybel rosso": {
+      "label": "Mini Babybel Rosso Formaggio",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 295,
+        "proteins_g": 22.0,
+        "carbs_g": 0.2,
+        "fats_g": 23.0,
+        "fiber_g": 0.0
+      },
+      "aliases": [
+        "Mini Babybel Rosso Formaggio",
+        "Mini Babybel, Rosso Formaggio"
+      ]
+    },
+    "ar alimentari asiago riserva": {
+      "label": "AR Alimentari Veli di Formaggio Asiago Riserva",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 377,
+        "proteins_g": 24.0,
+        "carbs_g": 0.6,
+        "fats_g": 31.0,
+        "fiber_g": 0.0
+      },
+      "aliases": [
+        "AR Alimentari Veli di Formaggio Asiago Riserva"
+      ]
+    },
+    "pata pop microwave salted": {
+      "label": "Pata Pop Microwave Salted",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 402,
+        "proteins_g": 11.0,
+        "carbs_g": 57.0,
+        "fats_g": 12.0,
+        "fiber_g": 11.0
+      },
+      "aliases": [
+        "Pata Pop Microwave Salted"
+      ]
+    },
+    "esselunga cacao amaro": {
+      "label": "Esselunga Cacao amaro",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 419,
+        "proteins_g": 21.0,
+        "carbs_g": 18.0,
+        "fats_g": 23.0,
+        "fiber_g": 27.0
+      },
+      "aliases": [
+        "Esselunga Cacao amaro"
+      ]
+    },
+    "caseificio santantonio pandoro di cacio emigrante": {
+      "label": "Caseificio S.Antonio Pandoro di cacio emigrante",
+      "source": "label_official",
+      "per_100g": {
+        "kcal": 267,
+        "proteins_g": 24.0,
+        "carbs_g": 0.1,
+        "fats_g": 18.9,
+        "fiber_g": 0.0
+      },
+      "aliases": [
+        "Caseificio S.Antonio Pandoro di cacio emigrante"
       ]
     }
   }
