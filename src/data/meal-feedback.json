@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-12T07:53:31.917Z",
+  "last_updated": "2026-12-13T10:12:02.899Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -19,6 +19,9 @@
     ],
     "2026-12-15::martedi-pranzo": [
       "Santa Lucia Mozzarella"
+    ],
+    "2026-12-13::domenica-colazione": [
+      "Nestlé Cheerios Cereali integrali ad anelli"
     ]
   },
   "disliked_combinations": [
