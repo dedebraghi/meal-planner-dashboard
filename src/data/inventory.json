@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-12T07:00:03Z",
-  "last_source": "Storico meno consumi settimanali app (nessuna nuova foto)",
+  "last_updated": "2026-12-13T22:05:00Z",
+  "last_source": "Aggiornamento manuale dispensa 13/12 + scontrino Lidl 13/12/2026",
   "pending_deliveries": [],
   "sections": [
     {
@@ -219,6 +219,11 @@
           "name": "Bevanda/Succo di prugna matura (etichetta asiatica)",
           "qty": "~10-15% bottiglia",
           "status": "in_esaurimento"
+        },
+        {
+          "name": "Latte intero italiano Lidl",
+          "qty": "1 L (brick chiuso)",
+          "status": "disponibile"
         }
       ]
     },
@@ -616,6 +621,16 @@
         {
           "name": "Spiedini in bambù + Stuzzicadenti",
           "qty": "scorta",
+          "status": "disponibile"
+        },
+        {
+          "name": "Nettare di pera Lidl",
+          "qty": "1 confezione",
+          "status": "disponibile"
+        },
+        {
+          "name": "Preparato per cioccolata calda Lidl",
+          "qty": "1 confezione",
           "status": "disponibile"
         }
       ]

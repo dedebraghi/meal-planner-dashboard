@@ -10,10 +10,10 @@
     "fiber_g": 42
   },
   "cart_summary": {
-    "total_estimated_eur": 31.56,
-    "items_count": 27,
+    "total_estimated_eur": 42.16,
+    "items_count": 32,
     "cart_url": "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-    "last_updated": "2026-12-12T07:03:16Z",
+    "last_updated": "2026-12-13T22:05:00Z",
     "store": "Esselunga",
     "grouped_items": [
       {
@@ -32,7 +32,7 @@
         ]
       },
       {
-        "category": "Latticini e Alternativa Vegetale",
+        "category": "Latticini, Uova e Alternativa Vegetale",
         "items": [
           {
             "name": "Santa Lucia Mozzarella 125g",
@@ -48,6 +48,11 @@
             "name": "Esselunga Tofu al naturale",
             "qty": "200 g",
             "estimated_eur": 2.89
+          },
+          {
+            "name": "Esselunga 6 Uova fresche medie da allevamento all'aperto",
+            "qty": "6 uova",
+            "estimated_eur": 1.99
           }
         ]
       },
@@ -100,43 +105,63 @@
             "estimated_eur": 0.99
           },
           {
-            "name": "Pane di segale",
-            "qty": "1 pz",
+            "name": "Esselunga Pane di segale",
+            "qty": "1 conf",
             "estimated_eur": 0.0
           },
           {
-            "name": "Pane quattro cereali",
-            "qty": "1 pz",
-            "estimated_eur": 0.0
+            "name": "Esselunga Pane morbido ai 6 cereali 400 g",
+            "qty": "400 g",
+            "estimated_eur": 1.29
           },
           {
-            "name": "Cereali",
-            "qty": "1 pz",
+            "name": "Nestlé Cheerios Cereali integrali ad anelli",
+            "qty": "1 conf",
             "estimated_eur": 0.0
           }
         ]
       },
       {
-        "category": "Dispensa",
+        "category": "Dispensa e Condimenti",
         "items": [
           {
-            "name": "Amido di mais",
-            "qty": "1 pz",
+            "name": "Star Dado vegetale Classico 10 dadi",
+            "qty": "1 scatola",
             "estimated_eur": 0.0
           },
           {
-            "name": "Capperi",
-            "qty": "1 pz",
+            "name": "Composta di frutta cotta (vaschetta)",
+            "qty": "1 conf",
             "estimated_eur": 0.0
           },
           {
-            "name": "Eritritolo",
-            "qty": "1 pz",
+            "name": "Garofalo Potere al Pomodoro Passata 700 g",
+            "qty": "700 g",
+            "estimated_eur": 1.49
+          },
+          {
+            "name": "Barilla Pasta Spaghetti n.5 1Kg",
+            "qty": "1 kg",
+            "estimated_eur": 1.85
+          },
+          {
+            "name": "Maizena Amido di mais 250 g",
+            "qty": "1 conf",
             "estimated_eur": 0.0
           },
           {
-            "name": "Soia",
-            "qty": "1 pz",
+            "name": "Capperi in aceto di vino",
+            "qty": "1 vasetto",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Eridania Eritritolo BIO",
+            "qty": "1 conf",
+            "estimated_eur": 0.0
+          },
+          {
+            "name": "Kikkoman Salsa di Soia",
+            "qty": "1 bottiglia",
             "estimated_eur": 0.0
           }
         ]
@@ -145,18 +170,18 @@
         "category": "Casa e Igiene (lista Alexa)",
         "items": [
           {
+            "name": "Omino Bianco Smacchiafacile pretrattante",
+            "qty": "1 flacone",
+            "estimated_eur": 3.98
+          },
+          {
             "name": "Bastone mocio",
             "qty": "1 pz",
             "estimated_eur": 0.0
           },
           {
-            "name": "Candeggina",
-            "qty": "1 pz",
-            "estimated_eur": 0.0
-          },
-          {
-            "name": "Smacchiatore",
-            "qty": "1 pz",
+            "name": "Candeggina classica",
+            "qty": "1 flacone",
             "estimated_eur": 0.0
           },
           {
@@ -165,13 +190,13 @@
             "estimated_eur": 0.0
           },
           {
-            "name": "Lacca",
+            "name": "Lacca per capelli",
             "qty": "1 pz",
             "estimated_eur": 0.0
           },
           {
             "name": "Lamette barba Dante",
-            "qty": "1 pz",
+            "qty": "1 conf",
             "estimated_eur": 0.0
           },
           {
