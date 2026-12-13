@@ -427,13 +427,13 @@
           "qty": "~50%",
           "status": "in_esaurimento",
           "manual_override": {
-            "qty_text": "~50%",
-            "qty_value": 50,
-            "qty_unit": "pct",
+            "qty_text": "Una porzione",
+            "qty_value": null,
+            "qty_unit": null,
             "status": "in_esaurimento",
             "depleted": false,
-            "updated_at": "2026-12-10T16:12:36.778Z",
-            "effective_date": "2026-12-10"
+            "updated_at": "2026-12-13T21:53:44.190Z",
+            "effective_date": "2026-12-13"
           },
           "depleted": false
         },
