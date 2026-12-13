@@ -109,7 +109,17 @@
           "name": "Vasetto salsa/conserva artigianale fatta in casa",
           "qty": "~70-80% vaso medio",
           "status": "da_smaltire",
-          "notes": "Etichetta manoscritta 'pomo... peper...'"
+          "notes": "Etichetta manoscritta 'pomo... peper...'",
+          "manual_override": {
+            "qty_text": "~38%",
+            "qty_value": 38,
+            "qty_unit": "pct",
+            "status": "da_smaltire",
+            "depleted": false,
+            "updated_at": "2026-12-13T21:01:09.991Z",
+            "effective_date": "2026-12-13"
+          },
+          "depleted": false
         },
         {
           "name": "Rigoni di Asiago Natù Frutti di Bosco senza zuccheri aggiunti",
