@@ -60,7 +60,18 @@
           "name": "Limone fresco (metà)",
           "qty": "1 metà (~50 g)",
           "status": "da_smaltire",
-          "notes": "Nel contenitore salvalimone"
+          "notes": "Nel contenitore salvalimone",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-13T21:00:43.133Z",
+            "effective_date": "2026-12-13"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-13T21:00:43.133Z"
         },
         {
           "name": "Limoni in rete",
