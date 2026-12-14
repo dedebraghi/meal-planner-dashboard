@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T19:32:15.641Z",
+  "last_updated": "2026-12-14T19:32:17.242Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -64,7 +64,8 @@
     ],
     "2026-12-14::lunedi-cena": [
       "Orogel Il Benessere Virtù di Zuppa Leggerezza",
-      "Vermicelli Fen-Si"
+      "Vermicelli Fen-Si",
+      "Smart Gamberi indopacifici sgusciati scottati surgelati"
     ]
   },
   "disliked_combinations": [
