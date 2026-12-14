@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T07:43:28.845Z",
+  "last_updated": "2026-12-14T07:43:30.450Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -36,7 +36,8 @@
     "2026-12-14::lunedi-colazione": [
       "Esselunga Equilibrio Fiocchi di Avena",
       "Semi di chia",
-      "Esselunga 100% Arachidi Crema di arachidi tostate"
+      "Esselunga 100% Arachidi Crema di arachidi tostate",
+      "Esselunga Cioccolato Fondente Extra 53%"
     ]
   },
   "disliked_combinations": [
