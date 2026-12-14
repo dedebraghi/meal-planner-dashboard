@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T12:48:43.514Z",
+  "last_updated": "2026-12-14T12:48:46.762Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -48,7 +48,8 @@
       "Esselunga Latte UHT parzialmente scremato"
     ],
     "2026-12-14::lunedi-pranzo": [
-      "Conserva artigianale pomodoro e peperoni"
+      "Conserva artigianale pomodoro e peperoni",
+      "Esselunga Cipolle dorate"
     ]
   },
   "disliked_combinations": [
