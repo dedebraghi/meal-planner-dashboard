@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T13:04:37.665Z",
+  "last_updated": "2026-12-14T19:13:51.468Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -61,6 +61,9 @@
       "Carapelli Olio EVO Oro Verde 100% Italiano",
       "Esselunga Ceci lessati",
       "Barilla Pasta corta"
+    ],
+    "2026-12-14::lunedi-cena": [
+      "Orogel Il Benessere Virtù di Zuppa Leggerezza"
     ]
   },
   "disliked_combinations": [
