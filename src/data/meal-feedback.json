@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T12:48:52.426Z",
+  "last_updated": "2026-12-14T13:04:37.665Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -21,6 +21,13 @@
       "meal_type": "colazione",
       "title": "Porridge caldo di avena con cioccolato fondente 53%, crema di arachidi e semi di chia",
       "eaten_at": "2026-12-14T07:46:55.316Z"
+    },
+    "2026-12-14::lunedi-pranzo": {
+      "meal_id": "lunedi-pranzo",
+      "date": "2026-12-14",
+      "meal_type": "pranzo",
+      "title": "Pasta corta e ceci lessati in salsa artigianale con giardiniera di verdure",
+      "eaten_at": "2026-12-14T13:04:37.665Z"
     }
   },
   "consumed_ingredients": {
@@ -52,7 +59,8 @@
       "Esselunga Cipolle dorate",
       "Giardiniera / trito di verdure in vaso",
       "Carapelli Olio EVO Oro Verde 100% Italiano",
-      "Esselunga Ceci lessati"
+      "Esselunga Ceci lessati",
+      "Barilla Pasta corta"
     ]
   },
   "disliked_combinations": [
