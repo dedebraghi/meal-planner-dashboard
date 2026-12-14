@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T19:32:23.926Z",
+  "last_updated": "2026-12-14T19:32:25.218Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -28,6 +28,13 @@
       "meal_type": "pranzo",
       "title": "Pasta corta e ceci lessati in salsa artigianale con giardiniera di verdure",
       "eaten_at": "2026-12-14T13:04:37.665Z"
+    },
+    "2026-12-14::lunedi-cena": {
+      "meal_id": "lunedi-cena",
+      "date": "2026-12-14",
+      "meal_type": "cena",
+      "title": "Gamberi saltati con vermicelli Fen-Si, soia e limone con zuppa calda di verdure Orogel",
+      "eaten_at": "2026-12-14T19:32:25.218Z"
     }
   },
   "consumed_ingredients": {
@@ -67,7 +74,8 @@
       "Vermicelli Fen-Si",
       "Smart Gamberi indopacifici sgusciati scottati surgelati",
       "Kikkoman Salsa di Soia",
-      "Limone fresco"
+      "Limone fresco",
+      "Carapelli Olio EVO Oro Verde 100% Italiano"
     ]
   },
   "disliked_combinations": [
