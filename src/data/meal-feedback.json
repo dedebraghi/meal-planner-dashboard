@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T12:48:46.762Z",
+  "last_updated": "2026-12-14T12:48:48.400Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -49,7 +49,8 @@
     ],
     "2026-12-14::lunedi-pranzo": [
       "Conserva artigianale pomodoro e peperoni",
-      "Esselunga Cipolle dorate"
+      "Esselunga Cipolle dorate",
+      "Giardiniera / trito di verdure in vaso"
     ]
   },
   "disliked_combinations": [
