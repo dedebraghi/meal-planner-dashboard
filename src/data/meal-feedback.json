@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T07:46:55.316Z",
+  "last_updated": "2026-12-14T12:48:43.514Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -46,6 +46,9 @@
       "Esselunga 100% Arachidi Crema di arachidi tostate",
       "Esselunga Cioccolato Fondente Extra 53%",
       "Esselunga Latte UHT parzialmente scremato"
+    ],
+    "2026-12-14::lunedi-pranzo": [
+      "Conserva artigianale pomodoro e peperoni"
     ]
   },
   "disliked_combinations": [
