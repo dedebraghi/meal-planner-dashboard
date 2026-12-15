@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15T13:04:44.247Z",
+  "last_updated": "2026-12-15T19:41:11.603Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -49,6 +49,13 @@
       "meal_type": "pranzo",
       "title": "Risotto Arborio al Grana Padano con mozzarella di bufala fusa e verza BIO saltata",
       "eaten_at": "2026-12-15T13:04:44.247Z"
+    },
+    "2026-12-15::martedi-cena": {
+      "meal_id": "martedi-cena",
+      "date": "2026-12-15",
+      "meal_type": "cena",
+      "title": "Tofu BIO croccante alla soia e sesamo con noodles di riso Thai e spinaci BIO",
+      "eaten_at": "2026-12-15T19:41:11.603Z"
     }
   },
   "consumed_ingredients": {
@@ -104,6 +111,14 @@
     ],
     "2026-12-15::martedi-spuntino_pomeriggio": [
       "Bernardelli Schiacciatine con strutto"
+    ],
+    "2026-12-15::martedi-cena": [
+      "Mediterranea Tofu al naturale BIO PL",
+      "Vitasia Rice Noodles Thai Style",
+      "Barduca Spinaci BIO PL",
+      "Kikkoman Salsa di Soia",
+      "Semi di sesamo bianchi",
+      "Carapelli Olio EVO Oro Verde 100% Italiano"
     ]
   },
   "disliked_combinations": [
