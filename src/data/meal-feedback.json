@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15T11:10:05.707Z",
+  "last_updated": "2026-12-15T13:04:44.247Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -42,6 +42,13 @@
       "meal_type": "colazione",
       "title": "Pane integrale Il Viaggiator Goloso tostato con confettura Rigoni, crema di arachidi e latte",
       "eaten_at": "2026-12-15T10:33:12.617Z"
+    },
+    "2026-12-15::martedi-pranzo": {
+      "meal_id": "martedi-pranzo",
+      "date": "2026-12-15",
+      "meal_type": "pranzo",
+      "title": "Risotto Arborio al Grana Padano con mozzarella di bufala fusa e verza BIO saltata",
+      "eaten_at": "2026-12-15T13:04:44.247Z"
     }
   },
   "consumed_ingredients": {
@@ -53,7 +60,12 @@
       "Zespri Kiwi SunGold"
     ],
     "2026-12-15::martedi-pranzo": [
-      "Santa Lucia Mozzarella"
+      "Esselunga Riso Arborio per risotti",
+      "Grana Padano DOP",
+      "La Maremmana Mozzarella di bufala",
+      "Barduca Verza tagliata BIO",
+      "Carapelli Olio EVO Oro Verde 100% Italiano",
+      "Bauer Dado per brodo di carne BIO"
     ],
     "2026-12-13::domenica-colazione": [
       "Nestlé Cheerios Cereali integrali ad anelli",
