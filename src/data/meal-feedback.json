@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-14T19:57:26.137Z",
+  "last_updated": "2026-12-15T10:33:12.617Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -35,6 +35,13 @@
       "meal_type": "cena",
       "title": "Gamberi saltati con vermicelli Fen-Si, soia e limone con zuppa calda di verdure Orogel",
       "eaten_at": "2026-12-14T19:32:25.218Z"
+    },
+    "2026-12-15::martedi-colazione": {
+      "meal_id": "martedi-colazione",
+      "date": "2026-12-15",
+      "meal_type": "colazione",
+      "title": "Pane integrale Il Viaggiator Goloso tostato con confettura Rigoni, crema di arachidi e latte",
+      "eaten_at": "2026-12-15T10:33:12.617Z"
     }
   },
   "consumed_ingredients": {
@@ -76,6 +83,12 @@
       "Kikkoman Salsa di Soia",
       "Limone fresco",
       "Carapelli Olio EVO Oro Verde 100% Italiano"
+    ],
+    "2026-12-15::martedi-colazione": [
+      "Il Viaggiator Goloso Pane Morbido Integrale BIO",
+      "Rigoni di Asiago Natù Frutti di Bosco senza zuccheri aggiunti",
+      "Esselunga 100% Arachidi Crema di arachidi tostate",
+      "Latte intero italiano Lidl"
     ]
   },
   "disliked_combinations": [
