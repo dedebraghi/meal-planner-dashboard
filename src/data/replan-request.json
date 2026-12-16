@@ -1,8 +1,9 @@
 {
   "id": "replan-1797423356868",
-  "status": "pending",
+  "status": "running",
   "requested_at": "2026-12-16T12:15:56.868Z",
   "from_date": "2026-12-16",
   "week_id": "2026-W50",
-  "only_pantry": true
+  "only_pantry": true,
+  "started_at": "2026-12-16T12:16:02Z"
 }
