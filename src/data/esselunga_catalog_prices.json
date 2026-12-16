@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-13T23:58:00Z",
+  "last_updated": "2026-12-16T18:38:00Z",
   "sources": [
     {
       "order_number": "156725191",
@@ -22,18 +22,22 @@
     },
     {
       "order_number": "158127418",
-      "date": "2026-12-13",
+      "date": "2026-12-15",
       "pickup_date": "2026-12-15 18:00-21:00",
       "recipient": "Clicca e Vai Locker Via Adriano 81",
-      "total_paid_eur": 55.16
+      "total_paid_eur": 55.45,
+      "receipt_number": "6349-2340",
+      "receipt_timestamp": "2026-12-15T14:28:00",
+      "notes": "Documento di Consegna reale 6349-2340 del 15/12/2026 14:28 (55,45 € totali incl. 0,40 € per 4 shopper, contributo consegna web omaggio, sconto Fidaty 50% Ferrarini Cotto -3,99 € e sconto 40% Arance Navelina -2,57 €)"
     }
   ],
   "products": {
     "Esselunga Naturama filetto di pollo a fette senza antibiotici 500g": {
-      "last_price_eur": 6.79,
-      "list_price_eur": 6.79,
-      "unit_size": "500g",
-      "last_seen_date": "2026-12-13"
+      "last_price_eur": 9.45,
+      "list_price_eur": 9.45,
+      "unit_size": "~695g peso variabile (conf. base 500g = 6.79 €)",
+      "last_seen_date": "2026-12-15",
+      "notes": "Scontrino #158127418 (POLLO NAT.PETTO FETTE 9,45 € peso variabile)"
     },
     "Pollo a fette convenienza Esselunga (al kg)": {
       "code": "708021",
@@ -50,10 +54,11 @@
       "last_seen_date": "2026-10-16"
     },
     "Esselunga suino nodini (bistecche nel filetto) 2 pz 550g": {
-      "last_price_eur": 4.12,
-      "list_price_eur": 4.12,
-      "unit_size": "550g",
-      "last_seen_date": "2026-12-13"
+      "last_price_eur": 3.49,
+      "list_price_eur": 3.49,
+      "unit_size": "~465g (2 pz peso variabile)",
+      "last_seen_date": "2026-12-15",
+      "notes": "Scontrino #158127418 (SUINO/NODINO 3,49 € peso variabile)"
     },
     "Esselunga filetto di salmone fresco 390g": {
       "last_price_eur": 8.15,
@@ -91,7 +96,8 @@
       "last_price_eur": 3.99,
       "list_price_eur": 7.98,
       "unit_size": "2x100g",
-      "last_seen_date": "2026-10-16"
+      "last_seen_date": "2026-12-15",
+      "notes": "Scontrino #158127418: Sconto Fidaty 50% (7,98 € -> 3,99 €)"
     },
     "Santa Lucia Mozzarella 125g": {
       "code": "721408",
@@ -118,7 +124,7 @@
       "last_price_eur": 2.65,
       "list_price_eur": 2.65,
       "unit_size": "500g",
-      "last_seen_date": "2026-12-13"
+      "last_seen_date": "2026-12-15"
     },
     "Sterzing Vipiteno Yogurt intero Bianco 500 g": {
       "last_price_eur": 1.49,
@@ -212,15 +218,15 @@
       "code": "763117",
       "last_price_eur": 2.58,
       "list_price_eur": 2.58,
-      "unit_size": "1 kg (584g = 1.51 €)",
-      "last_seen_date": "2026-12-13"
+      "unit_size": "1 kg (~560 g = 1,45 € su #158127418)",
+      "last_seen_date": "2026-12-15"
     },
     "Finocchi (al kg)": {
       "code": "763345",
       "last_price_eur": 1.38,
       "list_price_eur": 1.38,
-      "unit_size": "1 kg (934g = 1.29 €)",
-      "last_seen_date": "2026-12-13"
+      "unit_size": "1 kg (~1,15 kg = 1,60 € su #158127418)",
+      "last_seen_date": "2026-12-15"
     },
     "Cuori di Iceberg 200 g": {
       "code": "755292",
@@ -393,7 +399,7 @@
       "last_price_eur": 1.29,
       "list_price_eur": 1.29,
       "unit_size": "400g",
-      "last_seen_date": "2026-12-13"
+      "last_seen_date": "2026-12-15"
     },
     "Esselunga Equilibrio Fiocchi di avena 300 g": {
       "last_price_eur": 1.59,
@@ -462,102 +468,84 @@
       "last_seen_date": "2026-11-28"
     },
     "Esselunga arance Navelina confezionate 3 kg": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 3.85,
+      "list_price_eur": 6.42,
       "unit_size": "3 kg",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15",
+      "notes": "Scontrino #158127418: Sconto 40% (6,42 € -> 3,85 €)"
     },
     "Mini Babybel Rosso Formaggio 5x20 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 2.19,
+      "list_price_eur": 2.19,
       "unit_size": "100g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "AR Alimentari Squisiti Veli di Formaggio Asiago Riserva 80 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 1.99,
+      "list_price_eur": 1.99,
       "unit_size": "80g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
-    },
-    "Ferrarini il Ferrarini Prosciutto Cotto di Alta Qualità 2 x 100 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
-      "unit_size": "2x100g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "DailyBread Segale Pane Rustico 500 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 1.7,
+      "list_price_eur": 1.7,
       "unit_size": "500g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "Pata Pop Microwave Salted 3 x 90 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 2.15,
+      "list_price_eur": 2.15,
       "unit_size": "3x90g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "Esselunga Eritritolo 400 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 4.49,
+      "list_price_eur": 4.49,
       "unit_size": "400g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "Esselunga Cacao amaro 75 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 1.55,
+      "list_price_eur": 1.55,
       "unit_size": "75g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "Esselunga Sale iodato grosso 1000 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 0.49,
+      "list_price_eur": 0.49,
       "unit_size": "1000g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "Esselunga Tonno all'olio di oliva 3 x 105 g": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 3.79,
+      "list_price_eur": 3.79,
       "unit_size": "3x105g",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "Esselunga Candeggina 1 L": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 0.79,
+      "list_price_eur": 0.79,
       "unit_size": "1 L",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "Splend'Or Lacca ecofix Fissaggio Forte 300 mL": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 1.89,
+      "list_price_eur": 1.89,
       "unit_size": "300ml",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     },
     "Bilba Spuma Cristalli Liquidi con Semi di Lino 200 ml": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 2.65,
+      "list_price_eur": 2.65,
       "unit_size": "200ml",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15",
+      "notes": "Scontrino #158127418 (+20 Punti Fragola)"
     },
     "Borotalco Attivo Profumo di Cedro e Lime Deo Roll On 50 ml": {
-      "last_price_eur": null,
-      "list_price_eur": null,
+      "last_price_eur": 3.6,
+      "list_price_eur": 3.6,
       "unit_size": "50ml",
-      "last_seen_date": "2026-12-13",
-      "notes": "Da dettaglio ordine Clicca e Vai #158127418 (prezzi unitari non visibili negli screenshot)"
+      "last_seen_date": "2026-12-15"
     }
   }
 }

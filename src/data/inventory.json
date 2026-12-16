@@ -1,60 +1,7 @@
 {
   "last_updated": "2026-12-13T23:58:00Z",
-  "last_source": "Ordine Cortilia #2612C000030178 (consegna lun 14/12 17:00-23:00) + Ordine Esselunga #158127418 (ritiro Locker mar 15/12 18:00-21:00)",
-  "pending_deliveries": [
-    {
-      "order_number": "2612C000030178",
-      "expected_date": "2026-12-14",
-      "store": "Cortilia (consegna 17:00-23:00)",
-      "items": [
-        "Barduca Spinaci BIO PL 400g (2 × 400 g — 5,42 €)",
-        "Barduca Verza tagliata BIO 300g PL (2 × 300 g — 4,98 €)",
-        "Bauer Dado per brodo di carne BIO (1 conf — 2,29 €)",
-        "Bio Fruit Service Mele Opal 1 kg 6 frutti cal. 70+ (1 kg — 2,19 €)",
-        "Bio organica Capperi in aceto di vino BIO PL 100gr (100 g — 2,49 €)",
-        "Caseificio S.Antonio Pandoro di cacio emigrante 1,4kg (1,4 kg — 35,99 €)",
-        "Fiorentini Salsa di soia Fiorentini (1 bottiglia — 2,09 €)",
-        "Franchetti Kiwi verde BIO 1 kg (1 kg — 4,99 €)",
-        "La Maremmana Mozzarella di bufala 100g (4 × 100 g — 5,48 €)",
-        "Le conserve della nonna Passata di pomodoro dell'Emilia Romagna 700 g (2 × 700 g — 3,20 €)",
-        "Liguori Pastificio Fusilloni di Gragnano IGP (2 conf — 3,98 €)",
-        "Liguori Pastificio Spaghetti di Gragnano IGP (1 conf — 1,68 €)",
-        "Mediterranea Tofu al naturale BIO PL (2 conf — 4,58 €)",
-        "Molino Chiavazza Amizea amido di mais 250g (250 g — 1,58 €)",
-        "O.P. Solco Maggiore Cavolfiore della Piana del Sele IGP 800 g (800 g — 3,19 €)",
-        "Very Bio Carote 600g BIO PL (600 g — 1,99 €)",
-        "Il Viaggiator Goloso Pane Morbido Integrale BIO (1 conf — 1,79 €)",
-        "le Naturelle 6 uova allevamento all'aperto vitamina D (6 uova — 1,61 €)"
-      ]
-    },
-    {
-      "order_number": "158127418",
-      "expected_date": "2026-12-15",
-      "store": "LOCKER Esselunga Via Adriano 81 (18:00-21:00)",
-      "items": [
-        "Esselunga arance Navelina confezionate 3 kg (1 conf)",
-        "Finocchi 900g (1 conf)",
-        "Broccoletti 700g (1 conf)",
-        "Esselunga Naturama filetto di pollo a fette allevato senza uso di antibiotici 500g (1 conf)",
-        "Esselunga suino nodini (bistecche nel filetto) 2 pezzi 550g (1 conf)",
-        "Esselunga Yogurt greco 0% grassi bianco 500 g (1 conf)",
-        "Mini Babybel, Rosso Formaggio 5x20 g (100 g)",
-        "AR Alimentari Squisiti Veli di Formaggio Asiago Riserva 80 g (80 g)",
-        "Ferrarini il Ferrarini Prosciutto Cotto di Alta Qualità 2 x 100 g (200 g)",
-        "DailyBread Segale Pane Rustico 500 g (500 g)",
-        "Esselunga Pane morbido ai 6 cereali 400 g (400 g)",
-        "Pata Pop Microwave Salted 3 x 90 g (270 g)",
-        "Esselunga Eritritolo 400 g (400 g)",
-        "Esselunga Cacao amaro 75 g (75 g)",
-        "Esselunga Sale iodato grosso 1000 g (1000 g)",
-        "Esselunga Tonno all'olio di oliva 3 x 105 g (315 g)",
-        "Esselunga Candeggina 1 L (1 L)",
-        "Splend'Or Lacca ecofix Fissaggio Forte 300 mL (300 ml)",
-        "Bilba Spuma Cristalli Liquidi con Semi di Lino 200 ml (200 ml)",
-        "Borotalco Attivo Profumo di Cedro e Lime Deo Roll On 50 ml (50 ml)"
-      ]
-    }
-  ],
+  "last_source": "Ordine Cortilia #2612C000030178 (consegnato lun 14/12) + Scontrino reale Esselunga Locker #158127418 (ritirato mar 15/12, doc. 6349-2340, 55,45 €)",
+  "pending_deliveries": [],
   "sections": [
     {
       "id": "frigorifero",
@@ -282,127 +229,127 @@
           "name": "Barduca Spinaci BIO PL",
           "qty": "800 g (2 × 400 g)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Barduca Verza tagliata BIO",
           "qty": "600 g (2 × 300 g)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Bio Fruit Service Mele Opal",
           "qty": "1 kg (6 frutti)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Franchetti Kiwi verde BIO",
           "qty": "1 kg",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "O.P. Solco Maggiore Cavolfiore della Piana del Sele IGP",
           "qty": "800 g",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Very Bio Carote BIO PL",
           "qty": "600 g",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "La Maremmana Mozzarella di bufala",
           "qty": "400 g (4 × 100 g)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00) — ATTENZIONE GRAVIDANZA: latte bufala crudo, per Cecilia solo ben cotta/fusa ad alta temperatura"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12 — ATTENZIONE GRAVIDANZA: latte bufala crudo, per Cecilia solo ben cotta/fusa ad alta temperatura"
         },
         {
           "name": "Mediterranea Tofu al naturale BIO PL",
           "qty": "400 g (2 conf)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "le Naturelle 6 uova allevamento all'aperto vitamina D",
           "qty": "6 uova",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Bio organica Capperi in aceto di vino BIO PL",
           "qty": "100 g",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Fiorentini Salsa di soia",
           "qty": "1 bottiglia",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Caseificio S.Antonio Pandoro di cacio emigrante",
           "qty": "1,4 kg",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00) — cacio natalizio, verificare se da tavola o regalo"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12 — cacio natalizio, verificare se da tavola o regalo"
         },
         {
           "name": "Esselunga arance Navelina confezionate",
           "qty": "3 kg",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Finocchi",
-          "qty": "900 g",
+          "qty": "~1,15 kg (peso variabile scontrino 1,60 €)",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Broccoletti",
-          "qty": "700 g",
+          "qty": "~560 g (peso variabile scontrino 1,45 €)",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Esselunga Naturama filetto di pollo a fette senza antibiotici",
-          "qty": "500 g",
+          "qty": "~695 g (peso variabile scontrino 9,45 €)",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Esselunga suino nodini (bistecche nel filetto)",
-          "qty": "550 g (2 pezzi)",
+          "qty": "~465 g (2 pezzi, peso variabile scontrino 3,49 €)",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Esselunga Yogurt greco 0% grassi bianco",
           "qty": "500 g",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Mini Babybel Rosso Formaggio",
           "qty": "100 g (5 × 20 g)",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "AR Alimentari Veli di Formaggio Asiago Riserva",
           "qty": "80 g",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Ferrarini il Ferrarini Prosciutto Cotto di Alta Qualità",
           "qty": "200 g (2 × 100 g)",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         }
       ]
     },
@@ -838,79 +785,79 @@
           "name": "Bauer Dado per brodo di carne BIO",
           "qty": "1 conf",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Le conserve della nonna Passata di pomodoro dell'Emilia Romagna",
           "qty": "1400 g (2 × 700 g)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Liguori Pastificio Fusilloni di Gragnano IGP",
           "qty": "1000 g (2 conf)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Liguori Pastificio Spaghetti di Gragnano IGP",
           "qty": "500 g (1 conf)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Molino Chiavazza Amizea amido di mais",
           "qty": "250 g",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "Il Viaggiator Goloso Pane Morbido Integrale BIO",
           "qty": "400 g (1 conf)",
           "status": "disponibile",
-          "notes": "In arrivo Cortilia #2612C000030178 lun 14/12 (17:00-23:00)"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
         },
         {
           "name": "DailyBread Segale Pane Rustico",
           "qty": "500 g",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Esselunga Pane morbido ai 6 cereali",
           "qty": "400 g",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Pata Pop Microwave Salted",
           "qty": "270 g (3 × 90 g)",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Esselunga Eritritolo",
           "qty": "400 g",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Esselunga Cacao amaro",
           "qty": "75 g",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Esselunga Sale iodato grosso",
           "qty": "1000 g",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Esselunga Tonno all'olio di oliva",
           "qty": "315 g (3 × 105 g)",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         }
       ]
     },
@@ -958,25 +905,25 @@
           "name": "Esselunga Candeggina",
           "qty": "1 L",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Splend'Or Lacca ecofix Fissaggio Forte",
           "qty": "300 ml",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Bilba Spuma Cristalli Liquidi con Semi di Lino",
           "qty": "200 ml",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         },
         {
           "name": "Borotalco Attivo Profumo di Cedro e Lime Deo Roll On",
           "qty": "50 ml",
           "status": "disponibile",
-          "notes": "In arrivo Esselunga Locker #158127418 mar 15/12 (18:00-21:00)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
         }
       ]
     },
