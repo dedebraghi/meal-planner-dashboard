@@ -488,7 +488,18 @@
           "name": "Esselunga Cipolle dorate",
           "qty": "3 cipolle (~300-400 g)",
           "status": "disponibile",
-          "notes": "1 cipolla usata l'11/12 a pranzo"
+          "notes": "1 cipolla usata l'11/12 a pranzo",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-16T12:15:29.936Z",
+            "effective_date": "2026-12-16"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-16T12:15:29.936Z"
         },
         {
           "name": "Esselunga Latte UHT parzialmente scremato",
