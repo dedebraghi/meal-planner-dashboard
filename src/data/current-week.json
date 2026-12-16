@@ -911,10 +911,10 @@
       "day_name": "Mercoledì",
       "date": "2026-12-16",
       "daily_macros": {
-        "kcal": 2189,
-        "proteins_g": 124,
-        "carbs_g": 221,
-        "fats_g": 78
+        "kcal": 2075,
+        "proteins_g": 104,
+        "carbs_g": 228,
+        "fats_g": 72
       },
       "meals": {
         "colazione": {
@@ -922,11 +922,11 @@
           "meal_type": "colazione",
           "title": "Porridge di avena con latte, cioccolato fondente 53% e semi di chia",
           "category": "Colazione",
-          "kcal": 476,
+          "kcal": 414,
           "macros": {
-            "proteins_g": 19,
-            "carbs_g": 60,
-            "fats_g": 16
+            "proteins_g": 18,
+            "carbs_g": 52,
+            "fats_g": 14
           },
           "ingredients": [
             {
@@ -936,12 +936,12 @@
             },
             {
               "name": "Esselunga Equilibrio Fiocchi di Avena",
-              "qty": "65 g",
+              "qty": "55 g",
               "category": "dispensa"
             },
             {
               "name": "Esselunga Cioccolato Fondente Extra 53%",
-              "qty": "15 g",
+              "qty": "10 g",
               "category": "dispensa"
             },
             {
@@ -959,33 +959,28 @@
         "pranzo": {
           "id": "mercoledi-pranzo",
           "meal_type": "pranzo",
-          "title": "Uova ben cotte in salsa artigianale con cipolla dorata, pane di segale e finocchi",
-          "category": "Pranzo",
-          "kcal": 574,
+          "title": "Uova in purgatorio ben cotte con passata Garofalo, pane di segale e finocchi",
+          "category": "Uova",
+          "kcal": 609,
           "macros": {
-            "proteins_g": 27,
-            "carbs_g": 58,
-            "fats_g": 22
+            "proteins_g": 29,
+            "carbs_g": 68,
+            "fats_g": 20
           },
           "ingredients": [
             {
-              "name": "le Naturelle 6 uova allevamento all'aperto vitamina D",
+              "name": "Esselunga Uova fresche medie",
               "qty": "120 g",
               "category": "frigorifero"
             },
             {
-              "name": "Conserva artigianale pomodoro e peperoni",
-              "qty": "90 g",
+              "name": "Garofalo Passata di Pomodoro Potere al Pomodoro",
+              "qty": "130 g",
               "category": "frigorifero"
             },
             {
-              "name": "Esselunga Cipolle dorate",
-              "qty": "50 g",
-              "category": "dispensa"
-            },
-            {
               "name": "DailyBread Segale Pane Rustico",
-              "qty": "90 g",
+              "qty": "125 g",
               "category": "dispensa"
             },
             {
@@ -995,27 +990,27 @@
             },
             {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-              "qty": "7 g",
+              "qty": "6 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Stufare la cipolla affettata con metà dell'olio EVO e un cucchiaio d'acqua, poi aggiungere la conserva artigianale fatta in casa.",
-            "Rompere due uova nella salsa, coprire con coperchio e cuocere per 8-10 minuti fino a completa coagulazione di albume e tuorlo.",
-            "Servire con il pane rustico di segale DailyBread e i finocchi freschi lavati con bicarbonato e conditi con l'olio EVO rimasto."
+            "Scaldare la passata di pomodoro Garofalo in padella con metà dell'olio EVO e un pizzico di origano per 5 minuti.",
+            "Rompere le due uova nella salsa, coprire con coperchio e cuocere per 8-10 minuti fino a completa coagulazione di albume e tuorlo.",
+            "Servire con il pane rustico di segale DailyBread tostato e i finocchi freschi lavati accuratamente con bicarbonato e conditi con l'olio EVO rimasto."
           ],
           "image_url": "/recipes/mercoledi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "mercoledi-spuntino_pomeriggio",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Kiwi verde BIO con savoiardi e mix di semi di zucca e girasole",
+          "title": "Kiwi verde BIO con amaretti classici e mix di semi di zucca e girasole",
           "category": "Spuntino",
-          "kcal": 259,
+          "kcal": 272,
           "macros": {
-            "proteins_g": 7,
-            "carbs_g": 43,
-            "fats_g": 7
+            "proteins_g": 6,
+            "carbs_g": 44,
+            "fats_g": 8
           },
           "ingredients": [
             {
@@ -1024,7 +1019,7 @@
               "category": "frigorifero"
             },
             {
-              "name": "Savoiardi",
+              "name": "Sondey Amaretti classici",
               "qty": "25 g",
               "category": "dispensa"
             },
@@ -1035,8 +1030,8 @@
             }
           ],
           "recipe_steps": [
-            "Sbucciare i kiwi verdi BIO Franchetti e tagliarli a fette.",
-            "Gustare insieme ai savoiardi e al mix di semi di zucca e girasole."
+            "Lavare e sbucciare i kiwi verdi BIO Franchetti e tagliarli a fette.",
+            "Gustare insieme agli amaretti classici Sondey e al mix di semi di zucca e girasole."
           ],
           "image_url": "/recipes/mercoledi_spuntino_pomeriggio.webp"
         },
@@ -1044,17 +1039,17 @@
           "id": "mercoledi-cena",
           "meal_type": "cena",
           "title": "Nodino di suino alla senape Maille ben cotto con broccoletti e pane ai 6 cereali",
-          "category": "Cena",
-          "kcal": 753,
+          "category": "Carne Rossa",
+          "kcal": 630,
           "macros": {
-            "proteins_g": 60,
-            "carbs_g": 47,
-            "fats_g": 30
+            "proteins_g": 45,
+            "carbs_g": 50,
+            "fats_g": 22
           },
           "ingredients": [
             {
               "name": "Esselunga suino nodini",
-              "qty": "220 g",
+              "qty": "150 g",
               "category": "frigorifero"
             },
             {
@@ -1069,12 +1064,12 @@
             },
             {
               "name": "Esselunga Pane morbido ai 6 cereali",
-              "qty": "80 g",
+              "qty": "85 g",
               "category": "dispensa"
             },
             {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-              "qty": "8 g",
+              "qty": "5 g",
               "category": "dispensa"
             }
           ],
@@ -1088,18 +1083,18 @@
         "dopocena": {
           "id": "mercoledi-dopocena",
           "meal_type": "dopocena",
-          "title": "Yogurt greco 0% dolce ai frutti di bosco con cioccolato fondente",
+          "title": "Yogurt intero Sterzing Vipiteno ai frutti di bosco con cioccolato fondente",
           "category": "Dopocena",
-          "kcal": 127,
+          "kcal": 150,
           "macros": {
-            "proteins_g": 11,
-            "carbs_g": 13,
-            "fats_g": 3
+            "proteins_g": 6,
+            "carbs_g": 14,
+            "fats_g": 8
           },
           "ingredients": [
             {
-              "name": "Esselunga Yogurt greco 0% grassi bianco",
-              "qty": "100 g",
+              "name": "Sterzing Vipiteno Yogurt intero bianco",
+              "qty": "140 g",
               "category": "frigorifero"
             },
             {
@@ -1109,12 +1104,12 @@
             },
             {
               "name": "Esselunga Cioccolato Fondente Extra 53%",
-              "qty": "10 g",
+              "qty": "5 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Addolcire lo yogurt greco 0% con la composta ai frutti di bosco Rigoni e completare con scaglie di cioccolato fondente extra 53%."
+            "Mescolare lo yogurt intero Sterzing Vipiteno con la composta ai frutti di bosco Rigoni e completare con scaglie di cioccolato fondente extra 53%."
           ],
           "image_url": "/recipes/mercoledi_dopocena.webp"
         }
@@ -1125,47 +1120,47 @@
       "day_name": "Giovedì",
       "date": "2026-12-17",
       "daily_macros": {
-        "kcal": 2300,
-        "proteins_g": 148,
-        "carbs_g": 258,
-        "fats_g": 69
+        "kcal": 2066,
+        "proteins_g": 112,
+        "carbs_g": 246,
+        "fats_g": 63
       },
       "meals": {
         "colazione": {
           "id": "giovedi-colazione",
           "meal_type": "colazione",
-          "title": "Yogurt greco 0% con frutti di bosco Rigoni, Fior di Cioccolato e crema di arachidi",
+          "title": "Yogurt intero Sterzing Vipiteno con frutti di bosco Rigoni, Fior di Cioccolato e crema di arachidi",
           "category": "Colazione",
-          "kcal": 397,
+          "kcal": 352,
           "macros": {
-            "proteins_g": 22,
-            "carbs_g": 40,
-            "fats_g": 16
+            "proteins_g": 10,
+            "carbs_g": 36,
+            "fats_g": 18
           },
           "ingredients": [
             {
-              "name": "Esselunga Yogurt greco 0% grassi bianco",
-              "qty": "150 g",
+              "name": "Sterzing Vipiteno Yogurt intero bianco",
+              "qty": "130 g",
               "category": "frigorifero"
             },
             {
               "name": "Rigoni di Asiago Natù Frutti di Bosco senza zuccheri aggiunti",
-              "qty": "30 g",
+              "qty": "25 g",
               "category": "frigorifero"
             },
             {
               "name": "Realforno Fior di Cioccolato",
-              "qty": "40 g",
+              "qty": "35 g",
               "category": "dispensa"
             },
             {
               "name": "Esselunga 100% Arachidi Crema di arachidi tostate",
-              "qty": "15 g",
+              "qty": "10 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Unire in una ciotola lo yogurt greco 0%, la composta ai frutti di bosco Rigoni e la crema di arachidi.",
+            "Finire lo yogurt intero Sterzing Vipiteno in una ciotola con la composta ai frutti di bosco Rigoni e la crema di arachidi.",
             "Accompagnare con i biscotti Fior di Cioccolato."
           ],
           "image_url": "/recipes/giovedi_colazione.webp"
@@ -1174,17 +1169,17 @@
           "id": "giovedi-pranzo",
           "meal_type": "pranzo",
           "title": "Zuppa calda di lenticchie lessate con spinaci BIO, carote BIO, Grana e pane integrale",
-          "category": "Pranzo",
-          "kcal": 694,
+          "category": "Legumi e Tofu",
+          "kcal": 641,
           "macros": {
-            "proteins_g": 37,
+            "proteins_g": 33,
             "carbs_g": 79,
-            "fats_g": 21
+            "fats_g": 17
           },
           "ingredients": [
             {
               "name": "Esselunga Lenticchie lessate",
-              "qty": "250 g",
+              "qty": "200 g",
               "category": "dispensa"
             },
             {
@@ -1194,27 +1189,27 @@
             },
             {
               "name": "Very Bio Carote BIO PL",
-              "qty": "120 g",
+              "qty": "150 g",
               "category": "frigorifero"
             },
             {
               "name": "Il Viaggiator Goloso Pane Morbido Integrale BIO",
-              "qty": "80 g",
+              "qty": "90 g",
               "category": "dispensa"
             },
             {
               "name": "Grana Padano DOP",
-              "qty": "20 g",
+              "qty": "15 g",
               "category": "frigorifero"
             },
             {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-              "qty": "10 g",
+              "qty": "7 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Tagliare le carote BIO a rondelle sottili e stufarle in casseruola con un goccio d'acqua e poca cipolla o dado per 8 minuti.",
+            "Tagliare le carote BIO a rondelle sottili e stufarle in casseruola con un goccio d'acqua e mezzo cucchiaino di dado di carne BIO Bauer per 8 minuti.",
             "Aggiungere le lenticchie lessate sciacquate e gli spinaci BIO Barduca, cuocendo altri 5 minuti fino a ottenere una zuppa calda.",
             "Servire nei piatti con l'olio EVO a crudo, il Grana Padano grattugiato e le fette di pane morbido integrale BIO tostato."
           ],
@@ -1223,34 +1218,34 @@
         "spuntino_pomeriggio": {
           "id": "giovedi-spuntino_pomeriggio",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Mela Opal Cortilia con schiacciatine Bernardelli e pistacchi tostati",
+          "title": "Mela rossa con schiacciatine Bernardelli e pistacchi tostati",
           "category": "Spuntino",
-          "kcal": 333,
+          "kcal": 283,
           "macros": {
-            "proteins_g": 7,
-            "carbs_g": 45,
-            "fats_g": 14
+            "proteins_g": 5,
+            "carbs_g": 41,
+            "fats_g": 11
           },
           "ingredients": [
             {
-              "name": "Bio Fruit Service Mele Opal",
+              "name": "Mele rosse",
               "qty": "180 g",
               "category": "frigorifero"
             },
             {
               "name": "Bernardelli Schiacciatine con strutto",
-              "qty": "35 g",
+              "qty": "30 g",
               "category": "dispensa"
             },
             {
               "name": "Mocerino Pistacchi in guscio tostati",
-              "qty": "15 g",
+              "qty": "10 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Lavare la mela Opal e tagliarla a spicchi.",
-            "Accompagnare con le schiacciatine Bernardelli e 15 g di pistacchi sgusciati."
+            "Lavare accuratamente la mela rossa con bicarbonato e tagliarla a spicchi.",
+            "Accompagnare con le schiacciatine Bernardelli e 10 g di pistacchi sgusciati."
           ],
           "image_url": "/recipes/giovedi_spuntino_pomeriggio.webp"
         },
@@ -1258,12 +1253,12 @@
           "id": "giovedi-cena",
           "meal_type": "cena",
           "title": "Spaghetti di Gragnano Liguori con vongole e gamberi sfumati al vino bianco e cavolfiore IGP",
-          "category": "Cena",
-          "kcal": 731,
+          "category": "Pesce Fresco",
+          "kcal": 634,
           "macros": {
-            "proteins_g": 75,
-            "carbs_g": 72,
-            "fats_g": 14
+            "proteins_g": 57,
+            "carbs_g": 67,
+            "fats_g": 13
           },
           "ingredients": [
             {
@@ -1273,7 +1268,7 @@
             },
             {
               "name": "New Food Vongole surgelate con guscio",
-              "qty": "350 g",
+              "qty": "200 g",
               "category": "freezer"
             },
             {
@@ -1312,12 +1307,12 @@
         "dopocena": {
           "id": "giovedi-dopocena",
           "meal_type": "dopocena",
-          "title": "Latte parzialmente scremato caldo con savoiardi",
+          "title": "Latte parzialmente scremato caldo con amaretti classici",
           "category": "Dopocena",
-          "kcal": 145,
+          "kcal": 156,
           "macros": {
             "proteins_g": 7,
-            "carbs_g": 22,
+            "carbs_g": 23,
             "fats_g": 4
           },
           "ingredients": [
@@ -1327,13 +1322,13 @@
               "category": "frigorifero"
             },
             {
-              "name": "Savoiardi",
+              "name": "Sondey Amaretti classici",
               "qty": "20 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Scaldare 150 ml di latte parzialmente scremato e gustarlo con due savoiardi."
+            "Scaldare 150 ml di latte parzialmente scremato e gustarlo con gli amaretti classici Sondey."
           ],
           "image_url": "/recipes/giovedi_dopocena.webp"
         }
@@ -1344,10 +1339,10 @@
       "day_name": "Venerdì",
       "date": "2026-12-18",
       "daily_macros": {
-        "kcal": 2170,
-        "proteins_g": 113,
-        "carbs_g": 248,
-        "fats_g": 77
+        "kcal": 2064,
+        "proteins_g": 109,
+        "carbs_g": 251,
+        "fats_g": 63
       },
       "meals": {
         "colazione": {
@@ -1355,11 +1350,11 @@
           "meal_type": "colazione",
           "title": "Porridge di avena con latte, cioccolato fondente 53%, crema di arachidi e chia",
           "category": "Colazione",
-          "kcal": 504,
+          "kcal": 459,
           "macros": {
-            "proteins_g": 21,
-            "carbs_g": 56,
-            "fats_g": 21
+            "proteins_g": 20,
+            "carbs_g": 50,
+            "fats_g": 19
           },
           "ingredients": [
             {
@@ -1369,12 +1364,12 @@
             },
             {
               "name": "Esselunga Equilibrio Fiocchi di Avena",
-              "qty": "55 g",
+              "qty": "50 g",
               "category": "dispensa"
             },
             {
               "name": "Esselunga Cioccolato Fondente Extra 53%",
-              "qty": "15 g",
+              "qty": "10 g",
               "category": "dispensa"
             },
             {
@@ -1397,18 +1392,18 @@
         "pranzo": {
           "id": "venerdi-pranzo",
           "meal_type": "pranzo",
-          "title": "Fettuccine Divella con conserva artigianale, mozzarella di bufala fusa, Grana e verza BIO",
-          "category": "Pranzo",
-          "kcal": 756,
+          "title": "Fettuccine Divella alla passata dell'Emilia con mozzarella di bufala fusa e verza BIO",
+          "category": "Formaggi",
+          "kcal": 650,
           "macros": {
-            "proteins_g": 34,
+            "proteins_g": 28,
             "carbs_g": 64,
-            "fats_g": 40
+            "fats_g": 30
           },
           "ingredients": [
             {
               "name": "Divella Fettuccine n°90",
-              "qty": "70 g",
+              "qty": "65 g",
               "category": "dispensa"
             },
             {
@@ -1417,14 +1412,9 @@
               "category": "frigorifero"
             },
             {
-              "name": "Grana Padano DOP",
-              "qty": "20 g",
-              "category": "frigorifero"
-            },
-            {
-              "name": "Conserva artigianale pomodoro e peperoni",
-              "qty": "80 g",
-              "category": "frigorifero"
+              "name": "Le conserve della nonna Passata di pomodoro dell'Emilia Romagna",
+              "qty": "120 g",
+              "category": "dispensa"
             },
             {
               "name": "Barduca Verza tagliata BIO",
@@ -1433,13 +1423,13 @@
             },
             {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-              "qty": "5 g",
+              "qty": "4 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
             "Cuocere la verza tagliata BIO Barduca in padella con l'olio EVO e poca acqua per 10 minuti.",
-            "Lessare le fettuccine Divella rimaste, scolarle in padella con la conserva artigianale calda, aggiungere la mozzarella di bufala La Maremmana a cubetti mescolando a fuoco dolce finché ben fusa e filante (importante in gravidanza), quindi completare con il Grana Padano.",
+            "Lessare le fettuccine Divella rimaste, scolarle in padella con la passata di pomodoro Le conserve della nonna calda, aggiungere la mozzarella di bufala La Maremmana a cubetti mescolando a fuoco dolce finché ben fusa e filante (importante per pastorizzazione in gravidanza).",
             "Servire accompagnando con la verza saltata."
           ],
           "image_url": "/recipes/venerdi_pranzo.webp"
@@ -1449,16 +1439,16 @@
           "meal_type": "spuntino_pomeriggio",
           "title": "Yogurt greco 0% con arancia Navelina e biscotti integrali",
           "category": "Spuntino",
-          "kcal": 235,
+          "kcal": 252,
           "macros": {
-            "proteins_g": 13,
-            "carbs_g": 34,
+            "proteins_g": 16,
+            "carbs_g": 35,
             "fats_g": 5
           },
           "ingredients": [
             {
               "name": "Esselunga Yogurt greco 0% grassi bianco",
-              "qty": "100 g",
+              "qty": "130 g",
               "category": "frigorifero"
             },
             {
@@ -1473,25 +1463,25 @@
             }
           ],
           "recipe_steps": [
-            "Sbucciare un'arancia Navelina e gustarla a spicchi insieme allo yogurt greco 0% e a due biscotti integrali."
+            "Lavare bene e sbucciare un'arancia Navelina, poi gustarla a spicchi insieme allo yogurt greco 0% e ai biscotti integrali."
           ],
           "image_url": "/recipes/venerdi_spuntino_pomeriggio.webp"
         },
         "cena": {
           "id": "venerdi-cena",
           "meal_type": "cena",
-          "title": "Filetto di pollo alla paprika dolce con riso Arborio e carote BIO al cumino",
-          "category": "Cena",
-          "kcal": 597,
+          "title": "Filetto di pollo alla paprika dolce con riso Arborio, carote BIO al cumino e finocchi",
+          "category": "Carne Bianca",
+          "kcal": 615,
           "macros": {
             "proteins_g": 44,
-            "carbs_g": 76,
-            "fats_g": 11
+            "carbs_g": 82,
+            "fats_g": 9
           },
           "ingredients": [
             {
               "name": "Esselunga Naturama filetto di pollo a fette senza antibiotici",
-              "qty": "160 g",
+              "qty": "150 g",
               "category": "frigorifero"
             },
             {
@@ -1505,8 +1495,13 @@
               "category": "frigorifero"
             },
             {
+              "name": "Finocchi",
+              "qty": "150 g",
+              "category": "frigorifero"
+            },
+            {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-              "qty": "8 g",
+              "qty": "6 g",
               "category": "dispensa"
             },
             {
@@ -1518,35 +1513,35 @@
           "recipe_steps": [
             "Lessare il riso Arborio in acqua leggermente salata per 15 minuti e scolarlo.",
             "In una padella saltare le carote BIO tagliate a rondelle con metà dell'olio EVO, i semi di cumino o finocchio e un goccio d'acqua per 10 minuti fino a renderle tenere.",
-            "Cuocere le fette di pollo in padella con l'olio rimasto e la paprika dolce finché risultano perfettamente cotte al cuore, poi servire con il riso e le carote."
+            "Cuocere le fette di pollo in padella con l'olio rimasto e la paprika dolce finché risultano perfettamente cotte al cuore, poi servire con il riso, le carote e i finocchi freschi lavati con bicarbonato."
           ],
           "image_url": "/recipes/venerdi_cena.webp"
         },
         "dopocena": {
           "id": "venerdi-dopocena",
           "meal_type": "dopocena",
-          "title": "Mela Opal Cortilia e tisana rilassante",
+          "title": "Mela rossa e tisana rilassante",
           "category": "Dopocena",
-          "kcal": 78,
+          "kcal": 88,
           "macros": {
             "proteins_g": 1,
-            "carbs_g": 18,
+            "carbs_g": 20,
             "fats_g": 0
           },
           "ingredients": [
             {
-              "name": "Bio Fruit Service Mele Opal",
-              "qty": "150 g",
+              "name": "Mele rosse",
+              "qty": "170 g",
               "category": "frigorifero"
             },
             {
               "name": "Tisana Bonomelli",
-              "qty": "1 bustina",
+              "qty": "1 bustina (2 g)",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Lavare e mangiare una mela Opal fresca accompagnandola con una tazza di tisana calda."
+            "Lavare accuratamente con bicarbonato e mangiare una mela rossa fresca accompagnandola con una tazza di tisana calda."
           ],
           "image_url": "/recipes/venerdi_dopocena.webp"
         }
