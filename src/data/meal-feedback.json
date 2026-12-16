@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16T12:14:16.252Z",
+  "last_updated": "2026-12-16T12:22:09.447Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -119,6 +119,9 @@
       "Kikkoman Salsa di Soia",
       "Semi di sesamo bianchi",
       "Carapelli Olio EVO Oro Verde 100% Italiano"
+    ],
+    "2026-12-16::mercoledi-pranzo": [
+      "Garofalo Passata di Pomodoro Potere al Pomodoro"
     ]
   },
   "disliked_combinations": [
