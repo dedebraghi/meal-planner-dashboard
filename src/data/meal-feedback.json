@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16T12:22:54.860Z",
+  "last_updated": "2026-12-16T12:29:19.158Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -123,7 +123,8 @@
     "2026-12-16::mercoledi-pranzo": [
       "Garofalo Passata di Pomodoro Potere al Pomodoro",
       "Esselunga Uova fresche medie",
-      "DailyBread Segale Pane Rustico"
+      "DailyBread Segale Pane Rustico",
+      "Finocchi"
     ]
   },
   "disliked_combinations": [
