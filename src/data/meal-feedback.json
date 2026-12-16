@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-16T12:29:19.158Z",
+  "last_updated": "2026-12-16T12:29:21.067Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -56,6 +56,13 @@
       "meal_type": "cena",
       "title": "Tofu BIO croccante alla soia e sesamo con noodles di riso Thai e spinaci BIO",
       "eaten_at": "2026-12-15T19:41:11.603Z"
+    },
+    "2026-12-16::mercoledi-pranzo": {
+      "meal_id": "mercoledi-pranzo",
+      "date": "2026-12-16",
+      "meal_type": "pranzo",
+      "title": "Uova in purgatorio ben cotte con passata Garofalo, pane di segale e finocchi",
+      "eaten_at": "2026-12-16T12:29:21.067Z"
     }
   },
   "consumed_ingredients": {
@@ -124,7 +131,8 @@
       "Garofalo Passata di Pomodoro Potere al Pomodoro",
       "Esselunga Uova fresche medie",
       "DailyBread Segale Pane Rustico",
-      "Finocchi"
+      "Finocchi",
+      "Carapelli Olio EVO Oro Verde 100% Italiano"
     ]
   },
   "disliked_combinations": [
