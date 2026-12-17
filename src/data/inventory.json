@@ -243,7 +243,18 @@
         {
           "name": "Tavernello Vino Bianco (brik)",
           "qty": "1 brick (~1 L, aperto/usato)",
-          "status": "disponibile"
+          "status": "disponibile",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "ml",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-17T12:20:02.387Z",
+            "effective_date": "2026-12-17"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-17T12:20:02.387Z"
         },
         {
           "name": "Campari Bitter",
