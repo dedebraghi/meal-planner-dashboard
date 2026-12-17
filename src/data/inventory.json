@@ -446,7 +446,18 @@
           "name": "Esselunga suino nodini (bistecche nel filetto)",
           "qty": "~465 g (2 pezzi, peso variabile scontrino 3,49 €)",
           "status": "disponibile",
-          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-17T12:24:58.705Z",
+            "effective_date": "2026-12-17"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-17T12:24:58.705Z"
         },
         {
           "name": "Esselunga Yogurt greco 0% grassi bianco",
