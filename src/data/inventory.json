@@ -264,7 +264,18 @@
         {
           "name": "Kikkoman Salsa di Soia",
           "qty": "~25-30% bottiglia dispenser",
-          "status": "in_esaurimento"
+          "status": "in_esaurimento",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "pct",
+            "status": "in_esaurimento",
+            "depleted": true,
+            "updated_at": "2026-12-17T12:20:07.044Z",
+            "effective_date": "2026-12-17"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-17T12:20:07.044Z"
         },
         {
           "name": "Syrian Gourmet Tahina (300 g)",
