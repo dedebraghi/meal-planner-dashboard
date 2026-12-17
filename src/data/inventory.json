@@ -306,8 +306,18 @@
         {
           "name": "Barduca Spinaci BIO PL",
           "qty": "800 g (2 × 400 g)",
-          "status": "disponibile",
-          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
+          "status": "da_smaltire",
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12",
+          "manual_override": {
+            "qty_text": "400",
+            "qty_value": null,
+            "qty_unit": null,
+            "status": "da_smaltire",
+            "depleted": false,
+            "updated_at": "2026-12-17T12:20:51.532Z",
+            "effective_date": "2026-12-17"
+          },
+          "depleted": false
         },
         {
           "name": "Barduca Verza tagliata BIO",
