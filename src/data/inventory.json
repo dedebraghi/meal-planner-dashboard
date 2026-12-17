@@ -359,7 +359,18 @@
           "name": "Mediterranea Tofu al naturale BIO PL",
           "qty": "400 g (2 conf)",
           "status": "disponibile",
-          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-17T12:23:20.450Z",
+            "effective_date": "2026-12-17"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-17T12:23:20.450Z"
         },
         {
           "name": "le Naturelle 6 uova allevamento all'aperto vitamina D",
