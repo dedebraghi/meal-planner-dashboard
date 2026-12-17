@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-17T12:12:30.455Z",
+  "last_updated": "2026-12-17T12:12:32.328Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -164,7 +164,8 @@
     "2026-12-17::giovedi-pranzo": [
       "Esselunga Lenticchie lessate",
       "Barduca Spinaci BIO PL",
-      "Il Viaggiator Goloso Pane Morbido Integrale BIO"
+      "Il Viaggiator Goloso Pane Morbido Integrale BIO",
+      "Very Bio Carote BIO PL"
     ]
   },
   "disliked_combinations": [
