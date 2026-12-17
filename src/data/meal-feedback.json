@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-17T12:07:42.034Z",
+  "last_updated": "2026-12-17T12:07:43.476Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -162,7 +162,8 @@
       "Esselunga 100% Arachidi Crema di arachidi tostate"
     ],
     "2026-12-17::giovedi-pranzo": [
-      "Esselunga Lenticchie lessate"
+      "Esselunga Lenticchie lessate",
+      "Barduca Spinaci BIO PL"
     ]
   },
   "disliked_combinations": [
