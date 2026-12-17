@@ -106,15 +106,16 @@
           "status": "in_esaurimento",
           "notes": "Scadenza 16/12/2026",
           "manual_override": {
-            "qty_text": "4 uova (confezione integra)",
-            "qty_value": 4,
+            "qty_text": "Finito",
+            "qty_value": 0,
             "qty_unit": "pz",
-            "status": "disponibile",
-            "depleted": false,
-            "updated_at": "2026-12-10T16:07:55.983Z",
-            "effective_date": "2026-12-10"
+            "status": "in_esaurimento",
+            "depleted": true,
+            "updated_at": "2026-12-17T12:19:02.254Z",
+            "effective_date": "2026-12-17"
           },
-          "depleted": false
+          "depleted": true,
+          "depleted_at": "2026-12-17T12:19:02.254Z"
         },
         {
           "name": "Esselunga Latte UHT parzialmente scremato",
