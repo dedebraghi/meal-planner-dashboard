@@ -49,7 +49,18 @@
           "name": "Garofalo Passata di Pomodoro Potere al Pomodoro",
           "qty": "~100-175 g (bottiglia da 700 g aperta, ~15-25%)",
           "status": "da_smaltire",
-          "notes": "Bottiglia aperta da finire a breve"
+          "notes": "Bottiglia aperta da finire a breve",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": true,
+            "updated_at": "2026-12-17T12:18:46.752Z",
+            "effective_date": "2026-12-17"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-17T12:18:46.752Z"
         },
         {
           "name": "Zespri Kiwi SunGold (polpa gialla)",
