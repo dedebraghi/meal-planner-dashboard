@@ -1039,7 +1039,17 @@
           "name": "DailyBread Segale Pane Rustico",
           "qty": "500 g",
           "status": "disponibile",
-          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)",
+          "manual_override": {
+            "qty_text": "315g",
+            "qty_value": 315,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": false,
+            "updated_at": "2026-12-18T07:55:27.811Z",
+            "effective_date": "2026-12-18"
+          },
+          "depleted": false
         },
         {
           "name": "Esselunga Pane morbido ai 6 cereali",
