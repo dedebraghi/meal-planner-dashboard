@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-18T08:01:45.524Z",
+  "last_updated": "2026-12-18T08:01:46.779Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -175,9 +175,6 @@
       "Il Viaggiator Goloso Pane Morbido Integrale BIO",
       "Grana Padano DOP",
       "Carapelli Olio EVO Oro Verde 100% Italiano"
-    ],
-    "2026-12-18::venerdi-pranzo": [
-      "Conserva artigianale pomodoro e peperoni"
     ]
   },
   "disliked_combinations": [
