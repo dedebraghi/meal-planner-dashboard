@@ -489,7 +489,18 @@
           "name": "Mini Babybel Rosso Formaggio",
           "qty": "100 g (5 × 20 g)",
           "status": "disponibile",
-          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": true,
+            "updated_at": "2026-12-18T07:52:02.731Z",
+            "effective_date": "2026-12-18"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-18T07:52:02.731Z"
         },
         {
           "name": "AR Alimentari Veli di Formaggio Asiago Riserva",
