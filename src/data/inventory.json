@@ -323,7 +323,17 @@
           "name": "Barduca Verza tagliata BIO",
           "qty": "600 g (2 × 300 g)",
           "status": "disponibile",
-          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12"
+          "notes": "Consegnato Cortilia #2612C000030178 lun 14/12",
+          "manual_override": {
+            "qty_text": "200",
+            "qty_value": null,
+            "qty_unit": null,
+            "status": "disponibile",
+            "depleted": false,
+            "updated_at": "2026-12-18T07:50:50.468Z",
+            "effective_date": "2026-12-18"
+          },
+          "depleted": false
         },
         {
           "name": "Bio Fruit Service Mele Opal",
