@@ -953,13 +953,13 @@
           "qty": "4 × 1 L",
           "status": "disponibile",
           "manual_override": {
-            "qty_text": "2 × 1 L",
-            "qty_value": 2000,
+            "qty_text": "1 L",
+            "qty_value": 1000,
             "qty_unit": "ml",
             "status": "disponibile",
             "depleted": false,
-            "updated_at": "2026-12-13T21:54:50.506Z",
-            "effective_date": "2026-12-13"
+            "updated_at": "2026-12-18T07:54:30.541Z",
+            "effective_date": "2026-12-18"
           },
           "depleted": false
         },
