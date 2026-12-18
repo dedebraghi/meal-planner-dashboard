@@ -604,7 +604,18 @@
           "name": "Nestlé Cheerios / Cereali integrali ad anelli",
           "qty": "~20-35 g (~5-10% rimasto)",
           "status": "in_esaurimento",
-          "notes": "Consumati a colazione il 05/12"
+          "notes": "Consumati a colazione il 05/12",
+          "manual_override": {
+            "qty_text": "Finito",
+            "qty_value": 0,
+            "qty_unit": "g",
+            "status": "in_esaurimento",
+            "depleted": true,
+            "updated_at": "2026-12-18T07:52:55.665Z",
+            "effective_date": "2026-12-18"
+          },
+          "depleted": true,
+          "depleted_at": "2026-12-18T07:52:55.665Z"
         },
         {
           "name": "Mocerino Pistacchi in guscio tostati",
