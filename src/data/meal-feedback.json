@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-18T12:23:06.716Z",
+  "last_updated": "2026-12-18T12:23:17.575Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -84,6 +84,13 @@
       "meal_type": "pranzo",
       "title": "Zuppa calda di lenticchie lessate con spinaci BIO, carote BIO, Grana e pane integrale",
       "eaten_at": "2026-12-17T12:18:19.711Z"
+    },
+    "2026-12-18::venerdi-pranzo": {
+      "meal_id": "venerdi-pranzo",
+      "date": "2026-12-18",
+      "meal_type": "pranzo",
+      "title": "Fettuccine Divella alla passata dell'Emilia e conserva artigianale con mozzarella di bufala fusa e verza BIO",
+      "eaten_at": "2026-12-18T12:23:17.575Z"
     }
   },
   "consumed_ingredients": {
@@ -177,10 +184,12 @@
       "Carapelli Olio EVO Oro Verde 100% Italiano"
     ],
     "2026-12-18::venerdi-pranzo": [
-      "Conserva artigianale pomodoro e peperoni",
       "Divella Fettuccine n°90",
+      "La Maremmana Mozzarella di bufala",
+      "Conserva artigianale pomodoro e peperoni",
       "Le conserve della nonna Passata di pomodoro dell'Emilia Romagna",
-      "Barduca Verza tagliata BIO"
+      "Barduca Verza tagliata BIO",
+      "Carapelli Olio EVO Oro Verde 100% Italiano"
     ]
   },
   "disliked_combinations": [
