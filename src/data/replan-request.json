@@ -1,11 +1,8 @@
 {
-  "id": "replan-1797423356868",
-  "status": "completed",
-  "requested_at": "2026-12-16T12:15:56.868Z",
-  "from_date": "2026-12-16",
+  "id": "replan-1797580560122",
+  "status": "pending",
+  "requested_at": "2026-12-18T07:56:00.122Z",
+  "from_date": "2026-12-18",
   "week_id": "2026-W50",
-  "only_pantry": true,
-  "started_at": "2026-12-16T12:16:02Z",
-  "completed_at": "2026-12-16T12:21:06Z",
-  "summary": "Rigenerati i pasti `2026-12-16`–`2026-12-18` in [current-week.json](file:///C:/Users/david/Desktop/Progetti/meal-planner-dashboard/src/data/current-week.json) (lasciando intatti `2026-12-12`–`2026-12-15`, `eaten_meals` e `cart_summary`): rimossi gli ingredienti finiti o insuffici"
+  "only_pantry": true
 }
