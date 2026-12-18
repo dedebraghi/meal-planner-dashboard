@@ -134,13 +134,13 @@
           "status": "da_smaltire",
           "notes": "Etichetta manoscritta 'pomo... peper...'",
           "manual_override": {
-            "qty_text": "~38%",
-            "qty_value": 38,
-            "qty_unit": "pct",
+            "qty_text": "20g",
+            "qty_value": 20,
+            "qty_unit": "g",
             "status": "da_smaltire",
             "depleted": false,
-            "updated_at": "2026-12-13T21:01:09.991Z",
-            "effective_date": "2026-12-13"
+            "updated_at": "2026-12-18T07:50:06.187Z",
+            "effective_date": "2026-12-18"
           },
           "depleted": false
         },
