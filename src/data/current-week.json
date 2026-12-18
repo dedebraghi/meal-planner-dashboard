@@ -1339,10 +1339,10 @@
       "day_name": "Venerdì",
       "date": "2026-12-18",
       "daily_macros": {
-        "kcal": 2064,
-        "proteins_g": 109,
-        "carbs_g": 251,
-        "fats_g": 63
+        "kcal": 2063,
+        "proteins_g": 113,
+        "carbs_g": 247,
+        "fats_g": 64
       },
       "meals": {
         "colazione": {
@@ -1350,11 +1350,11 @@
           "meal_type": "colazione",
           "title": "Porridge di avena con latte, cioccolato fondente 53%, crema di arachidi e chia",
           "category": "Colazione",
-          "kcal": 459,
+          "kcal": 469,
           "macros": {
             "proteins_g": 20,
-            "carbs_g": 50,
-            "fats_g": 19
+            "carbs_g": 51,
+            "fats_g": 20
           },
           "ingredients": [
             {
@@ -1379,7 +1379,7 @@
             },
             {
               "name": "Semi di chia",
-              "qty": "10 g",
+              "qty": "12 g",
               "category": "dispensa"
             }
           ],
@@ -1392,13 +1392,13 @@
         "pranzo": {
           "id": "venerdi-pranzo",
           "meal_type": "pranzo",
-          "title": "Fettuccine Divella alla passata dell'Emilia con mozzarella di bufala fusa e verza BIO",
+          "title": "Fettuccine Divella alla passata dell'Emilia e conserva artigianale con mozzarella di bufala fusa e verza BIO",
           "category": "Formaggi",
-          "kcal": 650,
+          "kcal": 654,
           "macros": {
             "proteins_g": 28,
             "carbs_g": 64,
-            "fats_g": 30
+            "fats_g": 31
           },
           "ingredients": [
             {
@@ -1412,8 +1412,13 @@
               "category": "frigorifero"
             },
             {
+              "name": "Conserva artigianale pomodoro e peperoni",
+              "qty": "20 g",
+              "category": "frigorifero"
+            },
+            {
               "name": "Le conserve della nonna Passata di pomodoro dell'Emilia Romagna",
-              "qty": "120 g",
+              "qty": "100 g",
               "category": "dispensa"
             },
             {
@@ -1429,21 +1434,21 @@
           ],
           "recipe_steps": [
             "Cuocere la verza tagliata BIO Barduca in padella con l'olio EVO e poca acqua per 10 minuti.",
-            "Lessare le fettuccine Divella rimaste, scolarle in padella con la passata di pomodoro Le conserve della nonna calda, aggiungere la mozzarella di bufala La Maremmana a cubetti mescolando a fuoco dolce finché ben fusa e filante (importante per pastorizzazione in gravidanza).",
-            "Servire accompagnando con la verza saltata."
+            "Scaldare in padella la passata di pomodoro Le conserve della nonna insieme agli ultimi 20 g di conserva artigianale pomodoro e peperoni per 5 minuti.",
+            "Lessare le fettuccine Divella rimaste, scolarle nella padella con il sugo caldo, aggiungere la mozzarella di bufala La Maremmana a cubetti mescolando a fuoco dolce finché ben fusa e filante (importante per pastorizzazione in gravidanza) e servire con la verza saltata."
           ],
           "image_url": "/recipes/venerdi_pranzo.webp"
         },
         "spuntino_pomeriggio": {
           "id": "venerdi-spuntino_pomeriggio",
           "meal_type": "spuntino_pomeriggio",
-          "title": "Yogurt greco 0% con arancia Navelina e biscotti integrali",
+          "title": "Yogurt greco 0% con arancia Navelina e amaretti classici Sondey",
           "category": "Spuntino",
-          "kcal": 252,
+          "kcal": 218,
           "macros": {
             "proteins_g": 16,
-            "carbs_g": 35,
-            "fats_g": 5
+            "carbs_g": 34,
+            "fats_g": 2
           },
           "ingredients": [
             {
@@ -1457,26 +1462,26 @@
               "category": "frigorifero"
             },
             {
-              "name": "Biscotti integrali con gocce di cioccolato",
-              "qty": "25 g",
+              "name": "Sondey Amaretti classici",
+              "qty": "20 g",
               "category": "dispensa"
             }
           ],
           "recipe_steps": [
-            "Lavare bene e sbucciare un'arancia Navelina, poi gustarla a spicchi insieme allo yogurt greco 0% e ai biscotti integrali."
+            "Lavare accuratamente con bicarbonato e sbucciare un'arancia Navelina, poi gustarla a spicchi insieme allo yogurt greco 0% e agli amaretti classici Sondey."
           ],
           "image_url": "/recipes/venerdi_spuntino_pomeriggio.webp"
         },
         "cena": {
           "id": "venerdi-cena",
           "meal_type": "cena",
-          "title": "Filetto di pollo alla paprika dolce con riso Arborio, carote BIO al cumino e finocchi",
+          "title": "Filetto di pollo alla paprika dolce con riso Arborio, spinaci BIO e finocchi",
           "category": "Carne Bianca",
-          "kcal": 615,
+          "kcal": 604,
           "macros": {
-            "proteins_g": 44,
-            "carbs_g": 82,
-            "fats_g": 9
+            "proteins_g": 48,
+            "carbs_g": 71,
+            "fats_g": 11
           },
           "ingredients": [
             {
@@ -1490,18 +1495,18 @@
               "category": "dispensa"
             },
             {
-              "name": "Very Bio Carote BIO PL",
+              "name": "Barduca Spinaci BIO PL",
               "qty": "200 g",
               "category": "frigorifero"
             },
             {
               "name": "Finocchi",
-              "qty": "150 g",
+              "qty": "200 g",
               "category": "frigorifero"
             },
             {
               "name": "Carapelli Olio EVO Oro Verde 100% Italiano",
-              "qty": "6 g",
+              "qty": "7 g",
               "category": "dispensa"
             },
             {
@@ -1512,26 +1517,31 @@
           ],
           "recipe_steps": [
             "Lessare il riso Arborio in acqua leggermente salata per 15 minuti e scolarlo.",
-            "In una padella saltare le carote BIO tagliate a rondelle con metà dell'olio EVO, i semi di cumino o finocchio e un goccio d'acqua per 10 minuti fino a renderle tenere.",
-            "Cuocere le fette di pollo in padella con l'olio rimasto e la paprika dolce finché risultano perfettamente cotte al cuore, poi servire con il riso, le carote e i finocchi freschi lavati con bicarbonato."
+            "In una padella far appassire gli spinaci BIO Barduca ben lavati con metà dell'olio EVO e un pizzico di semi di finocchio o cumino per 4-5 minuti.",
+            "Cuocere le fette di pollo in padella con l'olio rimasto e la paprika dolce finché risultano perfettamente cotte al cuore, poi servire con il riso, gli spinaci e i finocchi freschi lavati accuratamente con bicarbonato."
           ],
           "image_url": "/recipes/venerdi_cena.webp"
         },
         "dopocena": {
           "id": "venerdi-dopocena",
           "meal_type": "dopocena",
-          "title": "Mela rossa e tisana rilassante",
+          "title": "Kiwi SunGold, mela rossa e tisana rilassante",
           "category": "Dopocena",
-          "kcal": 88,
+          "kcal": 118,
           "macros": {
             "proteins_g": 1,
-            "carbs_g": 20,
+            "carbs_g": 27,
             "fats_g": 0
           },
           "ingredients": [
             {
+              "name": "Zespri Kiwi SunGold",
+              "qty": "80 g",
+              "category": "frigorifero"
+            },
+            {
               "name": "Mele rosse",
-              "qty": "170 g",
+              "qty": "130 g",
               "category": "frigorifero"
             },
             {
@@ -1541,7 +1551,7 @@
             }
           ],
           "recipe_steps": [
-            "Lavare accuratamente con bicarbonato e mangiare una mela rossa fresca accompagnandola con una tazza di tisana calda."
+            "Lavare accuratamente con bicarbonato il Kiwi SunGold rimasto e la mela rossa, sbucciare il kiwi e tagliare la mela a spicchi, accompagnando con una tazza di tisana calda."
           ],
           "image_url": "/recipes/venerdi_dopocena.webp"
         }

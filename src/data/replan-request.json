@@ -1,9 +1,11 @@
 {
   "id": "replan-1797580560122",
-  "status": "running",
+  "status": "completed",
   "requested_at": "2026-12-18T07:56:00.122Z",
   "from_date": "2026-12-18",
   "week_id": "2026-W50",
   "only_pantry": true,
-  "started_at": "2026-12-18T07:56:24Z"
+  "started_at": "2026-12-18T07:56:24Z",
+  "completed_at": "2026-12-18T07:59:55Z",
+  "summary": "Rigenerato esclusivamente il menù di venerdì `2026-12-18` in [current-week.json](file:///C:/Users/david/Desktop/Progetti/meal-planner-dashboard/src/data/current-week.json#L1337-L1557) a `2063 kcal` (`113g P`, `247g C`, `64g G`, `~41g fibra`) dando priorità ai `da_smaltire` residu"
 }
