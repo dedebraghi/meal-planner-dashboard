@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-18T12:23:03.254Z",
+  "last_updated": "2026-12-18T12:23:04.632Z",
   "eaten_meals": {
     "2026-12-12::sabato-colazione": {
       "meal_id": "sabato-colazione",
@@ -178,7 +178,8 @@
     ],
     "2026-12-18::venerdi-pranzo": [
       "Conserva artigianale pomodoro e peperoni",
-      "Divella Fettuccine n°90"
+      "Divella Fettuccine n°90",
+      "Le conserve della nonna Passata di pomodoro dell'Emilia Romagna"
     ]
   },
   "disliked_combinations": [
