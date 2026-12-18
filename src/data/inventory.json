@@ -421,7 +421,17 @@
           "name": "Esselunga arance Navelina confezionate",
           "qty": "3 kg",
           "status": "disponibile",
-          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
+          "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)",
+          "manual_override": {
+            "qty_text": "1kg",
+            "qty_value": 1000,
+            "qty_unit": "g",
+            "status": "disponibile",
+            "depleted": false,
+            "updated_at": "2026-12-18T07:51:35.141Z",
+            "effective_date": "2026-12-18"
+          },
+          "depleted": false
         },
         {
           "name": "Finocchi",
