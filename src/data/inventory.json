@@ -987,7 +987,17 @@
         {
           "name": "Preparato per cioccolata calda Lidl",
           "qty": "1 confezione",
-          "status": "disponibile"
+          "status": "disponibile",
+          "manual_override": {
+            "qty_text": "1 bustina",
+            "qty_value": null,
+            "qty_unit": null,
+            "status": "disponibile",
+            "depleted": false,
+            "updated_at": "2026-12-18T07:54:46.547Z",
+            "effective_date": "2026-12-18"
+          },
+          "depleted": false
         },
         {
           "name": "Bauer Dado per brodo di carne BIO",
