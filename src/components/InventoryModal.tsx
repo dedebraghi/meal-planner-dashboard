@@ -16,10 +16,11 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { HouseholdInventoryData, InventoryStatus } from "@/types/meal-plan";
+import { HouseholdInventoryData, InventoryQtyUnit, InventoryStatus } from "@/types/meal-plan";
 import {
   formatQuantityLabel,
   parseQuantity,
+  parseQuantityWithFallbackUnit,
   ReconciledInventoryItem,
   ReconciledPantryResult,
 } from "@/lib/pantry-reconciler";
@@ -94,8 +95,11 @@ function formatDateIt(iso: string): string {
   return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
-function computeHalfQtyText(currentQtyText: string): string {
-  const parsed = parseQuantity(currentQtyText);
+function computeHalfQtyText(
+  currentQtyText: string,
+  fallbackUnit?: InventoryQtyUnit | null
+): string {
+  const parsed = parseQuantityWithFallbackUnit(currentQtyText, fallbackUnit);
   if (!parsed) {
     return currentQtyText.includes("50%") ? "~25%" : "~50%";
   }
@@ -591,7 +595,14 @@ export function InventoryModal({
                                   <button
                                     type="button"
                                     onClick={() =>
-                                      setEditQty(computeHalfQtyText(editQty))
+                                      setEditQty(
+                                        computeHalfQtyText(
+                                          editQty,
+                                          rec.effectiveQtyUnit ??
+                                            parseQuantity(rec.item.qty)?.unit ??
+                                            null
+                                        )
+                                      )
                                     }
                                     className="shrink-0 rounded border border-[#E7E5E4] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:bg-stone-100"
                                     title="Dimezza quantità attuale"

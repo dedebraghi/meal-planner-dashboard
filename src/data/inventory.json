@@ -8,6 +8,26 @@
       "label": "Frigorifero",
       "items": [
         {
+          "id": "manual-avanzo-zuppa-lenticchie-2026-12-18",
+          "name": "Avanzo zuppa di lenticchie, spinaci BIO e carote BIO (giovedì pranzo)",
+          "qty": "1 porzione (~350 g)",
+          "status": "da_smaltire",
+          "notes": "Avanzo del pranzo di giovedì 17/12 (lenticchie, spinaci BIO, carote BIO)",
+          "qty_value": 350,
+          "qty_unit": "g",
+          "depleted": false,
+          "added_manually": true,
+          "manual_override": {
+            "qty_text": "1 porzione (~350 g)",
+            "qty_value": 350,
+            "qty_unit": "g",
+            "status": "da_smaltire",
+            "depleted": false,
+            "updated_at": "2026-12-18T08:10:00.000Z",
+            "effective_date": "2026-12-18"
+          }
+        },
+        {
           "name": "Grana Padano / Parmigiano Reggiano DOP",
           "qty": "~450-550 g (2 pezzi: ~200 g in busta + ~300 g in pellicola)",
           "status": "disponibile"
@@ -309,9 +329,9 @@
           "status": "da_smaltire",
           "notes": "Consegnato Cortilia #2612C000030178 lun 14/12",
           "manual_override": {
-            "qty_text": "400",
-            "qty_value": null,
-            "qty_unit": null,
+            "qty_text": "400 g",
+            "qty_value": 400,
+            "qty_unit": "g",
             "status": "da_smaltire",
             "depleted": false,
             "updated_at": "2026-12-17T12:20:51.532Z",
@@ -325,9 +345,9 @@
           "status": "disponibile",
           "notes": "Consegnato Cortilia #2612C000030178 lun 14/12",
           "manual_override": {
-            "qty_text": "200",
-            "qty_value": null,
-            "qty_unit": null,
+            "qty_text": "200 g",
+            "qty_value": 200,
+            "qty_unit": "g",
             "status": "disponibile",
             "depleted": false,
             "updated_at": "2026-12-18T07:50:50.468Z",

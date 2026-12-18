@@ -182,8 +182,13 @@ const TRIVIAL_CONDIMENTS = new Set([
   "acqua",
   "sale",
   "sale iodato",
+  "sale iodato grosso",
   "pepe",
+  "pepe verde",
+  "pepe nero",
+  "peperoncino",
   "spezie",
+  "erbe aromatiche",
   "q b",
   "succo di limone",
   "limone",
@@ -194,6 +199,13 @@ const TRIVIAL_CONDIMENTS = new Set([
   "aglio",
   "cannella",
   "curcuma",
+  "curry",
+  "paprika",
+  "paprika dolce",
+  "cumino",
+  "semi di finocchio",
+  "noce moscata",
+  "noci moscate",
   "zenzero",
   "aceto",
   "aceto balsamico",
@@ -201,6 +213,16 @@ const TRIVIAL_CONDIMENTS = new Set([
   "bicarbonato",
   "lievito",
 ]);
+
+function isTrivialSpiceOrCondiment(ingNorm: string): boolean {
+  if (!ingNorm) return true;
+  if (TRIVIAL_CONDIMENTS.has(ingNorm)) return true;
+  const parts = ingNorm
+    .split(/\s+(?:e|ed|o)\s+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  return parts.length > 1 && parts.every((p) => TRIVIAL_CONDIMENTS.has(p));
+}
 
 const BRAND_STOPWORDS = new Set([
   "esselunga",
@@ -410,104 +432,167 @@ function parseNumberIt(raw: string): number {
   return parseFloat(raw.replace(",", "."));
 }
 
+function splitTopLevelPlus(raw: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let current = "";
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (ch === "(") {
+      depth += 1;
+      current += ch;
+    } else if (ch === ")") {
+      depth = Math.max(0, depth - 1);
+      current += ch;
+    } else if (ch === "+" && depth === 0) {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+function toBaseUnit(
+  value: number,
+  unitRaw: string
+): { value: number; unit: "g" | "ml" } {
+  const u = unitRaw.toLowerCase();
+  if (u === "kg") return { value: value * 1000, unit: "g" };
+  if (u === "l") return { value: value * 1000, unit: "ml" };
+  return { value, unit: u === "ml" ? "ml" : "g" };
+}
+
+function parseMassOrVolumeExpr(
+  expr: string,
+  approxHint: boolean
+): ParsedQuantity | null {
+  const lower = expr.toLowerCase();
+  const approx = approxHint || lower.includes("~");
+
+  // 1. Range (including mixed units like "~500 g - 1 kg" or "~300-400 g")
+  const rangeMass = lower.match(
+    /(?:~)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)?\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/i
+  );
+  if (rangeMass) {
+    const rightUnit = rangeMass[4].toLowerCase();
+    const leftUnit = (rangeMass[2] || rightUnit).toLowerCase();
+    const lo = toBaseUnit(parseNumberIt(rangeMass[1]), leftUnit);
+    const hi = toBaseUnit(parseNumberIt(rangeMass[3]), rightUnit);
+    if (lo.unit === hi.unit) {
+      return {
+        value: Math.round((lo.value + hi.value) / 2),
+        unit: lo.unit,
+        approximate: true,
+      };
+    }
+  }
+
+  // 2. Multipack: "4 × 100 g" or "6 × 1 L"
+  const multiMatch = lower.match(
+    /(\d+)\s*[×x]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/i
+  );
+  if (multiMatch) {
+    const count = parseInt(multiMatch[1], 10);
+    const per = parseNumberIt(multiMatch[2]);
+    const base = toBaseUnit(count * per, multiMatch[3]);
+    return { value: Math.round(base.value), unit: base.unit, approximate: approx };
+  }
+
+  // 3. Single mass/volume: "400 g", "1,4 kg", "315g", "1 L"
+  const directMass = lower.match(/(?:~)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/i);
+  if (directMass) {
+    const base = toBaseUnit(parseNumberIt(directMass[1]), directMass[2]);
+    return { value: Math.round(base.value), unit: base.unit, approximate: approx };
+  }
+
+  return null;
+}
+
 function parseSingleMassOrVolume(fragment: string): ParsedQuantity | null {
   const approx = fragment.includes("~");
   const lower = fragment.toLowerCase();
+  const beforeParen = lower.split("(")[0];
+  const parenMatches = Array.from(lower.matchAll(/\(([^)]+)\)/g));
 
-  // Explicit parenthesized sgocciolato / total weight: "(168 g sgocciolato)" or "(416 g)" or "(1.2 kg)"
-  const parenMatches = Array.from(
-    lower.matchAll(/\(([^)]+)\)/g)
+  // 1. Explicit parenthesized sgocciolato / netto weight (only when beforeParen isn't already sgocciolato)
+  if (!beforeParen.includes("sgocciolato")) {
+    for (const m of parenMatches) {
+      const inside = m[1];
+      if (inside.includes("sgocciolato") || inside.includes("netto")) {
+        const parsedInside = parseMassOrVolumeExpr(inside, approx);
+        if (parsedInside) return parsedInside;
+      }
+    }
+  }
+
+  // 2. Leading mass/volume expression BEFORE parenthesis (prevents "400 g (4 × 100 g)" -> 100 g)
+  const leadingMass = parseMassOrVolumeExpr(beforeParen, approx);
+  if (leadingMass) {
+    return leadingMass;
+  }
+
+  // 3. Percentage applied to a stated container size: "vasetto da 500 g aperto, ~50-60%"
+  const pctMatch = lower.match(
+    /(?:~)?(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*%/
   );
+  const containerMatch = lower.match(
+    /(?:da|vaso|vasetto|bottiglia|busta|pacco|sacco|scatola|vaschetta)\s*(?:da\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/
+  );
+  if (pctMatch && containerMatch) {
+    const p1 = parseNumberIt(pctMatch[1]);
+    const p2 = pctMatch[2] ? parseNumberIt(pctMatch[2]) : p1;
+    const pct = (p1 + p2) / 2;
+    const base = toBaseUnit(parseNumberIt(containerMatch[1]), containerMatch[2]);
+    return {
+      value: Math.round((base.value * pct) / 100),
+      unit: base.unit,
+      approximate: true,
+    };
+  }
+
+  // 4. Parenthesized mass/range/multipack when beforeParen had no explicit mass/volume
+  // e.g. "1 busta integra (500 g)", "1 barattolo pieno (~350 g)", "1 aperta (~50-70 g)", "1 porzione (~350 g)"
   for (const m of parenMatches) {
     const inside = m[1];
     if (
       inside.includes("da ") ||
       inside.includes("aperta") ||
       inside.includes("aperto") ||
-      inside.includes("busta da") ||
-      inside.includes("vaschetta da") ||
-      inside.includes("bottiglia da") ||
-      inside.includes("vasetto da") ||
-      inside.includes("pacco ")
+      inside.includes("vaso ") ||
+      inside.includes("vasetto ") ||
+      inside.includes("bottiglia ") ||
+      inside.includes("busta ") ||
+      inside.includes("pacco ") ||
+      inside.includes("sacco ") ||
+      inside.includes("vaschetta ") ||
+      inside.includes("lattina ")
     ) {
       continue;
     }
-    const parenMass = inside.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/i);
-    if (parenMass) {
-      const n = parseNumberIt(parenMass[1]);
-      const u = parenMass[2].toLowerCase();
-      if (u === "kg") return { value: Math.round(n * 1000), unit: "g", approximate: approx };
-      if (u === "l") return { value: Math.round(n * 1000), unit: "ml", approximate: approx };
-      return { value: Math.round(n), unit: u === "ml" ? "ml" : "g", approximate: approx };
-    }
+    const parsedInside = parseMassOrVolumeExpr(inside, approx);
+    if (parsedInside) return parsedInside;
   }
 
-  // Leading range with unit: "~300-400 g", "350-450 g", "~50-70 g", "~600 ml"
-  const rangeMass = lower.match(/(?:~)?(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/);
-  if (rangeMass) {
-    const lo = parseNumberIt(rangeMass[1]);
-    const hi = parseNumberIt(rangeMass[2]);
-    const mid = (lo + hi) / 2;
-    const u = rangeMass[3];
-    if (u === "kg") return { value: Math.round(mid * 1000), unit: "g", approximate: true };
-    if (u === "l") return { value: Math.round(mid * 1000), unit: "ml", approximate: true };
-    return { value: Math.round(mid), unit: u === "ml" ? "ml" : "g", approximate: true };
-  }
-
-  // Multipack without parenthesized total: "2 × 500 g" or "6 × 1 L"
-  const multiMatch = lower.match(/(\d+)\s*[×x]\s*(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/);
-  if (multiMatch) {
-    const count = parseInt(multiMatch[1], 10);
-    const per = parseNumberIt(multiMatch[2]);
-    const u = multiMatch[3];
-    const total = count * per;
-    if (u === "kg") return { value: Math.round(total * 1000), unit: "g", approximate: approx };
-    if (u === "l") return { value: Math.round(total * 1000), unit: "ml", approximate: approx };
-    return { value: Math.round(total), unit: u === "ml" ? "ml" : "g", approximate: approx };
-  }
-
-  // Percentage applied to a stated container size: "vasetto da 500 g aperto, ~50-60%"
-  const pctMatch = lower.match(/(?:~)?(\d+(?:[.,]\d+)?)(?:\s*[-–]\s*(\d+(?:[.,]\d+)?))?\s*%/);
-  const containerMatch = lower.match(
-    /(?:da|vaso|vasetto|bottiglia|busta|pacco|scatola|vaschetta)\s*(?:da\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/
+  // 5. Count-based items: "6 uova", "4 frutti", "2-3 kiwi", "3 grandi + 1 piccolo", "19 pods"
+  const countRange = beforeParen.match(
+    /(?:~)?(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*(uova|uovo|frutti|frutto|kiwi|carote|carota|patate|patata|cipolle|cipolla|mele|mela|limoni|limone|pods|pz|pezzi|pezzo|biscotti)\b/
   );
-  if (pctMatch) {
-    const p1 = parseNumberIt(pctMatch[1]);
-    const p2 = pctMatch[2] ? parseNumberIt(pctMatch[2]) : p1;
-    const pct = (p1 + p2) / 2;
-    if (containerMatch && !/^\s*~?\d+(?:\s*[-–]\s*\d+)?\s*(?:kg|g|ml|l)\b/.test(lower)) {
-      const cVal = parseNumberIt(containerMatch[1]);
-      const cu = containerMatch[2];
-      const baseVal = cu === "kg" || cu === "l" ? cVal * 1000 : cVal;
-      const outUnit: InventoryQtyUnit = cu === "ml" || cu === "l" ? "ml" : "g";
-      return { value: Math.round((baseVal * pct) / 100), unit: outUnit, approximate: true };
-    }
-  }
-
-  // Leading explicit mass/volume before parenthesis: "220 g (1 vaschetta)", "1 kg", "600 ml"
-  const beforeParen = lower.split("(")[0];
-  const directMass = beforeParen.match(/(?:~)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/);
-  if (directMass) {
-    const n = parseNumberIt(directMass[1]);
-    const u = directMass[2];
-    if (u === "kg") return { value: Math.round(n * 1000), unit: "g", approximate: approx };
-    if (u === "l") return { value: Math.round(n * 1000), unit: "ml", approximate: approx };
-    return { value: Math.round(n), unit: u === "ml" ? "ml" : "g", approximate: approx };
-  }
-
-  // Count-based items: "6 uova", "4 frutti", "2-3 kiwi", "3 grandi + 1 piccolo", "19 pods"
-  const countRange = beforeParen.match(/(?:~)?(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*(uova|uovo|frutti|frutto|kiwi|carote|carota|patate|patata|cipolle|cipolla|mele|mela|limoni|limone|pods|pz|pezzi|pezzo|biscotti)\b/);
   if (countRange) {
     const mid = (parseNumberIt(countRange[1]) + parseNumberIt(countRange[2])) / 2;
     return { value: Math.round(mid * 10) / 10, unit: "pz", approximate: true };
   }
 
-  const countSingle = beforeParen.match(/(?:~)?(\d+(?:[.,]\d+)?)\s*(uova|uovo|frutti|frutto|kiwi|carote|carota|patate|patata|cipolle|cipolla|mele|mela|limoni|limone|grandi|piccolo|piccoli|cespo|cespi|pods|pz|pezzi|pezzo|biscotti|fette|fetta|pizza|pizze)\b/);
+  const countSingle = beforeParen.match(
+    /(?:~)?(\d+(?:[.,]\d+)?)\s*(uova|uovo|frutti|frutto|kiwi|carote|carota|patate|patata|cipolle|cipolla|mele|mela|limoni|limone|grandi|piccolo|piccoli|cespo|cespi|pods|pz|pezzi|pezzo|biscotti|fette|fetta|pizza|pizze|bustina|bustine|porzione|porzioni)\b/
+  );
   if (countSingle) {
     return { value: parseNumberIt(countSingle[1]), unit: "pz", approximate: approx };
   }
 
-  // "1 brick (in frigo)" or "1 brick chiuso (1 L)"
+  // 6. "1 brick (in frigo)" or "1 brick chiuso (1 L)"
   if (beforeParen.includes("brick")) {
     const bMatch = beforeParen.match(/(\d+(?:[.,]\d+)?)\s*brick/);
     const bricks = bMatch ? parseNumberIt(bMatch[1]) : 1;
@@ -516,19 +601,13 @@ function parseSingleMassOrVolume(fragment: string): ParsedQuantity | null {
     return { value: Math.round(bricks * mlPerBrick), unit: "ml", approximate: approx };
   }
 
-  // Pure mass/volume anywhere outside "da X g aperta"
+  // 7. Pure mass/volume anywhere outside "da X g aperta"
   if (!lower.includes("aperta") && !lower.includes("aperto")) {
-    const anyMass = lower.match(/(?:~)?(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b/);
-    if (anyMass) {
-      const n = parseNumberIt(anyMass[1]);
-      const u = anyMass[2];
-      if (u === "kg") return { value: Math.round(n * 1000), unit: "g", approximate: approx };
-      if (u === "l") return { value: Math.round(n * 1000), unit: "ml", approximate: approx };
-      return { value: Math.round(n), unit: u === "ml" ? "ml" : "g", approximate: approx };
-    }
+    const anyMass = parseMassOrVolumeExpr(lower, approx);
+    if (anyMass) return anyMass;
   }
 
-  // Fallback percentage without container size
+  // 8. Fallback percentage without container size
   if (pctMatch) {
     const p1 = parseNumberIt(pctMatch[1]);
     const p2 = pctMatch[2] ? parseNumberIt(pctMatch[2]) : p1;
@@ -546,10 +625,12 @@ export function parseQuantity(raw: string): ParsedQuantity | null {
     return { value: 0, unit: "g", approximate: false };
   }
 
-  // Handle "+" compound expressions like "1 tavoletta sigillata (100 g) + 1 aperta (~50-70 g)"
-  if (cleaned.includes("+")) {
-    const parts = cleaned.split("+").map((p) => parseSingleMassOrVolume(p.trim()));
-    const valid = parts.filter((p): p is ParsedQuantity => p !== null);
+  // Handle top-level "+" expressions like "1 tavoletta sigillata (100 g) + 1 aperta (~50-70 g)"
+  // without splitting inside parentheses like "(2 pezzi: ~200 g in busta + ~300 g in pellicola)"
+  const topParts = splitTopLevelPlus(cleaned);
+  if (topParts.length > 1) {
+    const parsedParts = topParts.map((p) => parseSingleMassOrVolume(p));
+    const valid = parsedParts.filter((p): p is ParsedQuantity => p !== null);
     if (valid.length > 0 && valid.every((p) => p.unit === valid[0].unit)) {
       return {
         value: Math.round(valid.reduce((acc, p) => acc + p.value, 0) * 10) / 10,
@@ -560,6 +641,25 @@ export function parseQuantity(raw: string): ParsedQuantity | null {
   }
 
   return parseSingleMassOrVolume(cleaned);
+}
+
+export function parseQuantityWithFallbackUnit(
+  raw: string,
+  fallbackUnit?: InventoryQtyUnit | null
+): ParsedQuantity | null {
+  const direct = parseQuantity(raw);
+  if (direct) return direct;
+  if (!fallbackUnit) return null;
+  const bareNum = String(raw || "")
+    .trim()
+    .match(/^(~)?\s*(\d+(?:[.,]\d+)?)$/);
+  if (!bareNum) return null;
+  const val = parseNumberIt(bareNum[2]);
+  return {
+    value: fallbackUnit === "pz" ? Math.round(val * 10) / 10 : Math.round(val),
+    unit: fallbackUnit,
+    approximate: Boolean(bareNum[1]),
+  };
 }
 
 function resolveUnitWeightGrams(
@@ -658,6 +758,14 @@ function hasConflictingModifier(aNorm: string, bNorm: string): boolean {
     const inA = re.test(aNorm);
     const inB = re.test(bNorm);
     if (inA !== inB) {
+      // Allow "salsa" <-> "conserva" equivalence when the other term is present (e.g. "Vasetto salsa/conserva artigianale")
+      if (
+        (mod === "salsa" || mod === "conserva") &&
+        /\b(salsa|conserva)\b/.test(aNorm) &&
+        /\b(salsa|conserva)\b/.test(bNorm)
+      ) {
+        continue;
+      }
       return true;
     }
   }
@@ -773,10 +881,12 @@ function findMatchingInventoryEntries(
     return (sectionPriority[a.sectionId] ?? 9) - (sectionPriority[b.sectionId] ?? 9);
   });
 
-  // Only keep top-tier matches (exact, db-alias, or same best score) to avoid hitting unrelated variants
+  // Keep top-tier matches, and when topScore >= 85 keep all DB-alias matches (>= 85)
+  // so an active equivalent brand remains visible even if an older brand is depleted.
   if (matches.length === 0) return [];
   const topScore = matches[0].score;
-  return matches.filter((m) => m.score >= topScore - 5);
+  const minScore = topScore >= 85 ? 85 : topScore - 5;
+  return matches.filter((m) => m.score >= minScore);
 }
 
 interface ConsumedMealEvent {
@@ -879,6 +989,7 @@ export function reconcilePantry(
     isManuallyDepleted: boolean;
     isManualOverride: boolean;
     effectiveDate: string | null;
+    overrideUpdatedAt: string | null;
     baseQtyLabel: string;
     parsedBase: ParsedQuantity | null;
     remainingValue: number | null;
@@ -894,11 +1005,15 @@ export function reconcilePantry(
     const mo = entry.item.manual_override;
     const isManuallyDepleted = Boolean(entry.item.depleted || mo?.depleted);
     const isManualOverride = Boolean(mo);
+    const fallbackUnit =
+      entry.item.qty_unit ?? parseQuantity(entry.item.qty)?.unit ?? null;
     const baseQtyLabel = mo ? mo.qty_text : entry.item.qty;
     const parsedBase = isManuallyDepleted
       ? { value: 0, unit: "g" as InventoryQtyUnit, approximate: false }
       : mo?.qty_value != null && mo?.qty_unit
       ? { value: mo.qty_value, unit: mo.qty_unit, approximate: false }
+      : mo
+      ? parseQuantityWithFallbackUnit(baseQtyLabel, fallbackUnit)
       : parseQuantity(baseQtyLabel);
 
     trackMap.set(entry.itemKey, {
@@ -906,6 +1021,7 @@ export function reconcilePantry(
       isManuallyDepleted,
       isManualOverride,
       effectiveDate: mo?.effective_date ?? null,
+      overrideUpdatedAt: mo?.updated_at ?? null,
       baseQtyLabel,
       parsedBase,
       remainingValue: parsedBase ? parsedBase.value : null,
@@ -967,10 +1083,16 @@ export function reconcilePantry(
         continue;
       }
 
-      // Case 2: Manual partial override -> absorb meals on or before effective_date unless forced
+      // Case 2: Manual partial override -> absorb meals before effective_date (or same-day before update timestamp) unless forced
       if (track.isManualOverride && track.effectiveDate) {
         const isForced = Boolean(extraDeductedMap[m.itemKey]?.includes(ev.mealId));
-        if (ev.date <= track.effectiveDate && !isForced) {
+        const isBeforeOverride =
+          ev.date < track.effectiveDate ||
+          (ev.date === track.effectiveDate &&
+            (!ev.eatenAt ||
+              !track.overrideUpdatedAt ||
+              ev.eatenAt <= track.overrideUpdatedAt));
+        if (isBeforeOverride && !isForced) {
           track.absorbedMeals.push({
             mealId: ev.mealId,
             title: ev.title,
@@ -1074,6 +1196,15 @@ export function reconcilePantry(
           ) {
             effectiveStatus = "in_esaurimento";
           }
+        } else if (
+          track.isManualOverride &&
+          /^\s*(~)?\d+(?:[.,]\d+)?\s*$/.test(track.baseQtyLabel)
+        ) {
+          effectiveQtyLabel = formatQuantityLabel(
+            track.remainingValue,
+            track.parsedBase.unit,
+            track.parsedBase.approximate
+          );
         }
       } else if (isDepleted) {
         effectiveQtyValue = 0;
@@ -1171,7 +1302,7 @@ export function computeMealPantryWarnings(
 
       for (const ing of meal.ingredients || []) {
         const ingNorm = normalizeFoodText(ing.name);
-        if (!ingNorm || TRIVIAL_CONDIMENTS.has(ingNorm)) continue;
+        if (!ingNorm || isTrivialSpiceOrCondiment(ingNorm)) continue;
 
         const matches = findMatchingInventoryEntries(
           ing.name,
@@ -1422,8 +1553,16 @@ export function applyInventoryAction(
     if (!cleanQty) {
       throw new Error("Quantità non valida");
     }
-    const parsed = parseQuantity(cleanQty);
+    const fallbackUnit =
+      item.qty_unit ?? parseQuantity(item.qty)?.unit ?? null;
+    const parsed = parseQuantityWithFallbackUnit(cleanQty, fallbackUnit);
     const isZero = parsed !== null && parsed.value <= 0;
+    const wasBareNumber = /^\s*(~)?\d+(?:[.,]\d+)?\s*$/.test(cleanQty);
+    const normalizedQtyText = isZero
+      ? "Finito"
+      : wasBareNumber && parsed
+      ? formatQuantityLabel(parsed.value, parsed.unit, parsed.approximate)
+      : cleanQty;
     const nextStatus: InventoryStatus =
       payload.status && payload.status !== "riservato"
         ? payload.status
@@ -1450,7 +1589,7 @@ export function applyInventoryAction(
     }
 
     item.manual_override = {
-      qty_text: isZero ? "Finito" : cleanQty,
+      qty_text: normalizedQtyText,
       qty_value: parsed?.value ?? null,
       qty_unit: parsed?.unit ?? null,
       status: nextStatus,

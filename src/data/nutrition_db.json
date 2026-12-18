@@ -302,6 +302,7 @@
         "Barilla Tortiglioni N°83",
         "Barilla Spaghetti N°5",
         "Barilla Pasta corta (sacchetto blu aperto)",
+        "Barilla Pasta corta",
         "Divella Fettuccine n°90"
       ]
     },
@@ -621,6 +622,7 @@
       "aliases": [
         "Esselunga Uova fresche da allevamento all'aperto",
         "Esselunga Uova fresche medie da allevamento all'aperto",
+        "Esselunga Uova fresche medie",
         "le Naturelle 6 uova allevamento all'aperto vitamina D",
         "le Naturelle Uova"
       ]
@@ -776,7 +778,8 @@
         "fiber_g": 7.0
       },
       "aliases": [
-        "Mix di semi di zucca e girasole (vaschetta)"
+        "Mix di semi di zucca e girasole (vaschetta)",
+        "Mix di semi di zucca e girasole"
       ]
     },
     "tahina syrian gourmet": {
@@ -987,6 +990,7 @@
       "aliases": [
         "Esselunga Naturama Mele Fuji",
         "Mele rosse (vaschetta)",
+        "Mele rosse",
         "Bio Fruit Service Mele Opal",
         "Mele Opal"
       ]
@@ -1021,6 +1025,7 @@
       "aliases": [
         "Kiwi Sungold",
         "Zespri Kiwi SunGold (polpa gialla)",
+        "Zespri Kiwi SunGold",
         "Franchetti Kiwi verde BIO",
         "Kiwi verde BIO"
       ]
@@ -1054,7 +1059,8 @@
       "aliases": [
         "Capperi Coop",
         "Capperi Coop in aceto di vino",
-        "Coelsanus Frutti di Cappero"
+        "Coelsanus Frutti di Cappero",
+        "Bio organica Capperi in aceto di vino BIO PL"
       ]
     },
     "piadine": {
@@ -1139,7 +1145,9 @@
       },
       "aliases": [
         "Realforno Fior di Cioccolato (Lidl, 700 g)",
-        "Biscotti integrali con gocce di cioccolato (sfusi)"
+        "Realforno Fior di Cioccolato",
+        "Biscotti integrali con gocce di cioccolato (sfusi)",
+        "Biscotti integrali con gocce di cioccolato"
       ]
     },
     "amaretti sondey": {
@@ -1153,7 +1161,8 @@
         "fiber_g": 3.0
       },
       "aliases": [
-        "Sondey Amaretti classici (Lidl)"
+        "Sondey Amaretti classici (Lidl)",
+        "Sondey Amaretti classici"
       ]
     },
     "savoiardi": {
@@ -1506,7 +1515,8 @@
         "fiber_g": 1.8
       },
       "aliases": [
-        "Conserva artigianale pomodoro e peperoni"
+        "Conserva artigianale pomodoro e peperoni",
+        "Vasetto salsa/conserva artigianale fatta in casa"
       ]
     },
     "cavolfiore naturama": {
@@ -1939,6 +1949,21 @@
       },
       "aliases": [
         "Caseificio S.Antonio Pandoro di cacio emigrante"
+      ]
+    },
+    "avanzo zuppa di lenticchie spinaci e carote": {
+      "label": "Avanzo zuppa di lenticchie, spinaci BIO e carote BIO (giovedì pranzo)",
+      "source": "recipe_computed",
+      "per_100g": {
+        "kcal": 75,
+        "proteins_g": 4.9,
+        "carbs_g": 9.7,
+        "fats_g": 1.9,
+        "fiber_g": 3.8
+      },
+      "aliases": [
+        "Avanzo zuppa di lenticchie, spinaci BIO e carote BIO (giovedì pranzo)",
+        "Minestra di lenticchie spinaci e carote"
       ]
     }
   }

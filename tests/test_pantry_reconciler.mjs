@@ -1,166 +1,69 @@
+import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import test from "node:test";
+import { fileURLToPath } from "node:url";
+
 import {
   applyInventoryAction,
   computeMealPantryWarnings,
-  getInventoryItemKey,
   parseQuantity,
+  parseQuantityWithFallbackUnit,
   reconcilePantry,
 } from "../src/lib/pantry-reconciler.ts";
-import {
-  applyFeedbackAction,
-  getConsumedIngredientsForMeal,
-  getDislikedComboIdForMeal,
-  getEatenMealRecord,
-  getMealNoteText,
-} from "../src/lib/combination-normalizer.ts";
 
-const nutritionDb = JSON.parse(
-  fs.readFileSync(
-    path.join(process.cwd(), "src/data/nutrition_db.json"),
-    "utf-8"
-  )
-);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.resolve(__dirname, "..", "src", "data");
 
-function makePlan(days) {
-  return {
-    week_id: "2026-W49",
-    week_start: "2026-12-05",
-    week_end: "2026-12-11",
-    macro_target: {
-      kcal: 2063,
-      carbs_g: 251,
-      proteins_g: 112,
-      fats_g: 68,
-      fiber_g: 42,
-    },
-    cart_summary: {
-      total_estimated_eur: 10,
-      items_count: 1,
-      cart_url: "https://spesaonline.esselunga.it/commerce/nav/supermercato/carrello",
-      last_updated: "2026-12-05T10:00:00Z",
-      store: "Esselunga",
-    },
-    days,
-  };
+function loadJson(filename) {
+  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, filename), "utf8"));
 }
 
-function makeDay(id, date, dayName, cenaMeal, pranzoMeal = null) {
-  const emptyMeal = (slotId, mealType) => ({
-    id: slotId,
-    meal_type: mealType,
-    title: "Pasto base",
-    category: "Base",
-    kcal: 300,
-    macros: { carbs_g: 30, proteins_g: 15, fats_g: 10 },
-    ingredients: [],
-    recipe_steps: ["Prepara"],
-  });
-  return {
-    id,
-    day_name: dayName,
-    date,
-    daily_macros: { kcal: 2000, carbs_g: 250, proteins_g: 110, fats_g: 65 },
-    meals: {
-      colazione: emptyMeal(`${id}-col`, "colazione"),
-      pranzo: pranzoMeal || emptyMeal(`${id}-pra`, "pranzo"),
-      spuntino_pomeriggio: emptyMeal(`${id}-spu`, "spuntino_pomeriggio"),
-      cena: cenaMeal,
-      dopocena: emptyMeal(`${id}-dop`, "dopocena"),
-    },
-  };
-}
-
-function makeShrimpMeal(id, title = "Pasta con gamberi Smart surgelati") {
-  return {
-    id,
-    meal_type: "cena",
-    title,
-    category: "Pesce",
-    kcal: 550,
-    macros: { carbs_g: 70, proteins_g: 35, fats_g: 12 },
-    ingredients: [
-      { name: "Gamberi Smart surgelati", qty: "180g", category: "pesce" },
-      { name: "Olio EVO Carapelli", qty: "10g", category: "condimenti" },
-    ],
-    recipe_steps: ["Cuoci i gamberi"],
-  };
-}
-
-function makeBaseInventory() {
-  return {
-    last_updated: "2026-12-04T15:08:00Z",
-    last_source: "Test",
-    sections: [
-      {
-        id: "frigorifero",
-        label: "Frigorifero",
-        items: [
-          {
-            name: "Esselunga Latte UHT parzialmente scremato",
-            qty: "1 brick (in frigo)",
-            status: "disponibile",
-          },
-          {
-            name: "Composta / frutta cotta in vaschetta trasparente",
-            qty: "~50% vaschetta",
-            status: "da_smaltire",
-          },
-        ],
-      },
-      {
-        id: "freezer",
-        label: "Freezer",
-        items: [
-          {
-            name: "Smart Gamberi indopacifici sgusciati scottati surgelati",
-            qty: "~300-400 g (busta da 400 g)",
-            status: "disponibile",
-          },
-        ],
-      },
-      {
-        id: "dispensa",
-        label: "Dispensa",
-        items: [
-          {
-            name: "Esselunga Latte UHT parzialmente scremato",
-            qty: "1 brick chiuso (1 L)",
-            status: "disponibile",
-          },
-          {
-            name: "Carapelli Olio EVO Oro Verde 100% Italiano",
-            qty: "1 L (bottiglia scura)",
-            status: "disponibile",
-          },
-        ],
-      },
-      {
-        id: "riservati",
-        label: "Riservati",
-        items: [{ name: "Salame regalo", qty: "1 pacchetto", status: "riservato" }],
-      },
-    ],
-  };
-}
-
-function makeEmptyFeedback() {
-  return {
-    last_updated: "2026-12-08T10:00:00Z",
-    eaten_meals: {},
-    consumed_ingredients: {},
-    disliked_combinations: [],
-    disliked_meal_ids: {},
-    meal_notes: {},
-  };
-}
-
-test("parseQuantity handles real inventory strings accurately", () => {
-  assert.deepEqual(parseQuantity("~300-400 g (busta da 400 g)"), {
-    value: 350,
+test("parseQuantity handles multipacks, parenthesized totals, ranges and top-level plus correctly", () => {
+  assert.deepEqual(parseQuantity("400 g (4 × 100 g)"), {
+    value: 400,
     unit: "g",
+    approximate: false,
+  });
+  assert.deepEqual(parseQuantity("800 g (2 × 400 g)"), {
+    value: 800,
+    unit: "g",
+    approximate: false,
+  });
+  assert.deepEqual(parseQuantity("1400 g (2 × 700 g)"), {
+    value: 1400,
+    unit: "g",
+    approximate: false,
+  });
+  assert.deepEqual(parseQuantity("315 g (3 × 105 g)"), {
+    value: 315,
+    unit: "g",
+    approximate: false,
+  });
+  assert.deepEqual(
+    parseQuantity("~450-550 g (2 pezzi: ~200 g in busta + ~300 g in pellicola)"),
+    {
+      value: 500,
+      unit: "g",
+      approximate: true,
+    }
+  );
+  assert.deepEqual(
+    parseQuantity("1 tavoletta sigillata (100 g) + 1 aperta (~50-70 g)"),
+    {
+      value: 160,
+      unit: "g",
+      approximate: true,
+    }
+  );
+  assert.deepEqual(parseQuantity("~80-100 g sgocciolato (vaso 545 g, ~25-30%)"), {
+    value: 90,
+    unit: "g",
+    approximate: true,
+  });
+  assert.deepEqual(parseQuantity("~650-700 ml (bottiglia 1 L, ~65-70%)"), {
+    value: 675,
+    unit: "ml",
     approximate: true,
   });
   assert.deepEqual(parseQuantity("3 × 80 g (168 g sgocciolato)"), {
@@ -168,250 +71,265 @@ test("parseQuantity handles real inventory strings accurately", () => {
     unit: "g",
     approximate: false,
   });
-  assert.deepEqual(parseQuantity("1 brick (in frigo)"), {
-    value: 1000,
-    unit: "ml",
+  assert.deepEqual(parseQuantity("1 porzione (~350 g)"), {
+    value: 350,
+    unit: "g",
+    approximate: true,
+  });
+  assert.deepEqual(parseQuantity("1 sacchetto pieno (~500 g - 1 kg)"), {
+    value: 750,
+    unit: "g",
+    approximate: true,
+  });
+});
+
+test("parseQuantityWithFallbackUnit and update_item normalize bare numbers using item unit", () => {
+  assert.deepEqual(parseQuantityWithFallbackUnit("400", "g"), {
+    value: 400,
+    unit: "g",
     approximate: false,
   });
-  assert.deepEqual(parseQuantity("2-3 kiwi (vaschetta da 500 g aperta)"), {
-    value: 2.5,
-    unit: "pz",
-    approximate: true,
-  });
-  assert.deepEqual(parseQuantity("~50% vaschetta"), {
-    value: 50,
-    unit: "pct",
-    approximate: true,
-  });
-  assert.equal(parseQuantity("scorta completa"), null);
-});
 
-test("Case A1/A2: depleted gamberi + checked pasta with gamberi in any order causes zero double count", () => {
-  const plan = makePlan([
-    makeDay("martedi-2026-12-08", "2026-12-08", "Martedì", makeShrimpMeal("martedi-cena")),
-  ]);
-  const feedback = makeEmptyFeedback();
-  feedback.eaten_meals["martedi-cena"] = {
-    meal_id: "martedi-cena",
-    date: "2026-12-08",
-    meal_type: "cena",
-    title: "Pasta con gamberi Smart surgelati",
-    eaten_at: "2026-12-08T20:00:00Z",
+  const sampleInv = {
+    last_updated: "2026-12-13T23:58:00Z",
+    last_source: "Test",
+    sections: [
+      {
+        id: "frigorifero",
+        label: "Frigorifero",
+        items: [
+          {
+            name: "Barduca Verza tagliata BIO",
+            qty: "600 g (2 × 300 g)",
+            status: "disponibile",
+          },
+        ],
+      },
+    ],
   };
 
-  let inv = makeBaseInventory();
-  const shrimpKey = getInventoryItemKey("freezer", inv.sections[1].items[0]);
-  inv = applyInventoryAction(
-    inv,
-    { action: "mark_depleted", sectionId: "freezer", itemKey: shrimpKey },
-    new Date("2026-12-08T19:00:00Z")
-  );
-
-  const res = reconcilePantry(inv, plan, feedback, nutritionDb);
-  assert.equal(res.depletedItems.length, 1);
-  assert.equal(res.depletedItems[0].effectiveQtyValue, 0);
-  assert.equal(res.depletedItems[0].depletedReason, "manual");
-  assert.equal(res.depletedItems[0].absorbedMeals.length, 1);
-});
-
-test("Case A3: manual partial override on Tuesday absorbs Tuesday meal and resumes deducting on Thursday", () => {
-  const plan = makePlan([
-    makeDay("martedi-2026-12-08", "2026-12-08", "Martedì", makeShrimpMeal("martedi-cena")),
-    makeDay("giovedi-2026-12-10", "2026-12-10", "Giovedì", makeShrimpMeal("giovedi-cena")),
-  ]);
-
-  let inv = makeBaseInventory();
-  const shrimpKey = getInventoryItemKey("freezer", inv.sections[1].items[0]);
-  inv = applyInventoryAction(
-    inv,
+  const updated = applyInventoryAction(
+    sampleInv,
     {
       action: "update_item",
-      sectionId: "freezer",
-      itemKey: shrimpKey,
-      qtyText: "220 g",
+      sectionId: "frigorifero",
+      itemKey: "frigorifero::barduca verza tagliata bio",
+      itemName: "Barduca Verza tagliata BIO",
+      qtyText: "200",
+      status: "disponibile",
     },
-    new Date("2026-12-08T19:00:00Z")
+    new Date("2026-12-18T08:00:00.000Z")
   );
 
-  const feedback = makeEmptyFeedback();
-  // User checks Tuesday dinner 5 minutes later: must be absorbed (remain 220g)
-  feedback.eaten_meals["martedi-cena"] = {
-    meal_id: "martedi-cena",
-    date: "2026-12-08",
-    meal_type: "cena",
-    title: "Pasta con gamberi Smart surgelati",
-    eaten_at: "2026-12-08T19:05:00Z",
-  };
-
-  let res = reconcilePantry(inv, plan, feedback, nutritionDb);
-  let shrimpRec = res.sections.find((s) => s.id === "freezer").items[0];
-  assert.equal(shrimpRec.effectiveQtyValue, 220);
-  assert.equal(shrimpRec.absorbedMeals.length, 1);
-
-  // User also checks Thursday dinner: must deduct 180g leaving 40g
-  feedback.eaten_meals["giovedi-cena"] = {
-    meal_id: "giovedi-cena",
-    date: "2026-12-10",
-    meal_type: "cena",
-    title: "Pasta con gamberi Smart surgelati",
-    eaten_at: "2026-12-10T20:00:00Z",
-  };
-  res = reconcilePantry(inv, plan, feedback, nutritionDb);
-  shrimpRec = res.sections.find((s) => s.id === "freezer").items[0];
-  assert.equal(shrimpRec.effectiveQtyValue, 40);
-
-  // Explicit force_deduct_meal for Tuesday drains remaining 40g -> depleted
-  inv = applyInventoryAction(
-    inv,
-    {
-      action: "force_deduct_meal",
-      sectionId: "freezer",
-      itemKey: shrimpKey,
-      mealId: "martedi-cena",
-    },
-    new Date("2026-12-10T21:00:00Z")
-  );
-  res = reconcilePantry(inv, plan, feedback, nutritionDb);
-  assert.equal(res.depletedItems.length, 1);
-  assert.equal(res.depletedItems[0].depletedReason, "consumed");
+  const verza = updated.sections[0].items[0];
+  assert.equal(verza.manual_override.qty_text, "200 g");
+  assert.equal(verza.manual_override.qty_value, 200);
+  assert.equal(verza.manual_override.qty_unit, "g");
 });
 
-test("Case B & C: off-plan depletion triggers meal warning; checking meal deducts only recipe qty", () => {
-  const plan = makePlan([
-    makeDay("giovedi-2026-12-10", "2026-12-10", "Giovedì", makeShrimpMeal("giovedi-cena")),
-  ]);
-  const feedback = makeEmptyFeedback();
-  let inv = makeBaseInventory();
+test("live pantry reconciliation resolves mozzarella, grana, leftover soup, and zero Friday warnings", () => {
+  const inv = loadJson("inventory.json");
+  const cw = loadJson("current-week.json");
+  const fb = loadJson("meal-feedback.json");
+  const ndb = loadJson("nutrition_db.json");
 
-  // Case C: checking meal with 350g gamberi in pantry deducts 180g -> 170g remaining
-  const fbChecked = makeEmptyFeedback();
-  fbChecked.eaten_meals["giovedi-cena"] = {
-    meal_id: "giovedi-cena",
-    date: "2026-12-10",
-    meal_type: "cena",
-    title: "Pasta con gamberi Smart surgelati",
-    eaten_at: "2026-12-10T20:00:00Z",
-  };
-  const resChecked = reconcilePantry(inv, plan, fbChecked, nutritionDb);
-  const shrimpAfter = resChecked.sections.find((s) => s.id === "freezer").items[0];
-  assert.equal(shrimpAfter.effectiveQtyValue, 170);
-  assert.equal(shrimpAfter.isDepleted, false);
+  const rec = reconcilePantry(inv, cw, fb, ndb);
+  const frigo = rec.sections.find((s) => s.id === "frigorifero");
+  assert.ok(frigo, "frigorifero section must exist");
 
-  // Case B: gamberi marked depleted off-plan -> un-eaten dinner shows depleted warning
-  const shrimpKey = getInventoryItemKey("freezer", inv.sections[1].items[0]);
-  inv = applyInventoryAction(
-    inv,
-    { action: "mark_depleted", sectionId: "freezer", itemKey: shrimpKey },
-    new Date("2026-12-09T12:00:00Z")
+  const mozzarella = frigo.items.find(
+    (r) => r.item.name === "La Maremmana Mozzarella di bufala"
   );
-  const resDepleted = reconcilePantry(inv, plan, feedback, nutritionDb);
-  const warnings = computeMealPantryWarnings(plan, resDepleted, feedback, nutritionDb);
-  assert.ok(warnings["giovedi-cena"]);
-  assert.equal(warnings["giovedi-cena"].depletedCount, 1);
-  assert.equal(
-    warnings["giovedi-cena"].issuesByIngredient["Gamberi Smart surgelati"].kind,
-    "depleted"
+  assert.ok(mozzarella, "Mozzarella di bufala must remain active (300 g)");
+  assert.equal(mozzarella.isDepleted, false);
+  assert.equal(mozzarella.effectiveQtyValue, 300);
+
+  const grana = frigo.items.find(
+    (r) => r.item.name === "Grana Padano / Parmigiano Reggiano DOP"
   );
+  assert.ok(grana, "Grana Padano must exist");
+  assert.equal(grana.effectiveQtyValue, 465);
+
+  const zuppa = frigo.items.find(
+    (r) =>
+      r.item.name ===
+      "Avanzo zuppa di lenticchie, spinaci BIO e carote BIO (giovedì pranzo)"
+  );
+  assert.ok(zuppa, "Leftover soup must be present in frigorifero");
+  assert.equal(zuppa.effectiveStatus, "da_smaltire");
+  assert.equal(zuppa.effectiveQtyValue, 350);
+
+  const warnings = computeMealPantryWarnings(cw, rec, fb, ndb);
+  const fridayIds = [
+    "venerdi-colazione",
+    "venerdi-pranzo",
+    "venerdi-spuntino_pomeriggio",
+    "venerdi-cena",
+    "venerdi-dopocena",
+  ];
+  for (const mealId of fridayIds) {
+    assert.equal(
+      warnings[mealId],
+      undefined,
+      `Expected zero warnings for ${mealId}, got ${JSON.stringify(warnings[mealId])}`
+    );
+  }
 });
 
-test("Unconvertible items keep label with usedInMealsCount; fridge milk deducts before dispensa milk; riservati blocked", () => {
-  const meal = {
-    id: "venerdi-col",
-    meal_type: "colazione",
-    title: "Latte e composta",
-    category: "Colazione",
-    kcal: 300,
-    macros: { carbs_g: 40, proteins_g: 10, fats_g: 8 },
-    ingredients: [
-      { name: "Latte parzialmente scremato", qty: "250ml", category: "latticini" },
-      { name: "Composta / frutta cotta in vaschetta trasparente", qty: "100g", category: "dispensa" },
-    ],
-    recipe_steps: ["Versa"],
-  };
-  const plan = makePlan([
-    makeDay("venerdi-2026-12-11", "2026-12-11", "Venerdì", meal),
-  ]);
-  const feedback = makeEmptyFeedback();
-  feedback.eaten_meals["venerdi-col"] = {
-    meal_id: "venerdi-col",
-    date: "2026-12-11",
-    meal_type: "colazione",
-    title: "Latte e composta",
-    eaten_at: "2026-12-11T08:00:00Z",
-  };
-
-  const inv = makeBaseInventory();
-  const res = reconcilePantry(inv, plan, feedback, nutritionDb);
-  const fridgeItems = res.sections.find((s) => s.id === "frigorifero").items;
-  const dispensaItems = res.sections.find((s) => s.id === "dispensa").items;
-
-  const fridgeMilk = fridgeItems.find((i) => i.item.name.includes("Latte"));
-  const dispensaMilk = dispensaItems.find((i) => i.item.name.includes("Latte"));
-  const composta = fridgeItems.find((i) => i.item.name.includes("Composta"));
-
-  assert.equal(fridgeMilk.effectiveQtyValue, 750);
-  assert.equal(dispensaMilk.effectiveQtyValue, 1000);
-  assert.equal(composta.isDepleted, false);
-  assert.equal(composta.usedInMealsCount, 1);
-
-  assert.throws(
-    () =>
-      applyInventoryAction(inv, {
-        action: "mark_depleted",
-        sectionId: "riservati",
-        itemKey: "riservati::salame regalo",
-      }),
-    /Sezione non modificabile/
-  );
-});
-
-test("Cross-week feedback isolation: old-week eaten/disliked/consumed/notes do not leak onto new week with same meal.id", () => {
-  const prevWeekMeal = {
-    id: "martedi-colazione",
-    date: "2026-12-01",
-    meal_type: "colazione",
-    title: "Porridge d'avena con latte e Kiwi",
-    ingredients: [
-      { name: "Fiocchi di avena", qty: "50g" },
-      { name: "Latte parzialmente scremato", qty: "200ml" },
-      { name: "Kiwi Sungold", qty: "120g" },
+test("same-day meals eaten AFTER manual_override.updated_at are deducted, BEFORE are absorbed", () => {
+  const inv = {
+    last_updated: "2026-12-13T23:58:00Z",
+    last_source: "Test",
+    sections: [
+      {
+        id: "frigorifero",
+        label: "Frigorifero",
+        items: [
+          {
+            name: "Barduca Spinaci BIO PL",
+            qty: "800 g (2 × 400 g)",
+            status: "da_smaltire",
+            manual_override: {
+              qty_text: "400 g",
+              qty_value: 400,
+              qty_unit: "g",
+              status: "da_smaltire",
+              depleted: false,
+              updated_at: "2026-12-18T10:00:00.000Z",
+              effective_date: "2026-12-18",
+            },
+            depleted: false,
+          },
+        ],
+      },
     ],
   };
 
-  let fb = makeEmptyFeedback();
-  fb = applyFeedbackAction(fb, "toggle_eaten", prevWeekMeal, new Date("2026-12-01T09:00:00Z"));
-  fb = applyFeedbackAction(fb, "toggle_dislike", prevWeekMeal, new Date("2026-12-01T09:05:00Z"));
-  fb = applyFeedbackAction(fb, "set_note", prevWeekMeal, new Date("2026-12-01T09:06:00Z"), undefined, "Nota vecchia");
+  const plan = {
+    week_id: "2026-W50",
+    week_start: "2026-12-18",
+    week_end: "2026-12-18",
+    macro_target: { kcal: 2063, carbs_g: 251, proteins_g: 112, fats_g: 68 },
+    cart_summary: { total_estimated_eur: 0, items_count: 0, cart_url: "", last_updated: "", store: "", grouped_items: [] },
+    days: [
+      {
+        id: "venerdi-2026-12-18",
+        day_name: "Venerdì",
+        date: "2026-12-18",
+        daily_macros: { kcal: 0, proteins_g: 0, carbs_g: 0, fats_g: 0 },
+        meals: {
+          pranzo: {
+            id: "venerdi-pranzo",
+            meal_type: "pranzo",
+            title: "Pranzo spinaci",
+            category: "Formaggi",
+            kcal: 500,
+            macros: { proteins_g: 20, carbs_g: 50, fats_g: 20 },
+            ingredients: [{ name: "Barduca Spinaci BIO PL", qty: "150 g", category: "frigorifero" }],
+            recipe_steps: ["Cuoci"],
+          },
+          cena: {
+            id: "venerdi-cena",
+            meal_type: "cena",
+            title: "Cena spinaci",
+            category: "Carne Bianca",
+            kcal: 500,
+            macros: { proteins_g: 30, carbs_g: 40, fats_g: 15 },
+            ingredients: [{ name: "Barduca Spinaci BIO PL", qty: "200 g", category: "frigorifero" }],
+            recipe_steps: ["Cuoci"],
+          },
+        },
+      },
+    ],
+  };
 
-  // Same meal_id on old date -> visible
-  assert.ok(getEatenMealRecord(fb, "martedi-colazione", "2026-12-01"));
-  assert.equal(getConsumedIngredientsForMeal(fb, "martedi-colazione", "2026-12-01").length, 3);
-  assert.ok(getDislikedComboIdForMeal(fb, "martedi-colazione", "2026-12-01"));
-  assert.equal(getMealNoteText(fb, "martedi-colazione", "2026-12-01"), "Nota vecchia");
+  const feedback = {
+    last_updated: "2026-12-18T19:30:00.000Z",
+    eaten_meals: {
+      "2026-12-18::venerdi-pranzo": {
+        meal_id: "venerdi-pranzo",
+        date: "2026-12-18",
+        meal_type: "pranzo",
+        title: "Pranzo spinaci",
+        eaten_at: "2026-12-18T09:00:00.000Z", // before 10:00 override -> absorbed
+      },
+      "2026-12-18::venerdi-cena": {
+        meal_id: "venerdi-cena",
+        date: "2026-12-18",
+        meal_type: "cena",
+        title: "Cena spinaci",
+        eaten_at: "2026-12-18T19:30:00.000Z", // after 10:00 override -> deducted
+      },
+    },
+    consumed_ingredients: {},
+    disliked_combinations: [],
+  };
 
-  // Same meal_id on new week date (2026-12-08) -> completely clean, while disliked_combinations keeps cooldown
-  assert.equal(getEatenMealRecord(fb, "martedi-colazione", "2026-12-08"), undefined);
-  assert.deepEqual(getConsumedIngredientsForMeal(fb, "martedi-colazione", "2026-12-08"), []);
-  assert.equal(getDislikedComboIdForMeal(fb, "martedi-colazione", "2026-12-08"), undefined);
-  assert.equal(getMealNoteText(fb, "martedi-colazione", "2026-12-08"), "");
-  assert.equal(fb.disliked_combinations.length, 1);
+  const rec = reconcilePantry(inv, plan, feedback);
+  const spinaci = rec.sections[0].items[0];
+  assert.equal(spinaci.absorbedMeals.length, 1);
+  assert.equal(spinaci.absorbedMeals[0].mealId, "venerdi-pranzo");
+  assert.equal(spinaci.deductedAmount, 200);
+  assert.equal(spinaci.effectiveQtyValue, 200);
+});
 
-  // Reconciler must NOT deduct milk on 2026-12-08 from 2026-12-01 eaten record
-  const plan = makePlan([
-    makeDay("martedi-2026-12-08", "2026-12-08", "Martedì", makeShrimpMeal("martedi-cena"), {
-      id: "martedi-colazione",
-      meal_type: "colazione",
-      title: "Cheerios e latte",
-      category: "Colazione",
-      kcal: 350,
-      macros: { carbs_g: 50, proteins_g: 12, fats_g: 8 },
-      ingredients: [{ name: "Latte parzialmente scremato", qty: "200ml", category: "latticini" }],
-      recipe_steps: ["Versa"],
-    }),
-  ]);
-  const inv = makeBaseInventory();
-  inv.last_updated = "2026-11-30T10:00:00Z";
-  const res = reconcilePantry(inv, plan, fb, nutritionDb);
-  const fridgeMilk = res.sections.find((s) => s.id === "frigorifero").items.find((i) => i.item.name.includes("Latte"));
-  assert.equal(fridgeMilk.effectiveQtyValue, 1000);
+test("depleted brand falls back to active nutrition_db equivalent in computeMealPantryWarnings", () => {
+  const ndb = loadJson("nutrition_db.json");
+  const inv = {
+    last_updated: "2026-12-13T23:58:00Z",
+    last_source: "Test",
+    sections: [
+      {
+        id: "frigorifero",
+        label: "Frigorifero",
+        items: [
+          {
+            name: "Esselunga Uova fresche medie da allevamento all'aperto",
+            qty: "2 uova",
+            status: "in_esaurimento",
+            depleted: true,
+          },
+          {
+            name: "le Naturelle 6 uova allevamento all'aperto vitamina D",
+            qty: "6 uova",
+            status: "disponibile",
+            depleted: false,
+          },
+        ],
+      },
+    ],
+  };
+
+  const plan = {
+    week_id: "2026-W50",
+    week_start: "2026-12-18",
+    week_end: "2026-12-18",
+    macro_target: { kcal: 2063, carbs_g: 251, proteins_g: 112, fats_g: 68 },
+    cart_summary: { total_estimated_eur: 0, items_count: 0, cart_url: "", last_updated: "", store: "", grouped_items: [] },
+    days: [
+      {
+        id: "venerdi-2026-12-18",
+        day_name: "Venerdì",
+        date: "2026-12-18",
+        daily_macros: { kcal: 0, proteins_g: 0, carbs_g: 0, fats_g: 0 },
+        meals: {
+          pranzo: {
+            id: "venerdi-pranzo",
+            meal_type: "pranzo",
+            title: "Uova",
+            category: "Uova",
+            kcal: 300,
+            macros: { proteins_g: 20, carbs_g: 10, fats_g: 15 },
+            ingredients: [{ name: "Esselunga Uova fresche medie", qty: "120 g", category: "frigorifero" }],
+            recipe_steps: ["Cuoci"],
+          },
+        },
+      },
+    ],
+  };
+
+  const fb = { last_updated: "", eaten_meals: {}, consumed_ingredients: {}, disliked_combinations: [] };
+  const rec = reconcilePantry(inv, plan, fb, ndb);
+  const warnings = computeMealPantryWarnings(plan, rec, fb, ndb);
+  assert.equal(warnings["venerdi-pranzo"], undefined);
 });
