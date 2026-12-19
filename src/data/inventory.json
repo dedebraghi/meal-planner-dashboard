@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-13T23:58:00Z",
-  "last_source": "Ordine Cortilia #2612C000030178 (consegnato lun 14/12) + Scontrino reale Esselunga Locker #158127418 (ritirato mar 15/12, doc. 6349-2340, 55,45 €)",
+  "last_updated": "2026-12-19T07:00:02Z",
+  "last_source": "Sync automatico foto Dispensa (2 foto)",
   "pending_deliveries": [],
   "sections": [
     {
@@ -1106,6 +1106,12 @@
           "qty": "315 g (3 × 105 g)",
           "status": "disponibile",
           "notes": "Ritirato Esselunga Locker #158127418 mar 15/12 (scontrino 55,45 €)"
+        },
+        {
+          "name": "Campobasso Mandorle Sgusciate",
+          "qty": "~700-800 g (busta da 1000 g aperta, ~70-80%)",
+          "status": "disponibile",
+          "notes": "Origine Italia, TMC 20/05/2027, lotto 20260141. Confezione aperta richiusa con molletta."
         }
       ]
     },

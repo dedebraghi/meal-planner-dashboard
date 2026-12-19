@@ -1,6 +1,6 @@
 {
-  "last_checked": "2026-12-12T07:00:03Z",
-  "latest_photo_mtime": "2026-12-04T15:06:37Z",
+  "last_checked": "2026-12-19T07:00:02Z",
+  "latest_photo_mtime": "2026-12-14T17:04:59Z",
   "processed_photos": {
     "420400bf5a100ae0a9330608df02c6d8130647698da2b5c4cb02136015290531": {
       "filename": "PXL_20261204_135808284.MP.jpg",
@@ -519,6 +519,26 @@
       "file_mtime": "2026-12-04T15:06:37Z",
       "processed_at": "2026-12-04T15:08:35Z",
       "source": "manual_full_74_photos_audit"
+    },
+    "4d4dd58d8989f8492e64782063e51705e96c5e05be2da029e298b393e819bfa1": {
+      "filename": "PXL_20261214_170436698.MP.jpg",
+      "size_bytes": 4117535,
+      "file_mtime": "2026-12-14T17:04:59Z",
+      "processed_at": "2026-12-19T07:00:02Z",
+      "added_items": [
+        "Campobasso Mandorle Sgusciate"
+      ],
+      "updated_items": []
+    },
+    "69fde6761c5caf56c6160a73faf4ba957ec9b80f92c3864286212dd9f09084c0": {
+      "filename": "PXL_20261214_170442579.MP.jpg",
+      "size_bytes": 3959051,
+      "file_mtime": "2026-12-14T17:04:59Z",
+      "processed_at": "2026-12-19T07:00:02Z",
+      "added_items": [
+        "Campobasso Mandorle Sgusciate"
+      ],
+      "updated_items": []
     }
   }
 }
