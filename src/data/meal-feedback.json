@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-19T07:06:13Z",
+  "last_updated": "2026-12-19T12:43:52.328Z",
   "eaten_meals": {},
   "consumed_ingredients": {},
   "disliked_combinations": [
@@ -80,9 +80,27 @@
       "first_rejected_at": "2026-12-05T19:07:33.643Z",
       "last_rejected_at": "2026-12-05T19:07:33.643Z",
       "retest_after": "2027-12-05"
+    },
+    {
+      "id": "carote+lenticchie+parmigiano",
+      "label": "Carote + Lenticchie + Parmigiano",
+      "concepts": [
+        "carote",
+        "lenticchie",
+        "parmigiano"
+      ],
+      "example_title": "Avanzo zuppa di lenticchie e verdure con pasta corta e Grana Padano DOP",
+      "example_meal_id": "sabato-pranzo",
+      "rejection_count": 1,
+      "cooldown_years": 1,
+      "first_rejected_at": "2026-12-19T12:43:52.328Z",
+      "last_rejected_at": "2026-12-19T12:43:52.328Z",
+      "retest_after": "2027-12-19"
     }
   ],
-  "disliked_meal_ids": {},
+  "disliked_meal_ids": {
+    "2026-12-19::sabato-pranzo": "carote+lenticchie+parmigiano"
+  },
   "meal_notes": {
     "2026-12-01::martedi-pranzo": {
       "meal_id": "martedi-pranzo",
