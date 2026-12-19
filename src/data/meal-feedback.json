@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-19T12:43:52.328Z",
+  "last_updated": "2026-12-19T12:44:15.405Z",
   "eaten_meals": {},
   "consumed_ingredients": {},
   "disliked_combinations": [
@@ -229,6 +229,14 @@
       "title": "Uova strapazzate ben cotte con ricotta, mais dolce Cirio, crauti e schiacciatine",
       "text": "Non mi piace il mais",
       "updated_at": "2026-12-11T17:10:44.639Z"
+    },
+    "2026-12-19::sabato-pranzo": {
+      "meal_id": "sabato-pranzo",
+      "date": "2026-12-19",
+      "meal_type": "pranzo",
+      "title": "Avanzo zuppa di lenticchie e verdure con pasta corta e Grana Padano DOP",
+      "text": "Ho schiacciato su esclusa ed è venuto scritto esclusa carote, più lenticchie e più parmigiano che è. L'unica cosa che mi piace di questa ricetta a me quello che non piace la pasta nella zuppa",
+      "updated_at": "2026-12-19T12:44:15.405Z"
     }
   }
 }
